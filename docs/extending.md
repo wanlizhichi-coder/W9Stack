@@ -8,7 +8,7 @@ W9Stack 从第一天起就围绕“小而精、低耦合、可持续成长”设
 | :--- | :--- | :--- |
 | **一条跨任务通用的工程/科研红线** | `Principle` (`skills/w9-mode/principles/<slug>.md`) | 几段话能讲清何时触发、怎么改决策、反例是什么 |
 | **一类任务的端到端步骤清单** | `Playbook` (`skills/w9-mode/playbooks/<slug>.md`) | 需要固定的分阶段门禁，并编排多个工具/原则完成 |
-| **一个可独立召唤的专业能力/复杂工具流** | `Skill` (`skills/<name>/SKILL.md`) | 离开 `/w9-mode` 也经常单独用 `/name` 召唤（如 `/optimize-loading`） |
+| **一个可独立召唤的专业能力/复杂工具流** | `Skill` (`skills/<name>/SKILL.md`) | 离开 `/w9-mode` 也经常单独用 `/name` 召唤（如 `/w9-optimize-loading`） |
 
 ## 2. 一键脚手架创建
 

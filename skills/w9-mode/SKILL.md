@@ -17,9 +17,9 @@ disable-model-invocation: true
 命中下列条件时直接按指针执行，不得口头略过：
 
 - **开工首条响应** → 先自主查证仓库与上下文可确认的事实，再向用户简要复述目标、问题边界与最小闭环方案；严禁询问能直接从代码、配置或日志查到的事实。
-- **目标模糊、高风险取舍或验收标准未定** → 遵循 `../better-100x/SKILL.md`（先自主尽调，再分批聚焦提 3~5 个带默认推荐的问题，直至 99.9% 把握再动手）。若问题属于“跑一下就能观测的客观事实”，自己先验证而非丢给用户猜。
-- **需要高可信逐项门禁或长循环精细打磨** → 路由至 `../three-agent-review/SKILL.md`（弹窗定提交策略 → 原子单元改动 → 基线快照 → 3 跨厂商模型中立盲审 3/3 `PASS`）。
-- **涉及前端加载抖动、CLS 或弱网体验治理** → 路由至 `../optimize-loading/SKILL.md`（Slow 3G 禁缓存 + 移动 `390×844` / 桌面 `1440×900` + 修复前录屏 + 根因治理 + 同条件复测）。
+- **目标模糊、高风险取舍或验收标准未定** → 遵循 `../w9-better-100x/SKILL.md`（先自主尽调，再分批聚焦提 3~5 个带默认推荐的问题，直至 99.9% 把握再动手）。若问题属于“跑一下就能观测的客观事实”，自己先验证而非丢给用户猜。
+- **需要高可信逐项门禁或长循环精细打磨** → 路由至 `../w9-three-agent-review/SKILL.md`（弹窗定提交策略 → 原子单元改动 → 基线快照 → 3 跨厂商模型中立盲审 3/3 `PASS`）。
+- **涉及前端加载抖动、CLS 或弱网体验治理** → 路由至 `../w9-optimize-loading/SKILL.md`（Slow 3G 禁缓存 + 移动 `390×844` / 桌面 `1440×900` + 修复前录屏 + 根因治理 + 同条件复测）。
 - **涉及 UI、图表或视觉交付** → 优先使用当前宿主内置浏览器渲染并**实际查看截图**后才算完成；严禁只看代码或编译通过即宣称视觉达标。
 - **涉及科研计算、仿真、统计复核或论文返修** → 强制读取 `principles/evidence-boundary.md` 与 `principles/clean-replay-reproducibility.md`，绝不将模拟数据、目标拟合或 smoke-test 混同为真实实测。
 - **需要多模型子代理、盲审或方案投票** → 先读取 `references/model-routing.md` 与 `~/.agents/w9stack-models.yaml`（如存在）；**严禁任何子代理使用 `fable` 系列模型**。
@@ -66,7 +66,7 @@ disable-model-invocation: true
 完整配置与替代梯度见 [`references/model-routing.md`](references/model-routing.md)：
 1. 启动多模型任务前，优先读取 `~/.agents/w9stack-models.yaml`（由 `/setup-w9stack` 生成）；使用 T3 Code `delegate_task` 前先调用一次 `orchestrator_capabilities` 核实实时模型与合法选项。
 2. **硬禁令**：所有子代理（原生子代理、`delegate_task`、workflow、swarm 等）**严禁使用任何 `fable` 系列模型**；主会话运行在 `fable` 上时必须显式指定非 `fable` 模型，禁止 `inherit`。
-3. **失败不静默重试**：子代理失败或超时不得在同一模型盲目重试；默认保留原模型、错误原因与已有进展并上报；仅在用户明确授权容错或 `three-agent-review` 等专职巡检门禁中，按配置梯度替换并明确标注“替代模型结果”。
+3. **失败不静默重试**：子代理失败或超时不得在同一模型盲目重试；默认保留原模型、错误原因与已有进展并上报；仅在用户明确授权容错或 `w9-three-agent-review` 等专职巡检门禁中，按配置梯度替换并明确标注“替代模型结果”。
 4. **独立新线程**：每次返工重审必须新建独立评审子代理，严禁复用旧评审线程继续追问。
 
 ---
@@ -84,11 +84,11 @@ disable-model-invocation: true
 按任务类型匹配下列 Playbook，打开对应的 `playbooks/<slug>.md` 并将其阶段转化为本次任务的执行清单（跳过某一步时明确注明原因）：
 
 ### 软件研发主线
-- **深度对齐与高杠杆交付** → [`playbooks/alignment-delivery.md`](playbooks/alignment-delivery.md)：目标开放、需求有关键空白、或期望带来质的飞跃（直接联动 `/better-100x`）。
+- **深度对齐与高杠杆交付** → [`playbooks/alignment-delivery.md`](playbooks/alignment-delivery.md)：目标开放、需求有关键空白、或期望带来质的飞跃（直接联动 `/w9-better-100x`）。
 - **新功能开发** → [`playbooks/feature.md`](playbooks/feature.md)：新增业务能力、接口、页面或模块。
 - **缺陷定位与根因修复** → [`playbooks/bug-fix.md`](playbooks/bug-fix.md)：报错、回归、异常状态或边界 bug 修复。
-- **三方盲审渐进式迭代** → [`playbooks/review-gate.md`](playbooks/review-gate.md)：要求高可信门禁、逐项打磨、多轮连续优化（直接联动 `/three-agent-review`）。
-- **加载过程与 CLS 抖动治理** → [`playbooks/loading-cls-audit.md`](playbooks/loading-cls-audit.md)：慢网冷启动布局偏移、骨架屏、字体跳动与交互抖动排查（直接联动 `/optimize-loading`）。
+- **三方盲审渐进式迭代** → [`playbooks/review-gate.md`](playbooks/review-gate.md)：要求高可信门禁、逐项打磨、多轮连续优化（直接联动 `/w9-three-agent-review`）。
+- **加载过程与 CLS 抖动治理** → [`playbooks/loading-cls-audit.md`](playbooks/loading-cls-audit.md)：慢网冷启动布局偏移、骨架屏、字体跳动与交互抖动排查（直接联动 `/w9-optimize-loading`）。
 - **UI / UX 视觉精修与盲评** → [`playbooks/ui-polish.md`](playbooks/ui-polish.md)：去模板化页面改版、响应式/平板适配、前后截图对比验收。
 
 ### 科研计算与论文主线

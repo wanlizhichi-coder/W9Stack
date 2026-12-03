@@ -30,19 +30,19 @@
       "summary": "W9Stack 复盘与扩展引擎：从真实任务中提炼可复用经验，规范化新增或迭代 Skill、Playbook、Principle，并自动校验与安装同步。"
     },
     {
-      "name": "better-100x",
+      "name": "w9-better-100x",
       "category": "domain",
       "track": "cross",
       "summary": "先自主尽调上下文，再分批聚焦提问（每次 3~5 个并附默认推荐）直至 99.9% 对齐验收标准，随后以高杠杆、无过度设计的方式交付质的飞跃成果。"
     },
     {
-      "name": "three-agent-review",
+      "name": "w9-three-agent-review",
       "category": "domain",
       "track": "cross",
       "summary": "启用通用三代理一致通过迭代流程：按用户输入拆分单元小改动，启动弹窗选自动提交合并或人工终审，每轮3模型盲审，未指明停止条件时默认至少完成100项通过优化。"
     },
     {
-      "name": "optimize-loading",
+      "name": "w9-optimize-loading",
       "category": "domain",
       "track": "engineering",
       "summary": "在慢网（Slow 3G）禁缓存与移动/桌面双端视口下审计加载与交互期布局偏移（CLS/抖动），先录修复前视频，再根因修复并同条件复测验证。"
@@ -52,7 +52,7 @@
     {
       "slug": "alignment-delivery",
       "track": "cross",
-      "linked_skill": "better-100x",
+      "linked_skill": "w9-better-100x",
       "summary": "需求深度对齐至 99.9% 把握与高杠杆克制交付"
     },
     {
@@ -70,13 +70,13 @@
     {
       "slug": "review-gate",
       "track": "cross",
-      "linked_skill": "three-agent-review",
+      "linked_skill": "w9-three-agent-review",
       "summary": "原子单元改动与三跨厂商模型中立盲审全票 PASS 门禁"
     },
     {
       "slug": "loading-cls-audit",
       "track": "engineering",
-      "linked_skill": "optimize-loading",
+      "linked_skill": "w9-optimize-loading",
       "summary": "Slow 3G 禁缓存双端 CLS 与交互抖动先录屏后根因修复闭环"
     },
     {

@@ -14,7 +14,7 @@
 | :--- | :--- | :--- |
 | **宿主适配** | 强绑定 Cursor（`poteto-agent`、`~/.cursor/rules/`、Bugbot、Cloud Agent） | 面向 **T3 Code / Codex / Claude Code / Antigravity** 通用设计；配置落盘至 `~/.agents/w9stack-models.yaml` |
 | **原则组织** | 24 条 `principle-*` 平铺为顶层 Skill，菜单冗长且易污染触发列表 | 收拢为 `skills/w9-mode/principles/*.md`，按需读取，不污染顶层 `/skill` 菜单 |
-| **核心能力底座** | 通用软件工程与 PR 栈为主 | 以已实战验证的 `/better-100x`、`/three-agent-review`、`/optimize-loading` 为核心支柱，支持持续扩展 |
+| **核心能力底座** | 通用软件工程与 PR 栈为主 | 以已实战验证的 `/w9-better-100x`、`/w9-three-agent-review`、`/w9-optimize-loading` 为核心支柱，支持持续扩展 |
 | **业务主线** | 纯软件工程 | **研发 + 科研双主线**，将“真实/模拟证据边界”、“`verify` + `clean-replay` 复现”与“期刊返修核查”提升为一等 Playbook |
 | **模型治理** | 默认 Grok + Opus 固定 slug | 严格基于宿主实时可用能力（如 `orchestrator_capabilities`），内置**严禁 `fable`**、三厂商（GPT/Gemini/Claude）独立盲审与透明故障替代 |
 

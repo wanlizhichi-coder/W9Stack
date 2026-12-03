@@ -1,5 +1,5 @@
 ---
-name: better-100x
+name: w9-better-100x
 description: "先自主尽调上下文，再分批聚焦提问（每次 3~5 个并附默认推荐）直至 99.9% 对齐验收标准，随后以高杠杆、无过度设计的方式交付质的飞跃成果。"
 disable-model-invocation: true
 ---

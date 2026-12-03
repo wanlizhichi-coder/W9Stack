@@ -1,5 +1,5 @@
 ---
-name: three-agent-review
+name: w9-three-agent-review
 description: "启用通用三代理一致通过迭代流程：按用户输入拆分单元小改动，启动弹窗选自动提交合并或人工终审，每轮3模型盲审，未指明停止条件时默认至少完成100项通过优化。"
 disable-model-invocation: true
 ---
@@ -18,7 +18,7 @@ disable-model-invocation: true
    - **选项 B：最后经我审查后再提交** — 每轮 3/3 `PASS` 后仅保留改动在工作区、不提交也不合并；全部轮次完成后汇总全部改动与 diff，待用户人工审查确认后再执行提交/合并。
 3. **核实可用模型**：先调用一次 `orchestrator_capabilities`，确认各提供方的 `providerInstanceId`、模型 ID 与合法选项名。
 4. **记录 Git 基准与分支上下文**：运行 `git status --short` 与 `git branch --show-current` 记录当前分支、目标合并分支（如在特性分支/worktree）以及流程启动前已有的未提交文件清单；后续提交与回滚**严禁破坏启动前的既有未提交改动**。（若目标目录非 Git 仓库，则改用目录备份实现快照与回滚，且跳过 commit/合并步骤。）
-5. **证据暂存路径**：将每轮净增量 diff、验证日志、基线快照及（如涉及 UI 时的）Before/After 截图保存在仓库外或 `.gitignore` 忽略目录（如 `/tmp/three-agent-review/round-<N>/`），避免误提交临时文件。
+5. **证据暂存路径**：将每轮净增量 diff、验证日志、基线快照及（如涉及 UI 时的）Before/After 截图保存在仓库外或 `.gitignore` 忽略目录（如 `/tmp/w9-three-agent-review/round-<N>/`），避免误提交临时文件。
 
 ## 主循环（每轮 Round N — 单个单元改动）
 
@@ -28,7 +28,7 @@ disable-model-invocation: true
 - 若存在 2 个及以上互斥方案需要抉择，先走下方 **「多方案三轻量模型投票」** 定案，再动手修改。
 
 ### 2. 记录本轮基线快照（与可选修改前证据）
-- **保存本轮基线快照**：在修改前记录当前工作区的精确状态（例如用临时索引 `GIT_INDEX_FILE=/tmp/three-agent-review/round-<N>-pre.idx` 执行 `git read-tree HEAD && git add -A && git write-tree` 得到 `BASE_TREE`，并记录当时已有未跟踪文件列表；非 Git 目录则备份拟改动文件至 `/tmp/three-agent-review/round-<N>/backup/`）。此快照同时用于：
+- **保存本轮基线快照**：在修改前记录当前工作区的精确状态（例如用临时索引 `GIT_INDEX_FILE=/tmp/w9-three-agent-review/round-<N>-pre.idx` 执行 `git read-tree HEAD && git add -A && git write-tree` 得到 `BASE_TREE`，并记录当时已有未跟踪文件列表；非 Git 目录则备份拟改动文件至 `/tmp/w9-three-agent-review/round-<N>/backup/`）。此快照同时用于：
   1. 提取**仅包含本轮净增量的 diff**（不混入流程前既有改动和前序已通过轮次）；
   2. 回滚时**仅撤销本轮改动**，绝不误伤流程前既有改动或「人工终审再提交」模式下前序已通过的轮次。
 - **涉及 UI/视觉/交互改动时**：优先使用当前宿主内置浏览器（如 T3 `preview_*`，未指定时不自启外部浏览器），在固定视口与页面状态下截取 **Before 截图**（绝对路径 PNG）。
@@ -36,7 +36,7 @@ disable-model-invocation: true
 ### 3. 实施单元改动、采集验证证据并冻结
 - 落地本轮单元改动并执行相应自检验证（如编译/构建、单测、类型检查、lint、命令行行为验证等，保留关键输出）。
 - 若涉及 UI/视觉改动，在**完全一致的视口、滚动位置与状态**下截取 **After 截图**（绝对路径 PNG），必要时成对补充关键交互态截图。
-- 导出本轮净增量 diff 至 `/tmp/three-agent-review/round-<N>/change.diff`（含本轮新增文件路径及内容摘要），主代理先自查无明显语法/编译/运行/渲染报错。
+- 导出本轮净增量 diff 至 `/tmp/w9-three-agent-review/round-<N>/change.diff`（含本轮新增文件路径及内容摘要），主代理先自查无明显语法/编译/运行/渲染报错。
 - **立即冻结工作区**：三代理评审结束前不得再修改任何文件。
 
 ### 4. 并行启动 3 个独立评审子代理

@@ -34,19 +34,19 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 
 | 命令 / Skill | 定位 |
 | :--- | :--- |
-| `/better-100x` | 事前极致对齐：先自主尽调上下文，再分批聚焦提问（3~5 题 + 默认推荐）至 99.9% 把握，高杠杆克制交付 |
-| `/three-agent-review` | 过程质量门禁：原子单元拆解 + 净增量基线快照 + 3 跨厂商模型中立盲审（3/3 全票 `PASS`）+ 三轻量投票 |
-| `/optimize-loading` | 弱网体验闭环：Slow 3G 禁缓存 + 移动/桌面双端视口 + 修复前录屏 + `PerformanceObserver` 量化 + 根因治理与复测 |
+| `/w9-better-100x` | 事前极致对齐：先自主尽调上下文，再分批聚焦提问（3~5 题 + 默认推荐）至 99.9% 把握，高杠杆克制交付 |
+| `/w9-three-agent-review` | 过程质量门禁：原子单元拆解 + 净增量基线快照 + 3 跨厂商模型中立盲审（3/3 全票 `PASS`）+ 三轻量投票 |
+| `/w9-optimize-loading` | 弱网体验闭环：Slow 3G 禁缓存 + 移动/桌面双端视口 + 修复前录屏 + `PerformanceObserver` 量化 + 根因治理与复测 |
 
 ### 3. 双主线场景剧本（`skills/w9-mode/playbooks/`，首批 8 套）
 
 | 分类 | Playbook | 核心闭环 |
 | :--- | :--- | :--- |
-| **研发主线** | `alignment-delivery` | 需求模糊或高风险改造 → 联动 `/better-100x` 对齐至 99.9% 再交付 |
+| **研发主线** | `alignment-delivery` | 需求模糊或高风险改造 → 联动 `/w9-better-100x` 对齐至 99.9% 再交付 |
 | **研发主线** | `feature` | 新功能开发 → 领域建模 → 原子实现 → 真实验证 |
 | **研发主线** | `bug-fix` | 缺陷治理 → 先复现 → 追根因 → 回归验证 |
-| **研发主线** | `review-gate` | 高质量/长循环打磨 → 联动 `/three-agent-review` 三模型盲审推进 |
-| **研发主线** | `loading-cls-audit` | 加载与交互抖动治理 → 联动 `/optimize-loading` 弱网双端前后录屏复测 |
+| **研发主线** | `review-gate` | 高质量/长循环打磨 → 联动 `/w9-three-agent-review` 三模型盲审推进 |
+| **研发主线** | `loading-cls-audit` | 加载与交互抖动治理 → 联动 `/w9-optimize-loading` 弱网双端前后录屏复测 |
 | **研发主线** | `ui-polish` | 去模板化 UI/UX 精修 → 视觉方向对齐 → 渲染并实看前后截图 |
 | **科研主线** | `research-repro` | 科研计算/仿真复现 → 真实与模拟硬隔离 → 独立 `verify` 与空目录 `clean-replay` |
 | **科研主线** | `paper-revision` | 期刊返修核查 → 审稿意见拆解 → 数据泄漏/方法学审查 → 合规措辞降调 |

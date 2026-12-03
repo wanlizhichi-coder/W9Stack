@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Setup W9Stack（多宿主模型与预算配置）
 
-为 `W9Stack` 生成或更新跨宿主通用的角色模型配置文件 `~/.agents/w9stack-models.yaml`，供 `/w9-mode`、`/three-agent-review` 及后续扩展技能统一读取，彻底解耦宿主差异（适配 T3 Code / Codex / Claude Code / Antigravity）。
+为 `W9Stack` 生成或更新跨宿主通用的角色模型配置文件 `~/.agents/w9stack-models.yaml`，供 `/w9-mode`、`/w9-three-agent-review` 及后续扩展技能统一读取，彻底解耦宿主差异（适配 T3 Code / Codex / Claude Code / Antigravity）。
 
 ---
 

@@ -2,7 +2,7 @@
 
 - **主线**：研发 / 跨领域通用
 - **适用场景**：目标开放、存在关键设计取舍、高风险重构，或希望用最小改动带来质的飞跃。
-- **直接联动**：[`../../better-100x/SKILL.md`](../../better-100x/SKILL.md)
+- **直接联动**：[`../../w9-better-100x/SKILL.md`](../../w9-better-100x/SKILL.md)
 - **必读原则**：`investigate-before-asking`、`align-to-999`、`high-leverage-restraint`、`prove-it-works`
 
 ## 执行步骤

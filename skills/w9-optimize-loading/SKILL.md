@@ -1,5 +1,5 @@
 ---
-name: optimize-loading
+name: w9-optimize-loading
 description: "在慢网（Slow 3G）禁缓存与移动/桌面双端视口下审计加载与交互期布局偏移（CLS/抖动），先录修复前视频，再根因修复并同条件复测验证。"
 disable-model-invocation: true
 ---
@@ -33,7 +33,7 @@ disable-model-invocation: true
 
 1. **录制修复前视频（存临时目录，严禁进 Git）**：
    - 按「页面 × 双端视口」及「核心业务交互流程」录制修复前完整过程视频；
-   - 统一存放在仓库外临时目录（例如 `/tmp/optimize-loading/<project>-<timestamp>/before/`），确保**绝不写入或提交到 Git 仓库**。
+   - 统一存放在仓库外临时目录（例如 `/tmp/w9-optimize-loading/<project>-<timestamp>/before/`），确保**绝不写入或提交到 Git 仓库**。
 2. **注入 `PerformanceObserver` 量化采集**：
    - 在页面导航前通过 `addInitScript` 注入 `PerformanceObserver` 监听 `type: 'layout-shift'`（`buffered: true`），记录：
      - 累计 CLS 与最大 Session Window CLS（`!entry.hadRecentInput`）；
@@ -75,7 +75,7 @@ disable-model-invocation: true
 ## 阶段四：同条件复测与前后对比交付
 
 1. 修复完成后，在**完全相同的 Slow 3G 限速、禁用缓存、移动端（`390×844`）与桌面端（`1440×900`）视口**下，对所有覆盖页面与核心交互流程执行完整复测。
-2. 录制修复后视频至同批次临时目录（如 `/tmp/optimize-loading/<project>-<timestamp>/after/`），重新采集 CLS 指标，并**实际查看双端关键状态截图**，核实无窄屏溢出、长文案截断或视觉回归。
+2. 录制修复后视频至同批次临时目录（如 `/tmp/w9-optimize-loading/<project>-<timestamp>/after/`），重新采集 CLS 指标，并**实际查看双端关键状态截图**，核实无窄屏溢出、长文案截断或视觉回归。
 3. 执行 `git status` 核查，确认没有任何临时视频或排查脚本混入工作区。
 4. 输出简洁清晰的前后对比报告：
    - **复测条件确认**：网络限速参数、禁缓存方式、双端视口与所用自动化工具；
