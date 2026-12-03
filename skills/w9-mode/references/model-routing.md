@@ -6,7 +6,7 @@
 
 ## 1. 配置读取优先级
 
-1. **优先读取用户配置**：`~/.agents/w9stack-models.yaml`（由 `/setup-w9stack` 生成）。
+1. **优先读取用户配置**：`~/.agents/w9stack-models.yaml`（由 `/w9-setup` 生成）。
 2. **实时能力校验**：在 T3 Code 环境下调用 `delegate_task` 前，每会话先调用一次 `orchestrator_capabilities`，核实 `providerInstanceId`、模型 ID 与合法选项名；不传未经确认的模型名。
 3. **无配置文件时的兜底**：从宿主实时可用模型中按跨提供方原则择优匹配，并遵循下方全部硬红线。
 

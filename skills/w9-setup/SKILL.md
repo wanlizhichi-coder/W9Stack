@@ -1,5 +1,5 @@
 ---
-name: setup-w9stack
+name: w9-setup
 description: "交互式配置 W9Stack 各角色模型池与推理预算，严格排除 fable 系列，生成跨宿主通用的 ~/.agents/w9stack-models.yaml。"
 disable-model-invocation: true
 ---
@@ -48,7 +48,7 @@ disable-model-invocation: true
 以清晰、幂等的 YAML 结构整文件写入 `~/.agents/w9stack-models.yaml`（示例骨架）：
 
 ```yaml
-# W9Stack 跨宿主角色模型配置（由 /setup-w9stack 生成与更新）
+# W9Stack 跨宿主角色模型配置（由 /w9-setup 生成与更新）
 # 约束：严禁写入任何 fable 系列模型；多模型评审席位须跨提供方
 schema_version: 1
 updated_at: "YYYY-MM-DD"

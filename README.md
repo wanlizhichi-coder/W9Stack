@@ -9,7 +9,7 @@
 ## 架构总览（四层模型）
 
 ```text
-L0  配置与适配层      setup-w9stack           → ~/.agents/w9stack-models.yaml（角色→模型池、预算、禁 fable）
+L0  配置与适配层      w9-setup                → ~/.agents/w9stack-models.yaml（角色→模型池、预算、禁 fable）
 L1  总控与演进层      w9-mode / w9-help / w9-evolve
 L2  场景剧本层        skills/w9-mode/playbooks/*.md   （研发 + 科研双主线可执行步骤清单）
 L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/*.md（按需加载）
@@ -27,18 +27,19 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 | :--- | :--- |
 | `/w9-mode` | W9Stack 总控模式：硬性门禁、原则按需触发、多模型编排、研发/科研 Playbook 路由 |
 | `/w9-help` | 导航与选型助手：按场景推荐 Playbook、Skill 或 Principle，不越权改动文件 |
-| `/setup-w9stack` | 交互式配置各角色模型与推理预算，写入跨宿主通用的 `~/.agents/w9stack-models.yaml` |
+| `/w9-setup` | 交互式配置各角色模型与推理预算，写入跨宿主通用的 `~/.agents/w9stack-models.yaml` |
 | `/w9-evolve` | 复盘与扩展引擎：将新工作流沉淀为标准化 Skill / Playbook / Principle 并自动校验安装 |
 
-### 2. 领域自研技能（首批 3 个，持续扩展）
+### 2. 领域自研技能（4 个，持续扩展）
 
 | 命令 / Skill | 定位 |
 | :--- | :--- |
 | `/w9-better-100x` | 事前极致对齐：先自主尽调上下文，再分批聚焦提问（3~5 题 + 默认推荐）至 99.9% 把握，高杠杆克制交付 |
 | `/w9-three-agent-review` | 过程质量门禁：原子单元拆解 + 净增量基线快照 + 3 跨厂商模型中立盲审（3/3 全票 `PASS`）+ 三轻量投票 |
 | `/w9-optimize-loading` | 弱网体验闭环：Slow 3G 禁缓存 + 移动/桌面双端视口 + 修复前录屏 + `PerformanceObserver` 量化 + 根因治理与复测 |
+| `/w9-autopilot` | 自动化 Bot 设计师：访谈厘清 Goal vs. Process、隐性规则与反馈闭环，在 T3 Code 落盘独立单职责项目、脚本、试跑与定时/Webhook 自动巡航 |
 
-### 3. 双主线场景剧本（`skills/w9-mode/playbooks/`，首批 8 套）
+### 3. 双主线场景剧本（`skills/w9-mode/playbooks/`，9 套）
 
 | 分类 | Playbook | 核心闭环 |
 | :--- | :--- | :--- |
@@ -48,6 +49,7 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 | **研发主线** | `review-gate` | 高质量/长循环打磨 → 联动 `/w9-three-agent-review` 三模型盲审推进 |
 | **研发主线** | `loading-cls-audit` | 加载与交互抖动治理 → 联动 `/w9-optimize-loading` 弱网双端前后录屏复测 |
 | **研发主线** | `ui-polish` | 去模板化 UI/UX 精修 → 视觉方向对齐 → 渲染并实看前后截图 |
+| **跨领域** | `auto-bot-design` | 重复工作自动化托管 → 联动 `/w9-autopilot` 访谈设计独立单职责 Bot 与自动巡航 |
 | **科研主线** | `research-repro` | 科研计算/仿真复现 → 真实与模拟硬隔离 → 独立 `verify` 与空目录 `clean-replay` |
 | **科研主线** | `paper-revision` | 期刊返修核查 → 审稿意见拆解 → 数据泄漏/方法学审查 → 合规措辞降调 |
 
@@ -87,7 +89,7 @@ python3 scripts/install.py --sync-macs
 在任意支持 Agent Skills 的宿主会话中运行：
 
 ```text
-/setup-w9stack
+/w9-setup
 ```
 
 ### 4. 启动任务

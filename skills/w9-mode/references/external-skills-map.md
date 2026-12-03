@@ -11,6 +11,7 @@
 | `../w9-better-100x/SKILL.md` | 极致尽调 + 99.9% 对齐 + 高杠杆交付 | 需求开放、高风险改造、架构定型前 |
 | `../w9-three-agent-review/SKILL.md` | 原子单元改动 + 三跨厂商盲审 3/3 `PASS` | 高可信迭代、多轮连续精细打磨、严格门禁 |
 | `../w9-optimize-loading/SKILL.md` | Slow 3G 禁缓存双端 CLS 与交互抖动根因治理 | 前端首屏/异步加载抖动、骨架屏与交互控件变形 |
+| `../w9-autopilot/SKILL.md` | 访谈式单职责自动化 Bot 设计、试跑与定时/Webhook 托管 | 重复工作自动化、长期巡检、事件响应 Bot 落地与升级 |
 
 ---
 
