@@ -1,0 +1,163 @@
+{
+  "name": "W9Stack",
+  "version": "0.1.0",
+  "description": "Personal AI Agent workflow stack for software engineering and research reproducibility, inspired by pstack.",
+  "mode_skill": "w9-mode",
+  "config_path": "~/.agents/w9stack-models.yaml",
+  "skills": [
+    {
+      "name": "w9-mode",
+      "category": "core",
+      "track": "cross",
+      "summary": "W9Stack 总控模式：面向软件研发与科研计算双主线，提供硬性门禁、按需原则、跨厂商多模型编排与 Playbook 场景路由。"
+    },
+    {
+      "name": "w9-help",
+      "category": "core",
+      "track": "cross",
+      "summary": "W9Stack 导航与选型助手：按任务场景推荐匹配的 Playbook、Skill、原则或扩展方式，只给建议与示例命令，不越权改动文件。"
+    },
+    {
+      "name": "setup-w9stack",
+      "category": "core",
+      "track": "cross",
+      "summary": "交互式配置 W9Stack 各角色模型池与推理预算，严格排除 fable 系列，生成跨宿主通用的 ~/.agents/w9stack-models.yaml。"
+    },
+    {
+      "name": "w9-evolve",
+      "category": "core",
+      "track": "cross",
+      "summary": "W9Stack 复盘与扩展引擎：从真实任务中提炼可复用经验，规范化新增或迭代 Skill、Playbook、Principle，并自动校验与安装同步。"
+    },
+    {
+      "name": "better-100x",
+      "category": "domain",
+      "track": "cross",
+      "summary": "先自主尽调上下文，再分批聚焦提问（每次 3~5 个并附默认推荐）直至 99.9% 对齐验收标准，随后以高杠杆、无过度设计的方式交付质的飞跃成果。"
+    },
+    {
+      "name": "three-agent-review",
+      "category": "domain",
+      "track": "cross",
+      "summary": "启用通用三代理一致通过迭代流程：按用户输入拆分单元小改动，启动弹窗选自动提交合并或人工终审，每轮3模型盲审，未指明停止条件时默认至少完成100项通过优化。"
+    },
+    {
+      "name": "optimize-loading",
+      "category": "domain",
+      "track": "engineering",
+      "summary": "在慢网（Slow 3G）禁缓存与移动/桌面双端视口下审计加载与交互期布局偏移（CLS/抖动），先录修复前视频，再根因修复并同条件复测验证。"
+    }
+  ],
+  "playbooks": [
+    {
+      "slug": "alignment-delivery",
+      "track": "cross",
+      "linked_skill": "better-100x",
+      "summary": "需求深度对齐至 99.9% 把握与高杠杆克制交付"
+    },
+    {
+      "slug": "feature",
+      "track": "engineering",
+      "linked_skill": null,
+      "summary": "新功能开发：领域建模、原子拆分与端到端实测"
+    },
+    {
+      "slug": "bug-fix",
+      "track": "engineering",
+      "linked_skill": null,
+      "summary": "缺陷治理：先复现、追根因、补防回归测试"
+    },
+    {
+      "slug": "review-gate",
+      "track": "cross",
+      "linked_skill": "three-agent-review",
+      "summary": "原子单元改动与三跨厂商模型中立盲审全票 PASS 门禁"
+    },
+    {
+      "slug": "loading-cls-audit",
+      "track": "engineering",
+      "linked_skill": "optimize-loading",
+      "summary": "Slow 3G 禁缓存双端 CLS 与交互抖动先录屏后根因修复闭环"
+    },
+    {
+      "slug": "ui-polish",
+      "track": "engineering",
+      "linked_skill": null,
+      "summary": "UI/UX 去模板化视觉精修、响应式零溢出与前后截图验收"
+    },
+    {
+      "slug": "research-repro",
+      "track": "research",
+      "linked_skill": null,
+      "summary": "科研计算复现、真实与模拟隔离、独立 verify 与空目录 clean-replay"
+    },
+    {
+      "slug": "paper-revision",
+      "track": "research",
+      "linked_skill": null,
+      "summary": "期刊返修审稿意见拆解、时间/数据泄漏核查、折内重跑与合规措辞降调"
+    }
+  ],
+  "principles": [
+    {
+      "slug": "investigate-before-asking",
+      "group": "alignment",
+      "summary": "先自主尽调仓库与上下文，杜绝盲问可自行查证的事实"
+    },
+    {
+      "slug": "align-to-999",
+      "group": "alignment",
+      "summary": "关键空白分批聚焦提 3~5 题并附默认推荐，对齐至 99.9% 再动手"
+    },
+    {
+      "slug": "high-leverage-restraint",
+      "group": "alignment",
+      "summary": "攻克最大杠杆点、先减后加，拒绝过度设计与无关大改"
+    },
+    {
+      "slug": "fix-root-causes",
+      "group": "engineering",
+      "summary": "追至首个出错源头根因治理，禁止遮罩/兜底式假修复"
+    },
+    {
+      "slug": "model-the-domain",
+      "group": "engineering",
+      "summary": "先定领域数据形状、类型契约与合法状态空间，消除分散条件分支"
+    },
+    {
+      "slug": "atomic-verifiable-units",
+      "group": "engineering",
+      "summary": "按原子可验证小单元推进，改前留精确基线快照确保无损回滚"
+    },
+    {
+      "slug": "prove-it-works",
+      "group": "research",
+      "summary": "以真实运行态输出、截图或录屏验收，不拿编译通过当完成"
+    },
+    {
+      "slug": "evidence-boundary",
+      "group": "research",
+      "summary": "严格隔离真实实测、原始复现与模拟校准，直面缺陷与泄漏"
+    },
+    {
+      "slug": "clean-replay-reproducibility",
+      "group": "research",
+      "summary": "标配独立 verify 脚本、空目录 clean-replay 与产物校验清单"
+    },
+    {
+      "slug": "cross-provider-blind-review",
+      "group": "collaboration",
+      "summary": "跨提供方中立盲审、严禁 fable、失败留痕并透明标注替代模型"
+    },
+    {
+      "slug": "guard-context-and-boundaries",
+      "group": "collaboration",
+      "summary": "保护上下文预算、不可逆操作必停、严守零凭据与隐私脱敏"
+    },
+    {
+      "slug": "encode-lessons-in-structure",
+      "group": "collaboration",
+      "summary": "重复纠偏固化为脚本校验、原则或剧本，不依赖反复口头提醒"
+    }
+  ]
+}

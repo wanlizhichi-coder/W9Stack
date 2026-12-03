@@ -1,0 +1,50 @@
+# W9Stack 外部与共生技能协作地图
+
+`W9Stack` 与本机已有的第三方 Skill 及原版 `pstack` **平行共存、互不取代**。本表说明在不同场景下可以按需联动的外部技能；如果运行环境未安装对应技能，直接采用等价的原生工具与内置步骤即可，不得阻塞主流程。
+
+---
+
+## 1. W9Stack 核心自研技能（第一优先级）
+
+| 技能 | 定位 | 典型触发时机 |
+| :--- | :--- | :--- |
+| `../better-100x/SKILL.md` | 极致尽调 + 99.9% 对齐 + 高杠杆交付 | 需求开放、高风险改造、架构定型前 |
+| `../three-agent-review/SKILL.md` | 原子单元改动 + 三跨厂商盲审 3/3 `PASS` | 高可信迭代、多轮连续精细打磨、严格门禁 |
+| `../optimize-loading/SKILL.md` | Slow 3G 禁缓存双端 CLS 与交互抖动根因治理 | 前端首屏/异步加载抖动、骨架屏与交互控件变形 |
+
+---
+
+## 2. 共生原版 `pstack` 精选技能（按需借力）
+
+当本机保留了原版 `pstack` 时，以下只读或专项叶子技能可直接按需调用：
+
+| 场景 | 可联动原版技能 | 降级替代方案（未安装时） |
+| :--- | :--- | :--- |
+| 深挖复杂子系统的真实运行路径与分层归属 | `how` | 主代理直接检索源码入口与调用链并给文件行号证据 |
+| 追溯历史设计动机与数值/决策来源 | `why` | 查阅 `git log`/`git blame`、ADR 与相关提交记录 |
+| 证明小改动未波及外部调用方 | `blast-radius` | 全局引用检索 + 边界回归测试验证 |
+| 清理文档或说明中的 AI 腔与套话 | `unslop` | 按 `w9-mode` 回复规范自查去套话、改短句 |
+| 性能基准数据可信度核验 | `benchmark-checklist` | 核查冷/热缓存、样本量、方差与变量隔离 |
+
+---
+
+## 3. 前端、UI 审美与自动化验证技能
+
+| 场景 | 推荐共生技能 | 说明 |
+| :--- | :--- | :--- |
+| 产品界面设计、审计、动效与无障碍打磨 | `impeccable` | 适合 Web/产品 UI 系统级精修 |
+| 多设计方向同屏对比与截图迭代 | `oil-ui` | 适合探索视觉层级与去模板化改版 |
+| Playwright 自动化测试、截图与日志采集 | `webapp-testing` | 宿主内置浏览器不满足 CDP/弱网/录屏时首选 |
+| 系统架构与数据库 Schema 设计评审 | `architecture-designer` / `database-schema-designer` | 复杂后端建表与边界设计前辅助把关 |
+
+---
+
+## 4. 科研计算、论文写作与出版级制图技能
+
+| 场景 | 推荐共生技能 | 说明 |
+| :--- | :--- | :--- |
+| Nature/Science/IEEE 出版级多子图可视化 | `scientific-visualization` | 色盲安全配色、矢量导出与视觉自检 |
+| 学术流程图 / 社科框架图 / PRISMA 流程图 | `draw-academic-algorithm-flowcharts` / `draw-humanities-social-science-frameworks` / `draw-prisma-study-selection-flow-diagrams` | 可编辑矢量源图 + 300 PPI 高清输出 |
+| 科研机理图设计与复刻（draw.io/PPT） | `design-scientific-figure` / `recreate-scientific-figure` / `audit-scientific-figure` | 从简报设计或逐面板复刻并做视觉评审 |
+| 中英文论文与审稿回复润色（守证据边界） | `academic-human-polish` / `humanizer-academic-zh` | 严格保真原始数据与边界，不夸大结论 |
+| 学位论文 DOCX 样式统一与 Zotero 引文管理 | `unify-thesis-docx-styles` / `manage-zotero-docx-citations` | 语义样式规范与引文域刷新 |

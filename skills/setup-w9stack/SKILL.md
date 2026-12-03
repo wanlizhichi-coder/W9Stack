@@ -1,0 +1,101 @@
+---
+name: setup-w9stack
+description: "交互式配置 W9Stack 各角色模型池与推理预算，严格排除 fable 系列，生成跨宿主通用的 ~/.agents/w9stack-models.yaml。"
+disable-model-invocation: true
+---
+
+# Setup W9Stack（多宿主模型与预算配置）
+
+为 `W9Stack` 生成或更新跨宿主通用的角色模型配置文件 `~/.agents/w9stack-models.yaml`，供 `/w9-mode`、`/three-agent-review` 及后续扩展技能统一读取，彻底解耦宿主差异（适配 T3 Code / Codex / Claude Code / Antigravity）。
+
+---
+
+## 执行步骤
+
+### 1. 探测当前宿主实时可用模型
+
+1. 若当前环境存在 `orchestrator_capabilities` 工具，**必须先调用一次**获取实时可用的提供方实例、模型 ID 与合法参数（如 `reasoningEffort` / `thought_level` / `effort` / `fastMode` / `serviceTier`）。
+2. 若当前宿主无能力查询工具，列出当前会话明确可用的模型列表；实在无法探测时请用户确认可用模型 ID。
+3. **强制过滤红线**：从候选池中**彻底剔除所有 `fable` 系列模型**（任何名称包含 `fable` 的模型，如 `fable`、`claude-fable-*`）。严禁将 `fable` 写入配置文件的任何席位或替补池。
+
+### 2. 读取现有配置（如存在）
+
+检查 `~/.agents/w9stack-models.yaml` 是否存在：
+- 若存在，读取当前 `budget` 与各角色配置作为默认值展示，保留用户先前自定义的有效模型。
+- 若不存在，使用 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md) 中的默认角色结构，并仅保留第 1 步探测确认存在的真实模型 ID。
+
+### 3. 交互确认预算与角色映射
+
+优先使用宿主原生交互提问工具（如 `ask_question` / `AskUserQuestion`），分最多 2 步完成确认：
+
+1. **选择默认推理预算档位**：
+   - `high`（推荐）：复杂开发、科研核验与三方盲审用高推理档，轻量投票用低推理档；
+   - `max`：关键架构、困难并发或核心科研证明追求上限推理；
+   - `balanced`：常规开发用中等推理档，仅核心盲审与难题升档；
+   - `economy`：控制 token 消耗，更多角色走轻量模型或 `inherit-non-fable`。
+2. **确认角色映射表**（向用户展示预览表格后再确认是否微调）：
+   - `primary_coding`：常规功能开发、重构与脚本实现；
+   - `hardest_tasks`：跨模块架构设计、棘手并发、科研方法学核查与根因攻坚；
+   - `research_verify`：科研计算复现核对、统计/不等式验证与证据审计；
+   - `review_panel`：三方独立盲审 3 席位（必须覆盖不同提供方，如 GPT / Gemini / Claude）；
+   - `vote_panel`：互斥方案三轻量模型投票 3 席位（跨提供方、低延迟）；
+   - `fallback_order`：容错替代优先级（默认 `[gemini, claude, gpt]`，且严禁与其余席位重复、严禁 `fable`）。
+
+> 校验要求：写入配置的所有模型 ID 必须是第 1 步探测确认可用的非 `fable` 模型（或明确标注的占位别名 `inherit-non-fable`）。
+
+### 4. 原子写入 `~/.agents/w9stack-models.yaml`
+
+以清晰、幂等的 YAML 结构整文件写入 `~/.agents/w9stack-models.yaml`（示例骨架）：
+
+```yaml
+# W9Stack 跨宿主角色模型配置（由 /setup-w9stack 生成与更新）
+# 约束：严禁写入任何 fable 系列模型；多模型评审席位须跨提供方
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+budget: high
+
+policies:
+  ban_patterns:
+    - "fable"
+  silent_fallback: false
+  fallback_provider_order:
+    - gemini
+    - claude
+    - gpt
+
+roles:
+  primary_coding:
+    model: "<confirmed-coding-model>"
+    options: {}
+  hardest_tasks:
+    model: "<confirmed-strong-model>"
+    options: {}
+  research_verify:
+    model: "<confirmed-reasoning-model>"
+    options: {}
+  review_panel:
+    - provider: codex
+      model: "<confirmed-gpt-model>"
+      options: {}
+    - provider: antigravity
+      model: "<confirmed-gemini-model>"
+      options: {}
+    - provider: claude
+      model: "<confirmed-claude-model>"
+      options: {}
+  vote_panel:
+    - provider: antigravity
+      model: "<confirmed-gemini-light-model>"
+      options: {}
+    - provider: claude
+      model: "<confirmed-claude-light-model>"
+      options: {}
+    - provider: codex
+      model: "<confirmed-gpt-light-model>"
+      options: {}
+```
+
+### 5. 校验与生效说明
+
+1. 回读 `~/.agents/w9stack-models.yaml`，核验无 `fable` 字样、无真实 API Key 或敏感凭据。
+2. 告知用户配置已落盘路径及各角色最终映射；如需同步至其他 Mac，提示该文件独立于公开 Git 仓库，可按需复制或随本地同步策略管理。
