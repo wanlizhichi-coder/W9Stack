@@ -11,14 +11,25 @@ import sys
 import tempfile
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from manifest_schema import load_manifest_file  # noqa: E402
+
+REPO_ROOT = SCRIPT_DIR.parent
 STACK_JSON = REPO_ROOT / "stack.json"
 SKILLS_SRC = REPO_ROOT / "skills"
 MARKER_FILE = ".w9stack-managed"
 
 
-def load_manifest() -> dict:
-    return json.loads(STACK_JSON.read_text(encoding="utf-8"))
+def load_manifest():
+    manifest, errors = load_manifest_file(STACK_JSON)
+    if manifest is None or errors:
+        for err in errors:
+            print(f"ERROR: {err}", file=sys.stderr)
+        raise SystemExit(1)
+    return manifest
 
 
 def copy_skill_dir(src: Path, dst: Path, version: str, dry_run: bool) -> None:
@@ -118,8 +129,8 @@ def main() -> int:
             return rc
 
     manifest = load_manifest()
-    version = manifest.get("version", "0.1.0")
-    declared_names = [item["name"] for item in manifest.get("skills", [])]
+    version = manifest.version
+    declared_names = [item.name for item in manifest.skills]
     declared_set = set(declared_names)
 
     # Prune retired W9Stack-managed skills removed from stack.json

@@ -34,6 +34,7 @@ disable-model-invocation: true
    - `balanced`：常规开发用中等推理档，仅核心盲审与难题升档；
    - `economy`：控制 token 消耗，更多角色走轻量模型或 `inherit-non-fable`。
 2. **确认角色映射表**（向用户展示预览表格后再确认是否微调）：
+   - `swarm_workers`：`/w9-swarm` 与 `/w9-better-100x` 按复杂度动态调度的不限个数并发子代理（按切片分级 `low`/`high`/`max`）；
    - `primary_coding`：常规功能开发、重构与脚本实现；
    - `hardest_tasks`：跨模块架构设计、棘手并发、科研方法学核查与根因攻坚；
    - `research_verify`：科研计算复现核对、统计/不等式验证与证据审计；
@@ -64,6 +65,9 @@ policies:
     - gpt
 
 roles:
+  swarm_workers:
+    model: "<confirmed-worker-model>"
+    options: {}
   primary_coding:
     model: "<confirmed-coding-model>"
     options: {}

@@ -4,13 +4,23 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from manifest_schema import (  # noqa: E402
+    ALLOWED_PRINCIPLE_GROUPS,
+    ALLOWED_SKILL_CATEGORIES,
+    ALLOWED_TRACKS,
+    KEBAB_RE,
+    MAX_SKILL_DESCRIPTION_CHARS,
+)
+
+REPO_ROOT = SCRIPT_DIR.parent
 STACK_JSON = REPO_ROOT / "stack.json"
-KEBAB_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 def load_manifest() -> dict:
@@ -28,8 +38,14 @@ def ensure_valid_name(name: str) -> None:
 
 def create_skill(args: argparse.Namespace) -> None:
     ensure_valid_name(args.name)
-    if len(args.summary) > 160:
-        raise SystemExit(f"ERROR: summary must be <= 160 chars (got {len(args.summary)}).")
+    if args.name.startswith("principle-"):
+        raise SystemExit(
+            f"ERROR: top-level principle skill {args.name!r} is forbidden; use 'playbook' or 'principle' subcommand."
+        )
+    if "\n" in args.summary or "\r" in args.summary:
+        raise SystemExit("ERROR: summary must be single-line.")
+    if len(args.summary) > MAX_SKILL_DESCRIPTION_CHARS:
+        raise SystemExit(f"ERROR: summary must be <= {MAX_SKILL_DESCRIPTION_CHARS} chars (got {len(args.summary)}).")
     manifest = load_manifest()
     if any(s["name"] == args.name for s in manifest["skills"]):
         raise SystemExit(f"ERROR: skill {args.name!r} already exists in stack.json.")
@@ -85,6 +101,8 @@ def create_playbook(args: argparse.Namespace) -> None:
     manifest = load_manifest()
     if any(p["slug"] == args.name for p in manifest["playbooks"]):
         raise SystemExit(f"ERROR: playbook {args.name!r} already exists in stack.json.")
+    if args.linked_skill and not any(s["name"] == args.linked_skill for s in manifest["skills"]):
+        raise SystemExit(f"ERROR: linked_skill {args.linked_skill!r} does not exist in stack.json.")
 
     pb_path = REPO_ROOT / "skills" / "w9-mode" / "playbooks" / f"{args.name}.md"
     if pb_path.exists():
@@ -165,22 +183,22 @@ def main() -> int:
 
     p_skill = sub.add_parser("skill", help="Create a new top-level W9Stack skill")
     p_skill.add_argument("name", help="Skill ID in kebab-case")
-    p_skill.add_argument("--summary", required=True, help="Single-line description (<=160 chars)")
-    p_skill.add_argument("--category", default="domain", choices=["core", "domain"])
-    p_skill.add_argument("--track", default="cross", choices=["engineering", "research", "cross"])
+    p_skill.add_argument("--summary", required=True, help=f"Single-line description (<={MAX_SKILL_DESCRIPTION_CHARS} chars)")
+    p_skill.add_argument("--category", default="domain", choices=list(ALLOWED_SKILL_CATEGORIES))
+    p_skill.add_argument("--track", default="cross", choices=list(ALLOWED_TRACKS))
     p_skill.set_defaults(func=create_skill)
 
     p_pb = sub.add_parser("playbook", help="Create a new playbook under w9-mode")
     p_pb.add_argument("name", help="Playbook slug in kebab-case")
     p_pb.add_argument("--summary", required=True, help="When this playbook applies")
-    p_pb.add_argument("--track", default="engineering", choices=["engineering", "research", "cross"])
+    p_pb.add_argument("--track", default="engineering", choices=list(ALLOWED_TRACKS))
     p_pb.add_argument("--linked-skill", default=None, help="Optional linked top-level skill name")
     p_pb.set_defaults(func=create_playbook)
 
     p_pr = sub.add_parser("principle", help="Create a new atomic principle under w9-mode")
     p_pr.add_argument("name", help="Principle slug in kebab-case")
     p_pr.add_argument("--summary", required=True, help="Trigger and core requirement summary")
-    p_pr.add_argument("--group", default="engineering", choices=["alignment", "engineering", "research", "collaboration"])
+    p_pr.add_argument("--group", default="engineering", choices=list(ALLOWED_PRINCIPLE_GROUPS))
     p_pr.set_defaults(func=create_principle)
 
     args = parser.parse_args()
