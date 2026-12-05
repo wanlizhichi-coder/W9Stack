@@ -11,7 +11,7 @@
 ```text
 L0  配置与适配层      w9-setup                → ~/.agents/w9stack-models.yaml（角色→模型池、预算、禁 fable）
 L1  总控与演进层      w9-mode / w9-help / w9-evolve
-L2  场景剧本层        skills/w9-mode/playbooks/*.md + skills/w9-mode/references/research-pipeline/（双主线剧本与科研细则手册）
+L2  场景剧本层        skills/w9-mode/playbooks/*.md + skills/w9-mode/references/paper-pipeline/（双主线剧本与科研细则手册）
 L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/*.md（按需加载）
 ```
 
@@ -34,7 +34,7 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 
 | 命令 / Skill | 定位 |
 | :--- | :--- |
-| `/w9-better-100x` | 跨项目/论文/方案通用：内置五维许愿杠杆透镜（100x 跃升 / 50% 减法 / 红队破洞 / 无限时间重审 / Top 1% 打磨），先自主尽调再分批聚焦提问对齐至 99.9%，支持纯诊断/单维点菜，并按复杂度主动调度不限个数非 `fable` 子代理高杠杆交付 |
+| `/w9-better-100x` | 跨项目/论文/方案通用：内置四维许愿杠杆透镜（100x 跃升 / 50% 减法 / 缺陷转属性测试 / 隐式不变量证明或反例），先自主尽调再分批聚焦提问对齐至 99.9%，支持纯诊断/单维点菜，并按复杂度主动调度不限个数非 `fable` 子代理高杠杆交付 |
 | `/w9-swarm` | 弹性多子代理协同引擎：主线程根据任务复杂度主动调度不限个数的子代理（严禁 `fable 5.2` 及任何 `fable` 系列），契约先行、写隔离并发与主线程集成实测 |
 | `/w9-multi-agent-review` | 过程质量门禁：原子单元拆解 + 净增量基线快照 + 按情况选派 3–5 个跨厂商模型中立盲审（全票 `PASS`）+ 3–5 轻量投票 |
 | `/w9-optimize-loading` | 弱网体验闭环：Slow 3G 禁缓存 + 移动/桌面双端视口 + 修复前录屏 + `PerformanceObserver` 量化 + 根因治理与复测 |
@@ -44,7 +44,7 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 
 | 分类 | Playbook | 核心闭环 |
 | :--- | :--- | :--- |
-| **跨领域** | `alignment-delivery` | 项目/论文/方案深度体检或高杠杆改造 → 联动 `/w9-better-100x` 五维许愿透镜诊断、99.9% 对齐或纯诊断体检与弹性非 `fable` 子代理交付 |
+| **跨领域** | `alignment-delivery` | 项目/论文/方案深度体检或高杠杆改造 → 联动 `/w9-better-100x` 四维许愿透镜诊断、99.9% 对齐或纯诊断体检与弹性非 `fable` 子代理交付 |
 | **跨领域** | `swarm-orchestration` | 复杂跨模块/多维度任务 → 联动 `/w9-swarm` 弹性调度不限个数非 `fable` 子代理并发推进与主线程实测集成 |
 | **研发主线** | `feature` | 新功能开发 → 领域建模 → 原子实现 → 真实验证 |
 | **研发主线** | `bug-fix` | 缺陷治理 → 先复现 → 追根因 → 回归验证 |
@@ -52,7 +52,7 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 | **研发主线** | `loading-cls-audit` | 加载与交互抖动治理 → 联动 `/w9-optimize-loading` 弱网双端前后录屏复测 |
 | **研发主线** | `ui-polish` | 去模板化 UI/UX 精修 → 视觉方向对齐 → 渲染并实看前后截图 |
 | **跨领域** | `auto-bot-design` | 重复工作自动化托管 → 联动 `/w9-autopilot` 访谈设计独立单职责 Bot 与自动巡航 |
-| **科研主线（唯一）** | `research-pipeline` | 科研全自动流水线（Stage 0–8 九阶段第一性原理闭环 + 返修回环）：启动盘点 → 前沿侦察 → 假设立项 → 协议冻结 → Kill-Test 探针 → 全量证据独立复核 → 主张账本与大纲 → 图表先行与成文 → 实渲染、3–5 席模拟审稿与零改动封包；配 4 份操作手册（[`skills/w9-mode/references/research-pipeline/`](skills/w9-mode/references/research-pipeline/)），兼容三大范式（A/B/C1–C3）与 LaTeX/DOCX/MD 全载体（子代理换模须用户显式授权） |
+| **科研主线（唯一）** | `paper-pipeline` | 科研全自动流水线（Stage 0–8 九阶段第一性原理闭环 + 返修回环）：启动盘点 → 前沿侦察 → 假设立项 → 协议冻结 → Kill-Test 探针 → 全量证据独立复核 → 主张账本与大纲 → 图表先行与成文 → 实渲染、3–5 席模拟审稿与零改动封包；配 4 份操作手册（[`skills/w9-mode/references/paper-pipeline/`](skills/w9-mode/references/paper-pipeline/)），兼容三大范式（A/B/C1–C3）与 LaTeX/DOCX/MD 全载体（子代理换模须用户显式授权） |
 
 ### 4. 核心原则库（`skills/w9-mode/principles/`，13 条）
 

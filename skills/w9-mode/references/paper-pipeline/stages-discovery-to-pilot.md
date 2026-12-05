@@ -1,6 +1,6 @@
 # 科研流水线阶段操作手册（上）：Stage 0 – Stage 4（发现到探针）
 
-- **单一真源（SSOT）声明**：本手册隶属于 [`../../playbooks/research-pipeline.md`](../../playbooks/research-pipeline.md)，并与状态机与投票规范 [`automation-protocols.md`](automation-protocols.md) 配套使用；任何流程口径、投票规则、访问锁与容错边界冲突一律以主干 Playbook 为准。
+- **单一真源（SSOT）声明**：本手册隶属于 [`../../playbooks/paper-pipeline.md`](../../playbooks/paper-pipeline.md)，并与状态机与投票规范 [`automation-protocols.md`](automation-protocols.md) 配套使用；任何流程口径、投票规则、访问锁与容错边界冲突一律以主干 Playbook 为准。
 - **关联规范**：
   - 状态机、双轨切入、投票与硬暂停契约：[`automation-protocols.md`](automation-protocols.md)
   - 多模型路由与禁 `fable` 红线：[`../model-routing.md`](../model-routing.md)
@@ -13,7 +13,7 @@
 
 ### 1. 只读环境与既有资产盘点清单
 - **算力与存储**：CPU/GPU 型号与显存、可用磁盘空间、只读环境探测（不预装无关依赖）。
-- **工具链可用性**：Python/R/Julia、LaTeX（`pdflatex`/`xelatex`/`lualatex`/`bibtex`/`biber`）、Pandoc、PDF/DOCX 渲染与元数据检查工具（如 `pdfinfo`、`pdftoppm`、`python-docx`）、理论校验工具（`sympy` / `lean`）。
+- **工具链可用性**：**默认优先检查本机 Microsoft Word 软件可用性**（Word DOCX 默认域刷新、排版渲染与 PDF 导出工具）；并按需探测 Python/R/Julia、LaTeX（`pdflatex`/`xelatex`/`lualatex`/`bibtex`/`biber`）、Pandoc、PDF/DOCX 渲染与元数据检查工具（如 `pdfinfo`、`pdftoppm`、`python-docx`）、理论校验工具（`sympy` / `lean`）。
 - **既有材料清点**：清点代码、数据集、预注册协议、笔记、`refs.bib`、实验输出、既有初稿或审稿意见文件并登记入 `PIPELINE_STATE.md`。对无访问限制的既有文件直接计算 SHA-256；**凡受伦理批件或受限数据使用授权约束的数据集，须先完成伦理批准/豁免与数据授权核验后方可读取内容并计算 SHA-256**（未核验前仅登记路径与待授权阻塞状态）。
 
 ### 2. `00_intake_spec.md` 标准化模板
@@ -27,11 +27,13 @@
 - existing_assets:
   - `<相对路径>`: `<用途摘要>` (SHA-256: `<sha256 | PENDING_CLEARANCE_DO_NOT_READ>`)
 
-## 2. 研究定位项（用户指定；未指定项按 automation-protocols.md 第四节跨厂商投票定案）
-- target_venue: <顶会 / SCI / 中文核心 / 学位论文 / 系统综述出口> (source: user | vote:<V-ID>)
-- paradigm_and_subtype: A | B | C1 | C2 | C3 (source: user | vote:<V-ID>)
-- language: zh | en (source: user | vote:<V-ID>)
-- output_format: latex | docx | markdown (source: user | vote:<V-ID>)
+## 2. 研究定位项（题目/主题、目标出口与范式必由用户指定；载体默认 Word + Microsoft Word 软件）
+- research_topic: <用户给定的研究题目或主题> (source: user)                       # 必须由用户指定；未提供时暂停询问
+- target_venue: <顶会 / SCI / 中文核心 / 学位论文 / 系统综述出口> (source: user)   # 必须由用户指定；未提供时暂停询问，严禁投票代选
+- paradigm_and_subtype: A | B | C1 | C2 | C3 (source: user)                       # 必须由用户指定；未提供时暂停询问，严禁投票代选
+- output_format: docx | latex | markdown (default: docx; source: default | user)  # 默认 docx，仅用户明确指定时改为 latex/markdown
+- docx_app: microsoft_word (default: microsoft_word)                              # Word 载体默认使用本机 Microsoft Word 软件渲染与导出
+- language: zh | en (source: user | venue_default)
 
 ## 3. 客观合规硬约束（严禁投票猜测；必须凭真实文件或出口官方规范查证）
 - anonymity_mode: double_blind | single_blind | open_review | thesis_named
@@ -51,35 +53,52 @@
 
 ### 3. Stage 0 出口门禁核验
 - [ ] 环境工具链可达且已有资产盘点完成（无访问限制文件均已入账 SHA-256；受伦理批件或数据授权约束且尚未完成核验的待授权资产先以 `PENDING_CLEARANCE_DO_NOT_READ` 完成盘点、不得阻断无关前置步骤，待授权核验后再读取并补算哈希）；
-- [ ] 研究定位项已锁定，客观合规硬约束全部凭真实文件或官方规范核实（受伦理批件或数据授权约束的步骤须有效文件齐备方可放行）；
+- [ ] 目标出口与研究范式已由用户明确指定（未提供则已询问确认，未投票代选），载体已锁定（默认 Word DOCX + Microsoft Word 软件可用），客观合规硬约束全部凭真实文件或官方规范核实（受伦理批件或数据授权约束的步骤须有效文件齐备方可放行）；
 - [ ] `PIPELINE_STATE.md` 与项目目录骨架初始化完成，切入路径与下一执行阶段无歧义锁定。
 
 ---
 
 ## Stage 1：前沿侦察与缺口定位（`01_landscape_matrix.md` & `refs.bib`）
 
-### 1. 弹性并发检索与零幻觉元数据核验
-- **并发切片**：按主题子域、年份窗口与数据库（arXiv / Semantic Scholar / OpenAlex / PubMed / Crossref / 本地文献库）联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数非 `fable` 只读子代理（容错授权严格受 [`automation-protocols.md`](automation-protocols.md) 第五.1 节约束，不自动继承换模授权）。
+### 1. 时间倒序分层精读（≥100 篇）与零幻觉元数据核验
+- **时间梯度检索顺序（硬要求）**：围绕用户在 Stage 0 给定的 `research_topic`，严格按 **「近 1 年 → 近 2 年 → 近 3 年 → ……」** 由近及远逐年递推检索与阅读（先吃透最近 1 年最新进展与刚发表的 SOTA，再向近 2 年、近 3 年及更早经典奠基文献扩展）。
+- **阅读量硬下限（≥100 篇）**：去重并完成元数据核验后，**累计阅读并整理至少 100 篇真实论文**（若极窄细分主题客观存量不足 100 篇，须通过同义词扩展与直接上下游邻域补齐；若穷尽各库后仍客观不足 100 篇，须附完整检索日志上报用户确认，**严禁编造或注水凑数**）。
+- **弹性并发切片**：按 **时间窗口（近 1 年 / 近 2 年 / 近 3 年 / 更早）× 数据库/子方向**（arXiv / Semantic Scholar / OpenAlex / PubMed / Crossref / 本地文献库）联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数非 `fable` 只读子代理并行检索、精读与结构化提取，主线程负责全局去重、总数核对与跨时间层综合整理（容错授权严格受 [`automation-protocols.md`](automation-protocols.md) 第五.1 节约束，不自动继承换模授权）。
 - **逐条元数据真伪核验（零幻觉底线）**：
   - 每条收入 `refs.bib` 的文献必须核实真实作者列表、发表年份、准确标题、期刊/会议名与可解析标识（DOI / arXiv ID / PMID / ISBN，灰色文献须标明可复核的本地归档或官方公开出处）；
-  - 无法核实的疑似幻觉条目一律标为 `UNVERIFIED_REJECTED` 并丢弃，严禁写入 `refs.bib`。
+  - 无法核实的疑似幻觉条目一律标为 `UNVERIFIED_REJECTED` 并丢弃，严禁写入 `refs.bib` 或计入 100 篇计数。
 
 ### 2. `01_landscape_matrix.md` 标准化模板
 
 ```markdown
 # 01_landscape_matrix
 
-## 1. 检索范围与来源日志
-| 数据库 / 文献源 | 检索主题 / 检索式 | 时间跨度 | 检索日期 (UTC) | 有效收录条数 |
+## 1. 检索主题、来源日志与时间层统计（合计 ≥ 100 篇，由近及远）
+- research_topic: <用户给定的题目/主题>
+- total_verified_papers: <N >= 100>
+
+| 时间层（由近及远） | 年份区间 | 已核验精读篇数 | 核心演进趋势摘要 |
+| :--- | :--- | :--- | :--- |
+| **近 1 年** | `<YYYY-1 ~ YYYY>` | `<N1>` | `<最新突破与主流热点>` |
+| **近 2 年** | `<YYYY-2 ~ YYYY-1>` | `<N2>` | `<关键转折与方法成熟>` |
+| **近 3 年** | `<YYYY-3 ~ YYYY-2>` | `<N3>` | `<核心范式建立>` |
+| **更早（奠基/扩展）** | `<= <YYYY-3>` | `<N4>` | `<经典基准与源头理论>` |
+
+| 数据库 / 文献源 | 检索主题 / 检索式 | 时间跨度 | 检索日期 (UTC) | 有效去重收录条数 |
 | :--- | :--- | :--- | :--- | :--- |
 | `<arXiv / OpenAlex / PubMed / ...>` | `<query>` | `<YYYY-YYYY>` | `<YYYY-MM-DD>` | `<N>` |
 
-## 2. 代表性 SOTA 与基线对照矩阵
+## 2. 按时间层整理的论文精读总表（近 1 年 → 近 2 年 → 近 3 年 → ……，覆盖全部 ≥ 100 篇）
+| 序号 | 时间层 | 年份 | BibKey | 标题（简要） | 核心方法 / 发现 | 主要局限 / 缺口线索 | 标识 (DOI/arXiv/PMID) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `1` | `近 1 年` | `2026` | `@key2026` | `<title>` | `<core idea & finding>` | `<limitation>` | `<id>` |
+
+## 3. 代表性 SOTA 与基线对照矩阵
 | BibKey | 年份 | 核心路线 / 方法 | 数据集或理论/研究场景 | 主要优势 | 文献实证的失效边界 / 局限 | 开源代码 / 数据 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `@key2025` | `2025` | `<method>` | `<setting>` | `<strength>` | `<documented limitation>` | `Yes (<url>) / No` |
+| `@key2026` | `2026` | `<method>` | `<setting>` | `<strength>` | `<documented limitation>` | `Yes (<url>) / No` |
 
-## 3. 结构性 Research Gap（2–4 项，区分真缺口与低价值增量拼接）
+## 4. 结构性 Research Gap（2–4 项，区分真缺口与低价值增量拼接）
 ### Gap-1: <简明标题>
 - **文献证据支撑**：`@key1`, `@key2`（逐条说明原文暴露的共同瓶颈）
 - **为何是结构性真缺口**：<指出底层假设、理论边界、数据机制或方法结构性缺陷，而非简单堆模块>
@@ -87,7 +106,7 @@
 ```
 
 ### 3. Stage 1 出口门禁核验
-- [ ] 覆盖近 3–5 年核心基线与代表性最新前沿；
+- [ ] 围绕用户给定的题目/主题，按 **近 1 年 → 近 2 年 → 近 3 年 → ……** 倒序时间分层完成去重后 **≥ 100 篇**真实论文精读与系统整理（极窄领域客观存量不足时已附穷尽日志并经用户确认）；
 - [ ] `refs.bib` 中每条文献元数据 100% 可核实溯源，零幻觉引文；
 - [ ] 至少提炼出 1 个有直接文献证据支撑的清晰结构性 Gap。
 

@@ -69,10 +69,10 @@ reason: <不超过 3 句的核心选择理由>
 ### Round <N>：<单元改动标题>（<必做单元 | 巡检/优化单元>｜本轮会审 <3|4|5> 席：<选派理由>）
 - 方案：<简述>
 - 证据：Diff `<change.diff 路径>` / 验证 `<测试或检查摘要>`（/ 对比图 Before `<path>` → After `<path>`）
-- 评审结果（<首审 | 返工第 K 次>）：
+- 评审结果（<首审 | 返工第 K 次>｜有效结论 <N>/<N>，至少 3 席才算完成本次评审）：
   - 席位 1（`gpt-6.2-astra` high/priority）：`PASS`
   - 席位 2（`gemini-4-neon` high）：`PASS`
-  - 席位 3（替代模型结果：`claude-sonnet-5-5` high；原 `claude-opus-5-5` 因 <超时/错误原因> 已 `task_cancel`）：`PASS`
+  - 席位 3（替代模型结果：`claude-sonnet-5-5` high；原 `claude-opus-5-5` 等因 <超时/错误原因> 已 `task_cancel` 并持续换模补跑，不计入返工）：`PASS`
   （- 席位 4（`gpt-6.2-sol` high/priority）：`PASS`）
   （- 席位 5（`gemini-4-carbon` high）：`PASS`）
 - 决策：<<N>/<N> 全票 PASS → 已自动提交 `<commit-hash>` | <N>/<N> 全票 PASS → 已保留在工作区待终审提交 | 必做单元出现 FAIL → 进入第 K 次返工重审 | 必做单元超返工上限 → 已回滚并标为阻塞 | 巡检优化出现 FAIL → 已回滚并跳过>

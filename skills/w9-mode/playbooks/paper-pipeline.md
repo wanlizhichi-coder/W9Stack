@@ -1,19 +1,19 @@
-# Playbook: 科研全自动流水线（Research Pipeline · v2）
+# Playbook: 科研全自动流水线（Paper Pipeline · v2）
 
 - **主线**：科研计算与论文支持（**W9Stack 科研主线唯一 Playbook**，覆盖从研究启动到可提交初稿的全自动闭环，并承接后续投稿返修回环）
-- **适用范围**：中英文期刊论文、顶会论文、学位论文与系统综述；兼容 **三大研究范式（范式 A 预测/实验型理工实证；范式 B 纯理论与数学证明；范式 C 人文社科、医学固定队列推断与系统综述）**，以及 **LaTeX / Word DOCX / Markdown** 全输出载体；支持从**任意阶段断点切入**。
+- **适用范围**：中英文期刊论文、顶会论文、学位论文与系统综述；兼容 **三大研究范式（范式 A 预测/实验型理工实证；范式 B 纯理论与数学证明；范式 C 人文社科、医学固定队列推断与系统综述）**；**默认输出载体为 Word DOCX 并默认使用 Microsoft Word 软件**（按需兼容 LaTeX / Markdown）；支持从**任意阶段断点切入**。
 - **核心联动**：
   - 弹性多子代理并发编排：[`../../w9-swarm/SKILL.md`](../../w9-swarm/SKILL.md)（注：在本流水线内调用时，模型失败替换授权统一受本文第二.3 节控制）
   - 多模型路由与禁 `fable` 红线：[`../references/model-routing.md`](../references/model-routing.md)
   - 模拟审稿与高风险门禁：[`../../w9-multi-agent-review/SKILL.md`](../../w9-multi-agent-review/SKILL.md)
-  - 五维许愿杠杆体检：[`../../w9-better-100x/references/wishful-lenses.md`](../../w9-better-100x/references/wishful-lenses.md)
+  - 四维许愿杠杆体检：[`../../w9-better-100x/references/wishful-lenses.md`](../../w9-better-100x/references/wishful-lenses.md)
   - 实战后逐阶段反哺演进：[`../../w9-evolve/SKILL.md`](../../w9-evolve/SKILL.md)
 - **必读原则**：`evidence-boundary`、`clean-replay-reproducibility`、`fix-root-causes`、`model-the-domain`、`wishful-leverage-lenses`、`prove-it-works`、`cross-provider-blind-review`
 - **配套操作手册（以本主干为单一真源，按需查阅细则）**：
-  - 全自动状态机、双轨切入与跨厂商投票协议：[`../references/research-pipeline/automation-protocols.md`](../references/research-pipeline/automation-protocols.md)
-  - 阶段操作手册（上 · Stage 0–4 发现到探针）：[`../references/research-pipeline/stages-discovery-to-pilot.md`](../references/research-pipeline/stages-discovery-to-pilot.md)
-  - 阶段操作手册（下 · Stage 5–8 证据到初稿与返修）：[`../references/research-pipeline/stages-evidence-to-draft.md`](../references/research-pipeline/stages-evidence-to-draft.md)
-  - 领域范式、输出载体适配与技能降级手册：[`../references/research-pipeline/domain-and-format-adapters.md`](../references/research-pipeline/domain-and-format-adapters.md)
+  - 全自动状态机、双轨切入与跨厂商投票协议：[`../references/paper-pipeline/automation-protocols.md`](../references/paper-pipeline/automation-protocols.md)
+  - 阶段操作手册（上 · Stage 0–4 发现到探针）：[`../references/paper-pipeline/stages-discovery-to-pilot.md`](../references/paper-pipeline/stages-discovery-to-pilot.md)
+  - 阶段操作手册（下 · Stage 5–8 证据到初稿与返修）：[`../references/paper-pipeline/stages-evidence-to-draft.md`](../references/paper-pipeline/stages-evidence-to-draft.md)
+  - 领域范式、输出载体适配与技能降级手册：[`../references/paper-pipeline/domain-and-format-adapters.md`](../references/paper-pipeline/domain-and-format-adapters.md)
 
 ---
 
@@ -24,7 +24,7 @@
 1. **先侦察前沿，再冻结课题（Stage 1 → Stage 2）**：闭门先定课题再找文献极易撞车或硬凑 Gap；必须先并发摸清前沿格局与 SOTA 失效边界，再反推出真正可证伪、有发表价值的研究问题（RQ）。
 2. **先立协议 + 最小探针证伪，再投入全量证据生产（Stage 3 → Stage 4 → Stage 5）**：在全量执行前先按范式锁死评估口径、防泄漏/盲态规则与核验标准（杜绝事后 p-hacking），并用低成本 **Pilot & Kill-Test** 主动尝试推翻自己——扛不住的方案立刻早停回环，避免耗尽算力与时间跑出废结果。
 3. **先全量产出并冻结真实证据，再定论文叙事大纲（Stage 5 → Stage 6）**：执行前写死论文大纲会诱发“先射箭后画靶”的确认偏误；必须先经独立复核锁定 `Claim-to-Evidence Ledger`（逐条明确证据状态及验证性质标签），再由真实证据反推严谨的论文大纲、图表蓝图与全局符号表。
-4. **图表先行 + 逆向起草 + 实渲染对抗审稿（Stage 7 → Stage 8）**：先产出版级图表并核对数字，再按「结果 → 方法/理论 → 引言 → 相关工作/局限 → 摘要标题」逆向起草，最后经五维体检、3–5 席跨厂商模拟审稿、合规/匿名修订及终版重渲染与只读终检封包初稿。
+4. **图表先行 + 逆向起草 + 实渲染对抗审稿（Stage 7 → Stage 8）**：先产出版级图表并核对数字，再按「结果 → 方法/理论 → 引言 → 相关工作/局限 → 摘要标题」逆向起草，最后经四维体检、3–5 席跨厂商模拟审稿、合规/匿名修订及终版重渲染与只读终检封包初稿。
 
 ### 流水线主链与显式回环拓扑
 
@@ -56,7 +56,7 @@ Stage 0 启动盘点与双轨门禁路由
 
 ## 二、全自动自治协议（核心运行引擎）
 
-本流水线默认在**已对齐目标与授权边界内端到端连续推进**，不因常规阶段切换或分支选择停下等待人工确认（完整 `PIPELINE_STATE.md` Schema、项目目录布局、级联失效矩阵、投票简报与暂停报告模板见 [`../references/research-pipeline/automation-protocols.md`](../references/research-pipeline/automation-protocols.md)）：
+本流水线默认在**已对齐目标与授权边界内端到端连续推进**，不因常规阶段切换或分支选择停下等待人工确认（完整 `PIPELINE_STATE.md` Schema、项目目录布局、级联失效矩阵、投票简报与暂停报告模板见 [`../references/paper-pipeline/automation-protocols.md`](../references/paper-pipeline/automation-protocols.md)）：
 
 1. **统一入口与双轨切入规则（半程续跑 vs 外部成熟材料基线反抽）**：
    - 在目标科研项目根目录维护 `PIPELINE_STATE.md`（记录当前阶段、目标出口/研究范式/子类型/匿名模式/篇幅硬约束/载体、各阶段产物路径与版本哈希、协议修订日志、样本访问资格与试筛暴露记录、投票决策账本、自愈与回环计数、残余风险）；
@@ -87,10 +87,10 @@ Stage 0 启动盘点与双轨门禁路由
        3. 若 2 选 1 决选仍出现平票（仅偶数有效票可能）→ 按同一冻结静态编号升序自动确定胜出项，并由主线程记明裁决理由；
      - 每次投票的议题、预冻结排序键、有效票型（含补席/决选记录）与最终理由完整写入 `PIPELINE_STATE.md`。
 3. **容错授权边界、工程自愈与有界科学回环**：
-   - **子代理失败 / 超时（严格对齐全局规则，不内置换模授权）**：严禁在同一失败模型上盲目原样重试；**`research-pipeline` 本身不内置容错换模授权，其内部联动的 `/w9-swarm`、`/w9-multi-agent-review` 与方案投票均不自动继承换模授权**。在 `research-pipeline` 任务中，默认保留原模型名、错误原因与已完成进展并暂停上报；**仅当用户显式授权容错接力时**，才通过 `task_cancel` 止损并按梯度切换另一可用**非 `fable` 替代模型**接力（单切片最多替换 2 次，写入型切片先核查/清理半成品脏改动），并在记录与汇报中显式标注 **“替代模型结果”**（注：仅当用户直接显式发起独立 `/w9-multi-agent-review` 专职盲审门禁或独立 `/w9-swarm` 时，才按各自独立技能的授权规则执行）；
+   - **子代理失败 / 超时（严格对齐全局规则，不内置换模授权）**：严禁在同一失败模型上盲目原样重试；**`paper-pipeline` 本身不内置容错换模授权，其内部联动的 `/w9-swarm`、`/w9-multi-agent-review` 与方案投票均不自动继承换模授权**。在 `paper-pipeline` 任务中，默认保留原模型名、错误原因与已完成进展并暂停上报；**仅当用户显式授权容错接力时**，才通过 `task_cancel` 止损并按梯度切换另一可用**非 `fable` 替代模型**接力（单切片最多替换 2 次，写入型切片先核查/清理半成品脏改动），并在记录与汇报中显式标注 **“替代模型结果”**（注：仅当用户直接显式发起独立 `/w9-multi-agent-review` 专职盲审门禁或独立 `/w9-swarm` 时，才按各自独立技能的授权规则执行）；
    - **工程 / 环境 / 编译报错**：自动追至首个根因修复重跑（同类报错单点自愈上限 **3 次**）；
    - **有界科学回环**：任一阶段门禁失败且可修复时按显式回环边回退上游（单条回环路径上限 **2 次**，防止无限空转）；
-   - **唯一允许暂停熔断的硬边界**：缺少外部私有数据/账号凭据/受限硬件权限、**缺失有效伦理批准/豁免批件或受限数据使用授权（见 Stage 0 客观合规硬约束）**、未获容错授权下子代理失败/超时、或已获容错授权下当前无合规可用替代模型、任一非投票执行/评审切片耗尽替换上限（2 次）仍失败或投票补席后仍不足法定门槛、涉及对外投稿/删除源数据等不可逆操作、Stage 5 发现不可消除的源数据硬伤，或某关键阶段耗尽自愈与回环预算仍无解——此时完整落盘 `PIPELINE_STATE.md` 与阻塞诊断报告，交由用户接管后可无缝断点续跑。
+   - **唯一允许暂停熔断的硬边界**：Stage 0 启动时用户未指定研究题目/主题、目标出口或研究范式（须先问用户确认，严禁投票代选）、缺少外部私有数据/账号凭据/受限硬件权限、**缺失有效伦理批准/豁免批件或受限数据使用授权（见 Stage 0 客观合规硬约束）**、未获容错授权下子代理失败/超时、或已获容错授权下当前无合规可用替代模型、任一非投票执行/评审切片耗尽替换上限（2 次）仍失败或投票补席后仍不足法定门槛、涉及对外投稿/删除源数据等不可逆操作、Stage 5 发现不可消除的源数据硬伤，或某关键阶段耗尽自愈与回环预算仍无解——此时完整落盘 `PIPELINE_STATE.md` 与阻塞诊断报告，交由用户接管后可无缝断点续跑。
 4. **不可逾越的学术诚信与证据底线**：
    - 严格遵循 [`../principles/evidence-boundary.md`](../principles/evidence-boundary.md) 与 [`../principles/clean-replay-reproducibility.md`](../principles/clean-replay-reproducibility.md)：**绝不因追求流程跑通而捏造实验数值、编造文献、掩盖数据泄漏或超证据强度拔高结论**。
 
@@ -98,13 +98,16 @@ Stage 0 启动盘点与双轨门禁路由
 
 ## 三、从开始到初稿的九阶段自动化契约（Stage 0 – Stage 8）
 
-> Stage 0–4 的产物模板、分范式冻结协议表与对抗 Kill-Test 检查清单详见 [`../references/research-pipeline/stages-discovery-to-pilot.md`](../references/research-pipeline/stages-discovery-to-pilot.md)。
+> Stage 0–4 的产物模板、分范式冻结协议表与对抗 Kill-Test 检查清单详见 [`../references/paper-pipeline/stages-discovery-to-pilot.md`](../references/paper-pipeline/stages-discovery-to-pilot.md)。
 
 ### Stage 0：启动与资产盘点（Intake, Constraints & Gate Routing）
 - **核心动作**：
-  1. 扫描当前工作区与运行环境（硬件/算力、已有代码/数据/笔记/BibTeX、已安装工具链如 Python/LaTeX/Pandoc/PDF 渲染器）；
+  1. 扫描当前工作区与运行环境（硬件/算力、已有代码/数据/笔记/BibTeX、已安装工具链，**默认优先检查本机 Microsoft Word 软件可用性**，并按需探测 Python/LaTeX/Pandoc/PDF 渲染器）；
   2. 确定初始边界与客观合规核验：
-     - **研究定位项（用户指定，未指定时经投票择优）**：目标出口（顶会/SCI/中文核心/学位论文/综述）、研究范式与子类型（范式 A 预测/实验型理工实证；范式 B 纯理论与数学证明；范式 C 细分为 C1 系统综述/Meta、C2 医学/社科固定队列统计推断、C3 质性研究）、语言与输出载体（LaTeX / Word DOCX / Markdown）；
+     - **研究定位项（题目/主题、目标出口与范式必由用户指定；载体默认 Word）**：
+       - **研究题目/主题、目标出口（投哪里）与研究范式/子类型**（范式 A 预测/实验型理工实证；范式 B 纯理论与数学证明；范式 C 细分为 C1 系统综述/Meta、C2 医学/社科固定队列统计推断、C3 质性研究）：**必须由用户明确指定**；若启动时未提供，先向用户询问确认，**严禁由多模型投票代选**；
+       - **输出载体与排版软件**：**默认使用 Word（DOCX）载体，并默认使用 Microsoft Word 软件**进行文档生成/域刷新/PDF 导出与排版渲染验收（仅在用户明确指定时才改为 LaTeX 或 Markdown）；
+       - **语言**：遵循用户指定或目标出口默认语言；
      - **客观合规硬约束（严禁投票猜测，必须凭真实文件或目标出口官方规范查证）**：匿名模式（双盲 / 单盲 / 开放审稿 / 学位论文实名）、页数/字数上限、受限数据使用授权，以及伦理批准或豁免批件（凡涉及人体/临床/受试者等须伦理审查的研究，若缺失可核验的有效伦理批件或豁免证明文件，必须立即暂停受其约束的研究步骤并上报，绝不靠投票替代文件核验）；
   3. 初始化项目目录骨架与 `PIPELINE_STATE.md`，按第二.1 节双轨切入规则核验全部既有材料与版本哈希，锁定准确恢复起点或基线反抽任务。
 - **落盘产物**：`PIPELINE_STATE.md`、`00_intake_spec.md`
@@ -112,17 +115,17 @@ Stage 0 启动盘点与双轨门禁路由
 
 ### Stage 1：前沿侦察与缺口定位（Landscape Recon & Gap Discovery）
 - **核心动作**：
-  1. 按检索广度弹性并发不限个数非 `fable` 只读子代理，分主题检索真实文献源（arXiv / Semantic Scholar / OpenAlex / PubMed / Crossref / 本地文献库），提取近 3–5 年核心路线、代表性 SOTA、开源基线与公认局限；
-  2. 核验每一条收录文献的真实元数据（作者、年份、标题、DOI/arXiv ID），生成初始 `refs.bib`（零幻觉引文）；
-  3. 提炼 2–4 个有直接文献证据支撑的 **结构性 Research Gap**（区分“真科学缺口”与“低价值增量拼接”）。
+  1. **按时间由近及远精读 ≥100 篇论文**：围绕用户给定的题目/主题，**严格按「近 1 年 → 近 2 年 → 近 3 年 → ……」的倒序时间分层**，弹性并发多个非 `fable` 只读子代理检索并阅读真实文献源（arXiv / Semantic Scholar / OpenAlex / PubMed / Crossref / 本地文献库），去重后**累计阅读并整理至少 100 篇真实论文**（优先吃透近 1 年最新进展与 SOTA，再逐年向近 2 年、近 3 年及更早奠基工作扩展；若极窄细分主题客观存量不足 100 篇，须通过同义检索与直接上下游邻域补齐或附穷尽检索日志上报确认，**严禁编造文献凑数**）；
+  2. **逐条零幻觉核验**：核验全部收录论文的真实元数据（作者、年份、标题、期刊/会议、DOI/arXiv ID/PMID）并标注所属时间层，生成真实 `refs.bib`（零幻觉引文）；
+  3. **分层系统整理与真缺口提炼**：在 `01_landscape_matrix.md` 中按 **近 1 年 / 近 2 年 / 近 3 年 / 更早** 的时间演进脉络、核心技术/方法路线、代表性 SOTA、开源基线与公认局限系统整理这 ≥100 篇论文，并提炼 2–4 个有直接文献证据支撑的 **结构性 Research Gap**（区分“真科学缺口”与“低价值增量拼接”）。
 - **落盘产物**：`01_landscape_matrix.md`、`refs.bib`
-- **出口门禁**：覆盖核心基线与最新前沿、每条文献可核实溯源、至少提炼出 1 个未被充分解决的清晰 Gap。
+- **出口门禁**：围绕用户给定主题按「近 1 年 → 近 2 年 → 近 3 年 → ……」时间顺序完成去重后 **≥100 篇**真实论文阅读与系统整理、每条文献元数据 100% 可核实溯源、至少提炼出 1 个未被充分解决的清晰 Gap。
 
 ### Stage 2：假设冻结与选题立项（Hypothesis & RQ Freeze）
 - **核心动作**：
   1. 基于 `01_landscape_matrix.md` 构造 2–4 个具体、可证伪的候选研究课题（每项写明：核心研究问题 RQ、可证伪核心假设、预期核心贡献、成败判据与主要风险）；
   2. 对候选课题执行防撞车核查与可行性评估（数据、算力、时间与方法可验证性）；
-  3. 按筛选后的合格候选数确定性定案（完整计票与决选规则见 [`../references/research-pipeline/automation-protocols.md`](../references/research-pipeline/automation-protocols.md) 第四.5 节）：**0 个合格候选**直接回退 Stage 1；**仅剩 1 个合格候选**免互斥投票，直接立为主课题并显式登记“无合格备选课题”（不强行凑数）；**合格候选 ≥2 个**时发起 **3–5 席高推理跨厂商子代理投票**，确定性选定唯一主课题并在其余合格候选中定出 1 个备选回退课题，冻结版本化立项书（任何下游回环若**变更或新增核心假设**，必须回到本阶段追加版本化记录并保留原假设与证伪证据，严禁静默覆盖）。
+  3. 按筛选后的合格候选数确定性定案（完整计票与决选规则见 [`../references/paper-pipeline/automation-protocols.md`](../references/paper-pipeline/automation-protocols.md) 第四.5 节）：**0 个合格候选**直接回退 Stage 1；**仅剩 1 个合格候选**免互斥投票，直接立为主课题并显式登记“无合格备选课题”（不强行凑数）；**合格候选 ≥2 个**时发起 **3–5 席高推理跨厂商子代理投票**，确定性选定唯一主课题并在其余合格候选中定出 1 个备选回退课题，冻结版本化立项书（任何下游回环若**变更或新增核心假设**，必须回到本阶段追加版本化记录并保留原假设与证伪证据，严禁静默覆盖）。
 - **落盘产物**：`02_hypothesis_charter.md`（含版本化假设修订记录）
 - **出口门禁**：RQ 与核心假设明确可证伪、与现有 SOTA 差异化有文献背书、具备清晰的“成功 / 证伪”双边判据。
 - **失败回环**：若全部候选课题查新撞车或不可行 → 自动回退 **Stage 1** 扩大/切换问题域检索（上限 2 次）。
@@ -169,7 +172,7 @@ Stage 0 启动盘点与双轨门禁路由
   - *范式 C3（`Interpretive`）*：双审试编码一致率（κ）达标、暴露样本与编码本迭代轨迹已登记、反例与饱和度试探通过。
 
 ### Stage 5：全量证据生产与独立复核（Full Evidence Production & Verification）
-> Stage 5–8 与投稿返修的产物模板、分范式独立复核清单、数字/引文双审计与模拟审稿操作细则详见 [`../references/research-pipeline/stages-evidence-to-draft.md`](../references/research-pipeline/stages-evidence-to-draft.md)。
+> Stage 5–8 与投稿返修的产物模板、分范式独立复核清单、数字/引文双审计与模拟审稿操作细则详见 [`../references/paper-pipeline/stages-evidence-to-draft.md`](../references/paper-pipeline/stages-evidence-to-draft.md)。
 - **核心动作（按三大范式对称提供等价 `verify` 与 `clean-replay`）**：
   1. **四类产物物理隔离**：严格在目录、命名与报表中分离 **真实实测 / 原始基线复现 / 外部公开对照 / 模拟校准**，绝不拿 `pilot`/`smoke` 或模拟结果冒充正式主证据；
   2. **弹性并发全量执行**：按独立实验组、消融项、定理/证明模块、文献筛选与编码切片或统计分析子任务，联动 [`../../w9-swarm/SKILL.md`](../../w9-swarm/SKILL.md) 调度不限个数非 `fable` 子代理（落实写隔离）完成全量证据生产与误差/失败案例采集；
@@ -190,17 +193,19 @@ Stage 0 启动盘点与双轨门禁路由
      - `Partially Supported`：必须先**收窄/降调声称范围**（如限定适用条件或明确降调为探索性），直至**降调后的精确表述被证据 100% `Supported`** 方可保留；
      - `Unsupported`：一律剔除出核心贡献，必要时如实转入 Limitations / 阴性结果讨论；
      - **从此严禁后文提出账本之外的无依据声称，亦严禁把 `Exploratory` / `Interpretive` 结论写成 `Confirmatory` 因果/普遍断言**；
-  2. **由真实证据反推论文结构大纲**：撰写逐节逻辑大纲（每节明确服务的主张编号、逻辑递进与目标篇幅），规划主文与附录分流；
+  2. **目标期刊叙事 Skill 自动搜索 + `/w9-swarm` 多 Skill 协同定大纲**：
+     - 根据 `00_intake_spec.md` 锁定的 `target_venue`、研究领域与范式，**自动扫描本机已安装的 skills 目录**（如 `~/.agents/skills/*/SKILL.md`）发现全部与目标期刊或学术叙事/写作相关的已安装 skill；
+     - 联动 [`../../w9-swarm/SKILL.md`](../../w9-swarm/SKILL.md) 并行派发多个非 `fable` 只读子代理（容错授权服从第二.3 节），**各自加载并运用不同的匹配 skill**，围绕已冻结的 `06_claim_evidence_ledger.md` 独立提出面向目标期刊的叙事主轴、章节节奏、引言/摘要策略与主次图表排布提案；
+     - 主线程对比各 skill 视角提案、整合共识取长补短（存在互斥叙事主轴或重大结构分歧时派 **3–5 席跨厂商子代理投票** 拍板），共同确定逐节逻辑大纲、主文/附录分流以及 Stage 7 沿用的写作 skill 清单（若本机零匹配到相关 skill，降级为抽样目标期刊近 1–2 年 3–5 篇已发表范文提炼叙事规范；**任何叙事 skill 均严禁突破证据账本与性质标签**）；
   3. **冻结图表蓝图（Figure/Table Plan）与全局统一符号/术语表（Notation & Terminology Table）**：每张图/表绑定精确原始数据/证明文件与 `verify` 索引，全局变量符号与中英文专有名词唯一锁定；
-  4. 叙事主轴或主次图表取舍存在分歧时，派 **3–5 席子代理投票** 定案。
 - **落盘产物**：`06_claim_evidence_ledger.md`、`06_paper_blueprint.md`
-- **出口门禁**：保留的每条核心贡献 100% 对应已复核且经合规定调的 `Supported` 证据条目并显式标明性质标签（`Confirmatory` / `Exploratory` / `Deductive / Verified` / `Interpretive`）、大纲与图表蓝图完整、符号与术语表已冻结。
+- **出口门禁**：保留的每条核心贡献 100% 对应已复核且经合规定调的 `Supported` 证据条目并显式标明性质标签（`Confirmatory` / `Exploratory` / `Deductive / Verified` / `Interpretive`）、已完成已安装相关叙事/写作 skill 自动检索并经 `/w9-swarm` 多 skill 协同定案（零匹配时已走范文降级）、大纲与图表蓝图完整、符号与术语表已冻结。
 - **失败回环**：若审计后发现关键证据缺口或剔除/降调后剩余核心贡献不足以成文 → 经 **3–5 席子代理投票** 选择回流 **Stage 5** 补跑缺失验证（变更核心假设必走 **Stage 2 → 3 → 4 → 5**；新增/修订协议或亚组/终点先过 **Stage 3** 登记 `Protocol Amendment` 并遵循探索性/独立新数据分界、按需重过 **Stage 4**），或回退 **Stage 2 → 3 → 4** 调整课题与方法；耗尽回环上限仍无足够支撑则熔断上报。
 
 ### Stage 7：图表先行与模块化成文（Figures-First & Grounded Drafting）
 - **核心动作**：
   1. **出版级图表先行**：由脚本直接从正式产物渲染全部主图、消融图、机制/架构图、PRISMA 图与三线表（色盲安全配色、字号线宽清晰、坐标轴单位齐全、图注脱离正文可独立读懂），**逐张实际查看渲染图**合格后再写正文引用；
-  2. **证据驱动逆向起草**：按 **「结果与分析 / 定理证明 → 方法 / 理论 / 研究设计 → 引言（与后文贡献及性质标签口径严格闭环）→ 相关工作与讨论 / 局限性 → 摘要与标题」** 顺序撰写；在冻结蓝图、符号表与证据账本的前提下，按复杂度联动 `/w9-swarm` 并发派发不限个数非 `fable` 子代理按互不重叠章节起草，由主线程亲自统稿消歧、统一文风与交叉引用；
+  2. **证据驱动逆向起草（沿用 Stage 6 多 Skill 协同选定的期刊叙事规范）**：按 **「结果与分析 / 定理证明 → 方法 / 理论 / 研究设计 → 引言（与后文贡献及性质标签口径严格闭环）→ 相关工作与讨论 / 局限性 → 摘要与标题」** 顺序撰写；严格遵循 `06_paper_blueprint.md` 共同确定的目标期刊叙事框架与配套写作 skill 规范（严禁因迎合顶刊风格而超证据夸大），按复杂度联动 `/w9-swarm` 并发派发不限个数非 `fable` 子代理按互不重叠章节起草（默认产出规范语义样式的 Word `.docx`，含原生 OMML 公式、学术三线表与 Zotero 引文域），由主线程亲自统稿消歧、统一文风与交叉引用；
   3. **数字与引文零造假双审计**：
      - 全文摘要、正文、表格、图注中的每一个数值、样本量、公式编号与统计量必须 100% 匹配 `06_claim_evidence_ledger.md` 与 Stage 5 复核产物；
      - 对全文引用的每一条参考文献执行真实元数据与引用语境核查（作者/年份/标题/卷期页码/DOI 与原文立场核对），彻底清除幻觉引文与错误归因。
@@ -209,8 +214,8 @@ Stage 0 启动盘点与双轨门禁路由
 
 ### Stage 8：实渲染验收、对抗审稿与初稿封包（Visual QA, Mock Review & First-Draft Freeze）
 - **核心动作**：
-  1. **初次编译 / 渲染基线检查（全载体）**：LaTeX 跑通完整编译链确认无编译错误与 `??` 断链；Word DOCX 核查语义样式、原生 OMML 公式、三线表与 Zotero 引文域可用；Markdown 载体执行渲染预览并核验数学公式语法、表格格式、图片嵌入与相对链接零断链；
-  2. **五维许愿体检 + 保真去 AI 腔**：按 [`../principles/wishful-leverage-lenses.md`](../principles/wishful-leverage-lenses.md) 删减冗余铺垫与重复图表（L2）、红队扫洞（L3）并按顶刊标杆抛光（L5）；消除机械过渡词与 AI 套话，**严禁篡改原始事实，或将 `Exploratory` / `Interpretive` 拔高为 `Confirmatory`**；
+  1. **初次编译 / 渲染基线检查（默认 Word DOCX + Microsoft Word 软件，兼顾其他载体）**：Word DOCX 默认调用 **Microsoft Word 软件** 核查语义样式、原生 OMML 公式、三线表、刷新 Zotero 引文域并导出渲染检查；LaTeX 跑通完整编译链确认无编译错误与 `??` 断链；Markdown 载体执行渲染预览并核验数学公式语法、表格格式、图片嵌入与相对链接零断链；
+  2. **四维许愿体检 + 保真去 AI 腔**：按 [`../principles/wishful-leverage-lenses.md`](../principles/wishful-leverage-lenses.md) 删减冗余铺垫与重复图表（L2）、将历史踩坑与审稿硬伤固化为自动化一致性/防泄漏校验（L3）、抽检并证明或证伪关键隐式不变量与假设边界（L4），同时消除机械过渡词与 AI 套话，**严禁篡改原始事实，或将 `Exploratory` / `Interpretive` 拔高为 `Confirmatory`**；
   3. **3–5 席多子代理对抗性模拟审稿与整改闭环**：联动 [`../../w9-multi-agent-review/SKILL.md`](../../w9-multi-agent-review/SKILL.md) 选派 3–5 个跨厂商非 `fable` 只读盲审子代理（分别侧重严苛 Reviewer #2、方法学与防泄漏/证明审计、数字/引文/图表一致性审计）；对暴露的全部**致命（Fatal）与重大（Major）问题**自动回流对应根因阶段整改：
      - 需补实验/补证明：变更核心假设必走 `Stage 2 → 3 → 4 → 5 → 6 → 7 → 8`；不动假设仅改协议/新增亚组终点先经 **Stage 3**（登记 `Protocol Amendment`、遵循探索性/独立新数据分界并按需重过 **Stage 4**），再走 `Stage 5 → 6 → 7 → 8`；
      - 需主张收窄或合规降调：走 `Stage 6 → 7 → 8` 同步更新 `06_claim_evidence_ledger.md`、正文/摘要/局限与双审计；
@@ -221,7 +226,7 @@ Stage 0 启动盘点与双轨门禁路由
      - 同步核查并补齐伦理批件、利益冲突与 Data & Code Availability 声明及复现包清单；凡本步引发的文本增删均在此步全部改完：**若修改触及正文结论、主张范围或证据口径，必须按步骤 3 路由回流 `Stage 6 → 7 → 8`（先更新账本、重跑数字与引文双审计，再重过盲审）；若仅涉及引文/数字笔误修正，回流 `Stage 7 → 8`**；
   5. **最终交付版完整重编译 / 重渲染、目视与只读封包终检**：
      - 步骤 1–4 全部定稿冻结后，对实际拟交付的文件重新执行完整编译/渲染；
-     - **全载体目视与篇幅验收**：实际查看最终交付版本渲染图——PDF/DOCX 逐页目视零溢出、零裁切、零断页异常与零 `??`；Markdown 渲染预览通篇核验公式、图表、表格与相对链接零断链；**三类载体一律核验严格满足 `00_intake_spec.md` 锁定的页数与字数上限**；
+     - **全载体目视与篇幅验收**：实际查看最终交付版本渲染图——Word DOCX 默认通过 **Microsoft Word 软件** 导出 PDF/页面渲染图（LaTeX 直接编译 PDF）逐页目视零溢出、零裁切、零断页异常与零 `??`；Markdown 渲染预览通篇核验公式、图表、表格与相对链接零断链；**三类载体一律核验严格满足 `00_intake_spec.md` 锁定的页数与字数上限**；
      - **实际封包文件的零改动只读终检**：对刚生成的最终交付文件执行只读检查——若为双盲出口，检查最终 PDF 元数据（Author/Creator/路径等）、DOCX 核心属性/批注与修订记录，或 Markdown 头部元数据/注释与本地路径，确认零身份泄漏；若发现任何排版、篇幅或元数据问题，回退清理后必须按变动影响重新走完对应门禁（触及结论/证据口径回 `6→7→8`，触及正文内容/数字/引文回 `7→8`，纯元数据或零内容变动版式微调则重跑本步全套重编译、目视、篇幅与只读终检）；
      - **确认全部零硬伤且不再对交付文件做任何修改后**，更新 `PIPELINE_STATE.md` 为 `FIRST_DRAFT_READY` 并交付完整初稿包（绝不擅自对外提交投稿）。
 - **落盘产物**：`08_first_draft.{pdf,docx,md}`（按目标载体产出）、`08_mock_review_and_qa.md`、`PIPELINE_STATE.md`
@@ -245,7 +250,7 @@ Stage 0 启动盘点与双轨门禁路由
 
 ## 五、可选共生技能按阶段联动（未安装自动降级，零强依赖）
 
-若当前运行环境安装了对应外部技能，各阶段可按需调用；未安装时直接走内建步骤（完整地图见 [`../references/external-skills-map.md`](../references/external-skills-map.md)，分范式/全载体适配与零依赖降级细则见 [`../references/research-pipeline/domain-and-format-adapters.md`](../references/research-pipeline/domain-and-format-adapters.md)）：
+若当前运行环境安装了对应外部技能，各阶段可按需调用；未安装时直接走内建步骤（完整地图见 [`../references/external-skills-map.md`](../references/external-skills-map.md)，分范式/全载体适配与零依赖降级细则见 [`../references/paper-pipeline/domain-and-format-adapters.md`](../references/paper-pipeline/domain-and-format-adapters.md)）：
 
 | 流水线阶段 | 可选共生技能示例 |
 | :--- | :--- |

@@ -1,12 +1,12 @@
 # 科研流水线阶段操作手册（下）：Stage 5 – Stage 8 与投稿返修（证据到初稿）
 
-- **单一真源（SSOT）声明**：本手册隶属于 [`../../playbooks/research-pipeline.md`](../../playbooks/research-pipeline.md)，并与状态机与投票规范 [`automation-protocols.md`](automation-protocols.md) 配套使用；任何流程口径、验证标签、级联失效、投票与容错边界冲突一律以主干 Playbook 为准。
+- **单一真源（SSOT）声明**：本手册隶属于 [`../../playbooks/paper-pipeline.md`](../../playbooks/paper-pipeline.md)，并与状态机与投票规范 [`automation-protocols.md`](automation-protocols.md) 配套使用；任何流程口径、验证标签、级联失效、投票与容错边界冲突一律以主干 Playbook 为准。
 - **关联规范**：
   - 状态机、目录隔离、双轨切入、投票与硬暂停契约：[`automation-protocols.md`](automation-protocols.md)
   - 多模型路由与禁 `fable` 红线：[`../model-routing.md`](../model-routing.md)
   - 弹性多子代理编排：[`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md)
   - 跨厂商盲审门禁：[`../../../w9-multi-agent-review/SKILL.md`](../../../w9-multi-agent-review/SKILL.md)
-  - 五维许愿杠杆体检：[`../../../w9-better-100x/references/wishful-lenses.md`](../../../w9-better-100x/references/wishful-lenses.md)
+  - 四维许愿杠杆体检：[`../../../w9-better-100x/references/wishful-lenses.md`](../../../w9-better-100x/references/wishful-lenses.md)
   - 核心原则：[`../../principles/evidence-boundary.md`](../../principles/evidence-boundary.md)、[`../../principles/clean-replay-reproducibility.md`](../../principles/clean-replay-reproducibility.md)、[`../../principles/wishful-leverage-lenses.md`](../../principles/wishful-leverage-lenses.md)、[`../../principles/prove-it-works.md`](../../principles/prove-it-works.md)、[`../../principles/cross-provider-blind-review.md`](../../principles/cross-provider-blind-review.md)
 
 ---
@@ -97,10 +97,24 @@
   - `Unsupported` 一律剔除出核心贡献，必要时如实转入 Limitations / 阴性结果讨论；
   - 四类性质标签严格按范式承接 Stage 3/5 资格锁（A/C1/C2 仅允许 `Confirmatory` 或 `Exploratory`；B 标注 `Deductive / Verified`；C3 标注 `Interpretive`）。
 
-### 2. `06_paper_blueprint.md` 标准化模板（大纲 + 图表蓝图 + 全局符号/术语表）
+### 2. `06_paper_blueprint.md` 标准化模板（多 Skill 协同叙事定案 + 大纲 + 图表蓝图 + 全局符号/术语表）
+
+- **目标期刊叙事 Skill 自动搜索与 `/w9-swarm` 多 Skill 协同定案流程**：
+  1. 依据 `00_intake_spec.md` 锁定的 `target_venue`、学科领域与范式，**自动扫描本机已安装的 skills 目录**（如 `~/.agents/skills/*/SKILL.md` 的 `name`/`description`），筛选所有相关的目标期刊/领域叙事与学术写作 skill；
+  2. 联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 并行派发多个非 `fable` 只读子代理（容错换模授权严格服从 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1，不自动继承），**每个子代理各自读入并应用不同的匹配 skill**，严格在 `06_claim_evidence_ledger.md` 约束内独立给出目标期刊叙事主轴、章节节奏、摘要/引言策略与图表编排提案；
+  3. 主线程汇总各 skill 视角提案的共识并融合定案；若存在互斥叙事主轴或重大结构分歧，按 [`automation-protocols.md`](automation-protocols.md) 第四节发起 3–5 席跨厂商投票拍板；
+  4. 若本机零匹配到相关叙事/写作 skill，自动降级为抽样该目标期刊近 1–2 年 3–5 篇已发表范文提炼叙事惯例并入账；**所有叙事定案均严禁突破证据账本与性质标签边界**。
 
 ```markdown
 # 06_paper_blueprint
+
+## 0. 目标期刊叙事 Skill 自动检索与 `/w9-swarm` 多 Skill 协同定案
+- target_venue: `<来自 00_intake_spec.md>`
+- discovered_installed_skills: `[<自动扫描命中的已安装 skill 列表，零命中则填 [] 并走近期范文降级>]`
+- swarm_skill_proposals:
+  - `<子代理 1 / skill-A>`: `<该 skill 视角下的叙事骨架、引言节奏与图表编排提案摘要>`
+  - `<子代理 2 / skill-B>`: `<该 skill 视角下的叙事骨架、引言节奏与图表编排提案摘要>`
+- synthesized_narrative_decision: `<主线程融合共识（或投票 V-ID 裁决）后的最终期刊叙事方案，及 Stage 7 沿用的写作 skill 清单>`
 
 ## 1. 证据驱动论文结构大纲（受 00_intake_spec.md 篇幅硬上限约束）
 | 章节 | 服务的 Claim ID | 核心逻辑递进（每段目标） | 目标篇幅占比 / 字数 | 主文 / 附录分流 |
@@ -126,6 +140,7 @@
 
 ### 3. Stage 6 出口门禁核验
 - [ ] 保留的每条核心贡献 100% 对应已复核且经合规定调的 `Supported` 证据条目，并显式标明四类性质标签之一；
+- [ ] 已完成本机已安装目标期刊/领域相关叙事与写作 skill 自动检索，并通过 `/w9-swarm` 派发不同 skill 视角子代理共同确定最终叙事方案（零匹配时已走目标期刊近期范文降级，且未突破证据账本）；
 - [ ] `06_paper_blueprint.md` 的章节大纲、图表蓝图与全局符号/术语表全部冻结，且符合 `00_intake_spec.md` 篇幅硬上限规划。
 
 ---
@@ -150,7 +165,7 @@
 4. **相关工作、讨论与局限性**（如实披露阴性/部分结果与 `Exploratory`/`Interpretive` 边界）；
 5. **摘要与标题**（浓缩已核准核心贡献，零超证据夸大）。
 
-> **多子代理并发起草写隔离规则**：按复杂度联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数非 `fable` 写入子代理时，所有子代理共享只读冻结上下文（`06_claim_evidence_ledger.md`、`06_paper_blueprint.md`、`refs.bib` 与已验图表清单），并强制绑定**互不重叠的章节源文件白名单**（如 `sec_results.*`、`sec_method.*`、`sec_related.*`）；容错换模授权严格服从 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1（不自动继承）；全部章节落盘后由**主线程亲自统稿**，消除术语漂移、统一文风与交叉引用编号。
+> **多子代理并发起草写隔离规则**：按复杂度联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数非 `fable` 写入子代理时，所有子代理共享只读冻结上下文（`06_claim_evidence_ledger.md`、`06_paper_blueprint.md` 含 Stage 6 共同确定的期刊叙事方案与配套写作 skill 规范、`refs.bib` 与已验图表清单），并强制绑定**互不重叠的章节源文件白名单**（如 `sec_results.*`、`sec_method.*`、`sec_related.*`）；严禁因迎合期刊叙事风格而突破证据账本或性质标签；容错换模授权严格服从 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1（不自动继承）；全部章节落盘后由**主线程亲自统稿**，消除术语漂移、统一文风与交叉引用编号（默认输出规范语义样式的 Word `.docx`，含原生 OMML 公式、学术三线表与 Zotero 引文域）。
 
 ### 3. `07_claim_citation_audit.md` 零造假双审计模板
 
@@ -184,13 +199,13 @@
 
 严格按以下 **5 步不可颠倒顺序** 执行，确保最终交付文件在全部修订完成后通过终版重渲染与零改动只读终检：
 
-### 步骤 1：初次编译 / 渲染基线检查（全载体）
+### 步骤 1：初次编译 / 渲染基线检查（默认 Word DOCX + Microsoft Word 软件，兼顾其他载体）
+- **Word DOCX（默认载体）**：默认调用本机 **Microsoft Word 软件** 核查语义样式层级、原生 OMML 公式、三线表排版、刷新 Zotero 引文域并导出渲染检查（不默认使用 LibreOffice 等替代品近似渲染）；
 - **LaTeX**：跑通完整编译链（含参考文献编译），确认零编译报错、零 `??` 未解析交叉引用/引文；
-- **Word DOCX**：核查语义样式层级、原生 OMML 公式、三线表排版与 Zotero 引文域可用；
 - **Markdown**：执行实际渲染预览，核查数学公式语法、表格对齐、图片嵌入与全部相对链接零断链。
 
-### 步骤 2：五维许愿体检与保真去 AI 腔
-- 按 [`../../../w9-better-100x/references/wishful-lenses.md`](../../../w9-better-100x/references/wishful-lenses.md) 与 [`../../principles/wishful-leverage-lenses.md`](../../principles/wishful-leverage-lenses.md) 执行精修：删减冗余铺垫与重复图表（L2）、红队扫洞（L3）、对标目标顶刊标杆抛光表达（L5）；
+### 步骤 2：四维许愿体检与保真去 AI 腔
+- 按 [`../../../w9-better-100x/references/wishful-lenses.md`](../../../w9-better-100x/references/wishful-lenses.md) 与 [`../../principles/wishful-leverage-lenses.md`](../../principles/wishful-leverage-lenses.md) 执行精修：删减冗余铺垫与重复图表（L2）、将历史踩坑与审稿硬伤固化为自动化一致性/防泄漏校验（L3）、抽检并证明或证伪关键隐式不变量与假设边界（L4）；
 - 清除机械过渡词与 AI 套话，**严禁篡改原始事实、更改统计结论，或将 `Exploratory` / `Interpretive` 拔高为 `Confirmatory`**。
 
 ### 步骤 3：3–5 席跨厂商对抗性模拟审稿与整改闭环
@@ -224,9 +239,9 @@
 ```markdown
 # 08_mock_review_and_qa
 
-## 1. 初次编译/渲染与五维体检摘要
+## 1. 初次编译/渲染与四维体检摘要
 - initial_build_and_render: `PASS`
-- wishful_lenses_polish_summary: `<L2 删减项 / L3 扫洞项 / L5 抛光项；确认事实与性质标签零篡改>`
+- wishful_lenses_polish_summary: `<L2 删减项 / L3 自动化防线核查 / L4 隐式假设证明或反例；确认事实与性质标签零篡改>`
 
 ## 2. 3–5 席模拟审稿与整改闭环记录（上限 2 轮；须全票复核关闭全部 Fatal/Major）
 | Cycle | Reviewers (Models & Roles) | Per-Seat Verdicts (`PASS`/`FAIL`) | Fatal Count | Major Count | Remediation Route (`2/3/5/6/7→8`) | Unanimous Fatal/Major Closure (`true`/`false`) |

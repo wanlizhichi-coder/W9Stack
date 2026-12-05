@@ -33,7 +33,7 @@
       "name": "w9-better-100x",
       "category": "domain",
       "track": "cross",
-      "summary": "跨项目、论文与方案通用：结合五维许愿杠杆透镜自主尽调，分批聚焦提问（3~5题+推荐）对齐至99.9%，弹性调度不限个数非fable子代理高杠杆交付或纯诊断。"
+      "summary": "跨项目、论文与方案通用：结合四维许愿杠杆透镜自主尽调，分批聚焦提问（3~5题+推荐）对齐至99.9%，弹性调度不限个数非fable子代理高杠杆交付或纯诊断。"
     },
     {
       "name": "w9-multi-agent-review",
@@ -65,7 +65,7 @@
       "slug": "alignment-delivery",
       "track": "cross",
       "linked_skill": "w9-better-100x",
-      "summary": "跨项目/论文/方案通用：五维许愿透镜诊断发散、深度对齐至 99.9% 把握与高杠杆弹性交付"
+      "summary": "跨项目/论文/方案通用：四维许愿透镜诊断发散、深度对齐至 99.9% 把握与高杠杆弹性交付"
     },
     {
       "slug": "feature",
@@ -110,7 +110,7 @@
       "summary": "复杂任务弹性多子代理并发协同：按复杂度动态派发不限个数非 fable 子代理、写隔离防冲突与主线程集成实测"
     },
     {
-      "slug": "research-pipeline",
+      "slug": "paper-pipeline",
       "track": "research",
       "linked_skill": null,
       "summary": "科研全自动唯一主干（Stage 0–8 九阶段第一性原理闭环 + 返修回环）：先侦察后立项、先协议与 Kill-Test 探针止损再全量复核、先证据账本再大纲、图表先行与实渲染模拟审稿封包，兼容三大范式与全载体并配 4 份细则手册（子代理换模须用户显式授权）"
@@ -135,7 +135,7 @@
     {
       "slug": "wishful-leverage-lenses",
       "group": "alignment",
-      "summary": "用五维许愿透镜（100x跃升/50%减法/红队破洞/无限时间重审/顶级打磨）做跨领域诊断发散，再以克制与证据收敛落地"
+      "summary": "用四维许愿透镜（100x跃升/50%减法/缺陷转属性测试/隐式不变量证明或反例）做跨领域诊断发散，再以克制与证据收敛落地"
     },
     {
       "slug": "fix-root-causes",

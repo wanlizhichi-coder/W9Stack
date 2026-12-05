@@ -1,6 +1,6 @@
 # 科研流水线全自动协议、状态机与投票规范（Automation Protocols）
 
-- **单一真源（SSOT）声明**：本手册隶属于 [`../../playbooks/research-pipeline.md`](../../playbooks/research-pipeline.md)，为其提供可执行的状态文件 Schema、目录布局、双轨切入与级联失效算法、跨厂商多子代理投票细则及容错/熔断操作契约；任何口径冲突一律以主干 Playbook 为准。
+- **单一真源（SSOT）声明**：本手册隶属于 [`../../playbooks/paper-pipeline.md`](../../playbooks/paper-pipeline.md)，为其提供可执行的状态文件 Schema、目录布局、双轨切入与级联失效算法、跨厂商多子代理投票细则及容错/熔断操作契约；任何口径冲突一律以主干 Playbook 为准。
 - **关联规范**：
   - 多模型路由与禁 `fable` 红线：[`../model-routing.md`](../model-routing.md)
   - 弹性多子代理编排：[`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md)
@@ -26,7 +26,7 @@
 ├── 06_claim_evidence_ledger.md        # Stage 6：主张 ↔ 证据账本（支撑态 + 四类性质标签）
 ├── 06_paper_blueprint.md              # Stage 6：先证据后大纲、图表蓝图与全局符号/术语表
 ├── 07_claim_citation_audit.md         # Stage 7：数字与引文零造假双审计报告
-├── 08_mock_review_and_qa.md           # Stage 8：五维体检、3–5 席模拟审稿与终版只读终检记录
+├── 08_mock_review_and_qa.md           # Stage 8：四维体检、3–5 席模拟审稿与终版只读终检记录
 ├── 08_first_draft.{pdf,docx,md}       # Stage 8：最终交付初稿（按目标载体生成，终检后零改动）
 ├── experiments/
 │   ├── pilot/                         # Stage 4 范式 A 探针/开发折产物（严禁混入正式主证据）
@@ -59,9 +59,11 @@
 - current_stage: Stage 0 | Stage 1 | ... | Stage 8 | Revision Loop
 - status: IN_PROGRESS | PAUSED_BLOCKED | FIRST_DRAFT_READY | IN_REVISION
 - entry_mode: path1_fresh_or_resume | path2_external_results | path2_external_draft | path2_external_revision | verified_native_revision
-- target_venue: <期刊/顶会/学位/综述出口>
-- paradigm: A | B | C1 | C2 | C3
-- output_format: latex | docx | markdown
+- research_topic: <用户给定的研究题目或主题>                                  # 必须由用户指定
+- target_venue: <期刊/顶会/学位/综述出口>                                      # 必须由用户指定，严禁投票
+- paradigm: A | B | C1 | C2 | C3                                             # 必须由用户指定，严禁投票
+- output_format: docx | latex | markdown                                     # 默认 docx（且默认使用 Microsoft Word 软件）
+- docx_app: microsoft_word                                                   # Word 载体默认使用本机 Microsoft Word 软件
 - language: zh | en
 - anonymity_mode: double_blind | single_blind | open_review | thesis_named   # 凭出口官方规范查证，严禁投票
 - page_word_limit: <例如：8 pages excl. refs / 8000 words>                  # 凭出口官方规范查证，严禁投票
@@ -212,8 +214,8 @@
 
 ### 4.1 适用范围与绝对禁区
 
-- **适用议题**：候选主/备选课题择优、互斥方法或架构路线选型、Kill-Test 或 Stage 5 证伪后的回环路径择优、叙事主轴与主次图表取舍、重大模拟审稿整改路径分歧、未由用户指定的研究定位项（出口/范式/载体）。
-- **严禁投票的客观硬约束**：匿名模式、页数/字数上限、伦理批准/豁免批件、受限数据使用授权，以及任何实证数据/统计结果的真伪——**必须凭真实文件、官方规范或独立核验查证，严禁用投票替代事实核验**。
+- **适用议题**：候选主/备选课题择优、互斥方法或架构路线选型、Kill-Test 或 Stage 5 证伪后的回环路径择优、叙事主轴与主次图表取舍、重大模拟审稿整改路径分歧。
+- **严禁投票的禁区（用户指定项与客观硬约束）**：目标出口（投哪里）与研究范式/子类型必须由用户指定（未提供时向用户确认），输出载体默认 Word DOCX 且默认使用 Microsoft Word 软件；匿名模式、页数/字数上限、伦理批准/豁免批件、受限数据使用授权，以及任何实证数据/统计结果的真伪——**必须凭用户明确指定、真实文件、官方规范或独立核验查证，严禁用投票替代**。
 
 ### 4.2 席位配置与投票前冻结静态排序键
 
@@ -242,7 +244,7 @@ RATIONALE: <不超过 3 句的客观理由>
 ### 4.4 缺席/无效票处理与法定门槛（严守容错授权边界）
 
 解析各席位输出时，未返回合法 `VOTE: <已冻结编号>`、异常退出或超时的席位记为无效/缺席：
-1. **当 `fault_tolerance_authorized == false`（`research-pipeline` 默认态）**：
+1. **当 `fault_tolerance_authorized == false`（`paper-pipeline` 默认态）**：
    - **严禁静默换模补席，亦严禁忽略失败席位直接用残缺票数拍板**；
    - 若超时挂起，先执行 `task_cancel` 清理该子代理；
    - 立即保留原模型名、失败/超时原因与其余席位已有有效票，更新 `PIPELINE_STATE.md` 为 `PAUSED_BLOCKED` 并暂停上报用户。
@@ -282,7 +284,7 @@ RATIONALE: <不超过 3 句的客观理由>
 
 ### 5.1 容错换模授权边界（与总控及模型路由三方对齐）
 
-- **`research-pipeline` 本身不内置容错换模授权**：本流水线内部联动的 `/w9-swarm`、`/w9-multi-agent-review` 与方案投票**均不自动继承换模授权**。
+- **`paper-pipeline` 本身不内置容错换模授权**：本流水线内部联动的 `/w9-swarm`、`/w9-multi-agent-review` 与方案投票**均不自动继承换模授权**。
 - **异常与超时判定阈值（严格按波次性质区分，与 [`../model-routing.md`](../model-routing.md) 第 4 节对齐）**：
   - **通用异常判定（全任务适用）**：异常退出、未读取完整证据、陷入阻塞、触发运行安全约束（同一错误重试 2 次即停）或未按约定格式返回；
   - **评审 / 投票 / 同质并行波次**（如 Stage 8 模拟审稿、多子代理投票、同质文献并发检索）：沿用 [`../model-routing.md`](../model-routing.md) 第 4 节公式——设首个返回耗时为 $T_1$，若超过 $\max(2 \times T_1,\ T_1 + 60\text{s})$ 或达到 **180 秒硬上限**仍未返回，即判定超时；
@@ -296,7 +298,7 @@ RATIONALE: <不超过 3 句的客观理由>
   - 仅在用户明确授权本流水线容错接力时启用；
   - 通过 `task_cancel` 终止原任务后，写入型切片接力前须先核查并清理半成品脏改动；
   - 按 **`Gemini → Claude → GPT`** 优先级切换另一实时可用、非 `fable` 且尽量不与原失败模型及同轮其余席位重复的高质量模型接力，同步累加 `PIPELINE_STATE.md` 的 `authorized_slice_replacements["<slice_id>"]`，并在状态文件与最终汇报中显式标注 **“替代模型结果”**、原模型及替换原因。
-- **与独立直接调用的区别**：仅当用户**直接显式发起**独立 `/w9-multi-agent-review`（专职巡检门禁）或已显式授权容错的独立 `/w9-swarm` 时，才按各自独立技能的授权规则执行，不反向赋予 `research-pipeline` 自动换模权。
+- **与独立直接调用的区别**：仅当用户**直接显式发起**独立 `/w9-multi-agent-review`（专职巡检门禁）或已显式授权容错的独立 `/w9-swarm` 时，才按各自独立技能的授权规则执行，不反向赋予 `paper-pipeline` 自动换模权。
 
 ### 5.2 全部预算上限一览
 
@@ -311,7 +313,8 @@ RATIONALE: <不超过 3 句的客观理由>
 
 ### 5.3 唯一允许暂停熔断的硬边界与上报格式
 
-仅当触发以下 5 类硬边界之一时允许中断全自动推进：
+仅当触发以下硬边界之一时允许中断全自动推进：
+0. Stage 0 启动时用户尚未指定**研究题目/主题**、**目标出口（投哪里）**或**研究范式/子类型**（必由用户指定，严禁投票代选），暂停询问确认；
 1. 缺少外部私有数据、账号凭据或受限硬件权限；
 2. 缺失可核验的有效伦理批准/豁免批件或受限数据使用授权（触发 Stage 0 客观合规硬约束，立即暂停受其约束的步骤）；
 3. 未获用户容错授权下发生子代理失败/超时；或已获容错授权但当前已无合规可用替代模型、任一非投票执行/评审切片耗尽替换上限（2 次）仍失败，或投票补席后仍低于法定门槛；
