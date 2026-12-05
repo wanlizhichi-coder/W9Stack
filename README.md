@@ -9,7 +9,7 @@
 ## 架构总览（四层模型）
 
 ```text
-L0  配置与适配层      w9-setup                → ~/.agents/w9stack-models.yaml（角色→模型池、预算、禁 fable）
+L0  配置与适配层      w9-setup                → ~/.agents/w9stack-models.yaml（角色→模型池、预算、禁 fable 5.2）
 L1  总控与演进层      w9-mode / w9-help / w9-evolve
 L2  场景剧本层        skills/w9-mode/playbooks/*.md + skills/w9-mode/references/paper-pipeline/（双主线剧本与科研细则手册）
 L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/*.md（按需加载）
@@ -34,8 +34,8 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 
 | 命令 / Skill | 定位 |
 | :--- | :--- |
-| `/w9-better-100x` | 跨项目/论文/方案通用：内置四维许愿杠杆透镜（100x 跃升 / 50% 减法 / 缺陷转属性测试 / 隐式不变量证明或反例），先自主尽调再分批聚焦提问对齐至 99.9%，支持纯诊断/单维点菜，并按复杂度主动调度不限个数非 `fable` 子代理高杠杆交付 |
-| `/w9-swarm` | 弹性多子代理协同引擎：主线程根据任务复杂度主动调度不限个数的子代理（严禁 `fable 5.2` 及任何 `fable` 系列），契约先行、写隔离并发与主线程集成实测 |
+| `/w9-better-100x` | 跨项目/论文/方案通用：内置四维许愿杠杆透镜（100x 跃升 / 50% 减法 / 缺陷转属性测试 / 隐式不变量证明或反例），先自主尽调再分批聚焦提问对齐至 99.9%，支持纯诊断/单维点菜，并按复杂度主动调度不限个数合规子代理高杠杆交付 |
+| `/w9-swarm` | 弹性多子代理协同引擎：主线程根据任务复杂度主动调度不限个数的子代理（禁 `fable 5.2`），契约先行、写隔离并发与主线程集成实测 |
 | `/w9-multi-agent-review` | 过程质量门禁：原子单元拆解 + 净增量基线快照 + 按情况选派 3–5 个跨厂商模型中立盲审（全票 `PASS`）+ 3–5 轻量投票 |
 | `/w9-optimize-loading` | 弱网体验闭环：Slow 3G 禁缓存 + 移动/桌面双端视口 + 修复前录屏 + `PerformanceObserver` 量化 + 根因治理与复测 |
 | `/w9-autopilot` | 自动化 Bot 设计师：访谈厘清 Goal vs. Process、隐性规则与反馈闭环，在 T3 Code 落盘独立单职责项目、脚本、试跑与定时/Webhook 自动巡航 |
@@ -44,8 +44,8 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 
 | 分类 | Playbook | 核心闭环 |
 | :--- | :--- | :--- |
-| **跨领域** | `alignment-delivery` | 项目/论文/方案深度体检或高杠杆改造 → 联动 `/w9-better-100x` 四维许愿透镜诊断、99.9% 对齐或纯诊断体检与弹性非 `fable` 子代理交付 |
-| **跨领域** | `swarm-orchestration` | 复杂跨模块/多维度任务 → 联动 `/w9-swarm` 弹性调度不限个数非 `fable` 子代理并发推进与主线程实测集成 |
+| **跨领域** | `alignment-delivery` | 项目/论文/方案深度体检或高杠杆改造 → 联动 `/w9-better-100x` 四维许愿透镜诊断、99.9% 对齐或纯诊断体检与弹性多子代理交付 |
+| **跨领域** | `swarm-orchestration` | 复杂跨模块/多维度任务 → 联动 `/w9-swarm` 弹性调度不限个数合规子代理并发推进与主线程实测集成 |
 | **研发主线** | `feature` | 新功能开发 → 领域建模 → 原子实现 → 真实验证 |
 | **研发主线** | `bug-fix` | 缺陷治理 → 先复现 → 追根因 → 回归验证 |
 | **研发主线** | `review-gate` | 高质量/长循环打磨 → 联动 `/w9-multi-agent-review` 选派 3–5 个独立模型盲审推进 |

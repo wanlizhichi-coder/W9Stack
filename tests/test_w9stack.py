@@ -58,19 +58,32 @@ class TestRepositoryInvariants(unittest.TestCase):
             errors, _ = validate.validate_repo(sb)
             self.assertTrue(any("principle-bad" in e and "forbidden" in e for e in errors), errors)
 
-    def test_rejects_fable_recommendation_in_yaml_and_prose(self) -> None:
+    def test_rejects_fable_52_recommendation_and_overbroad_ban_but_allows_other_fable(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             sb = clone_repo_to_sandbox(Path(tmp) / "repo")
             target = sb / "skills" / "w9-setup" / "SKILL.md"
-            text = target.read_text(encoding="utf-8")
+            original = target.read_text(encoding="utf-8")
+
+            # 1. Recommending claude-fable-5-2 in YAML or fable 5.2 in prose is rejected,
+            #    and overly broad "任何 fable 系列" bans are also rejected.
             target.write_text(
-                text.replace("<confirmed-coding-model>", "claude-fable-5-2")
-                + "\n推荐使用 fable 模型进行主力开发。\n",
+                original.replace("<confirmed-coding-model>", "claude-fable-5-2")
+                + "\n推荐使用 fable 5.2 模型进行主力开发。\n严禁任何 fable 系列模型。\n",
                 encoding="utf-8",
             )
             errors, _ = validate.validate_repo(sb)
             self.assertTrue(any("structured YAML/JSON block" in e for e in errors), errors)
             self.assertTrue(any("without explicit prohibition context" in e for e in errors), errors)
+            self.assertTrue(any("overbroad fable ban" in e for e in errors), errors)
+
+            # 2. Non-5.2 fable models (e.g. claude-fable-5-1) are NOT falsely rejected.
+            target.write_text(
+                original.replace("<confirmed-coding-model>", "claude-fable-5-1")
+                + "\n允许使用 claude-fable-5-1 参与协同。\n",
+                encoding="utf-8",
+            )
+            errors_other, _ = validate.validate_repo(sb)
+            self.assertEqual(errors_other, [], f"Non-5.2 fable model was falsely rejected: {errors_other}")
 
     def test_rejects_cursor_lockin_in_skills_and_config_path(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

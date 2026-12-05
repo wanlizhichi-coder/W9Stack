@@ -25,7 +25,13 @@ REPO_ROOT = SCRIPT_DIR.parent
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 CODE_FENCE_RE = re.compile(r"```.*?```", re.S)
 YAML_JSON_FENCE_RE = re.compile(r"```(?:yaml|yml|json)\n(.*?)```", re.S | re.I)
-FABLE_RE = re.compile(r"\bfable\b|claude-fable", re.I)
+FABLE_52_RE = re.compile(r"\bfable[\s._-]*5[\s._-]*2\b|claude-fable-5-2", re.I)
+OVERBROAD_FABLE_BAN_RE = re.compile(
+    r"(?:任何|全部|所有)\s*`?fable`?\s*系列|claude-fable-\*|"
+    r"(?:严?禁|排除|剔除|杜绝|非|无|non[-_])\s*`?fable(?![\s._-]*5[\s._-]*2)`?",
+    re.I,
+)
+BARE_FABLE_PATTERN_RE = re.compile(r"""^-\s*["']?(?:fable|claude-fable-\*)["']?\s*$""", re.I)
 FABLE_BAN_CONTEXT_RE = re.compile(
     r"❌|禁|严禁|排除|不得|不要|绝不|非\s*`?fable|剔除|杜绝|无\s*`?fable|未配置|不配置|"
     r"ban|forbid|never|non-fable|exclude|prohibit|without|not\b|zero",
@@ -172,12 +178,16 @@ def check_fable_and_host_neutrality(repo_root: Path) -> list[str]:
                     f"{rel}:{lineno}: Cursor-specific path/agent reference forbidden in cross-host runtime files"
                 )
 
-    # 2. Strict anti-fable check across stack.json and all markdown files
+    # 2. Strict anti-fable-5.2 check across stack.json and all markdown files
     if stack_json.exists():
         raw_text = stack_json.read_text(encoding="utf-8")
         for lineno, line in enumerate(raw_text.splitlines(), 1):
-            if FABLE_RE.search(line) and not FABLE_BAN_CONTEXT_RE.search(line):
-                errors.append(f"stack.json:{lineno}: mentions 'fable' outside an explicit prohibition")
+            if FABLE_52_RE.search(line) and not FABLE_BAN_CONTEXT_RE.search(line):
+                errors.append(f"stack.json:{lineno}: mentions 'fable 5.2' outside an explicit prohibition")
+            if OVERBROAD_FABLE_BAN_RE.search(line):
+                errors.append(
+                    f"stack.json:{lineno}: overbroad fable ban; target 'fable 5.2' (claude-fable-5-2) specifically"
+                )
 
     for md_path in sorted(repo_root.rglob("*.md")):
         if not md_path.is_file():
@@ -187,7 +197,7 @@ def check_fable_and_host_neutrality(repo_root: Path) -> list[str]:
             continue
         text = md_path.read_text(encoding="utf-8")
 
-        # 2a. Structured YAML/JSON code blocks may only cite fable under ban_patterns or comments
+        # 2a. Structured YAML/JSON code blocks may only cite fable 5.2 under ban_patterns or comments
         for block in YAML_JSON_FENCE_RE.findall(text):
             in_ban_patterns = False
             for bline in block.splitlines():
@@ -199,17 +209,25 @@ def check_fable_and_host_neutrality(repo_root: Path) -> list[str]:
                     continue
                 if in_ban_patterns and not stripped.startswith("-"):
                     in_ban_patterns = False
-                if FABLE_RE.search(stripped) and not in_ban_patterns:
+                if in_ban_patterns and BARE_FABLE_PATTERN_RE.match(stripped):
                     errors.append(
-                        f"{rel}: structured YAML/JSON block references 'fable' outside ban_patterns: {stripped!r}"
+                        f"{rel}: overbroad fable ban in ban_patterns ({stripped!r}); target 'fable 5.2' / 'claude-fable-5-2'"
+                    )
+                if FABLE_52_RE.search(stripped) and not in_ban_patterns:
+                    errors.append(
+                        f"{rel}: structured YAML/JSON block references 'fable 5.2' outside ban_patterns: {stripped!r}"
                     )
 
-        # 2b. Prose lines mentioning fable must carry explicit ban/exclusion context
+        # 2b. Prose lines mentioning fable 5.2 must carry explicit ban/exclusion context; no overbroad series ban
         prose = CODE_FENCE_RE.sub("", text)
         for lineno, line in enumerate(prose.splitlines(), 1):
-            if FABLE_RE.search(line) and not FABLE_BAN_CONTEXT_RE.search(line):
+            if FABLE_52_RE.search(line) and not FABLE_BAN_CONTEXT_RE.search(line):
                 errors.append(
-                    f"{rel}:{lineno}: mentions 'fable' without explicit prohibition context"
+                    f"{rel}:{lineno}: mentions 'fable 5.2' without explicit prohibition context"
+                )
+            if OVERBROAD_FABLE_BAN_RE.search(line):
+                errors.append(
+                    f"{rel}:{lineno}: overbroad fable ban; target 'fable 5.2' (claude-fable-5-2) specifically"
                 )
 
     return errors

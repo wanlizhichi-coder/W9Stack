@@ -21,7 +21,7 @@
       "name": "w9-setup",
       "category": "core",
       "track": "cross",
-      "summary": "交互式配置 W9Stack 各角色模型池与推理预算，严格排除 fable 系列，生成跨宿主通用的 ~/.agents/w9stack-models.yaml。"
+      "summary": "交互式配置 W9Stack 各角色模型池与推理预算，严格排除 fable 5.2，生成跨宿主通用的 ~/.agents/w9stack-models.yaml。"
     },
     {
       "name": "w9-evolve",
@@ -33,7 +33,7 @@
       "name": "w9-better-100x",
       "category": "domain",
       "track": "cross",
-      "summary": "跨项目、论文与方案通用：结合四维许愿杠杆透镜自主尽调，分批聚焦提问（3~5题+推荐）对齐至99.9%，弹性调度不限个数非fable子代理高杠杆交付或纯诊断。"
+      "summary": "跨项目、论文与方案通用：结合四维许愿杠杆透镜自主尽调，分批聚焦提问（3~5题+推荐）对齐至99.9%，弹性调度不限个数合规子代理高杠杆交付或纯诊断。"
     },
     {
       "name": "w9-multi-agent-review",
@@ -57,7 +57,7 @@
       "name": "w9-swarm",
       "category": "domain",
       "track": "cross",
-      "summary": "主线程根据任务复杂度主动弹性调度不限个数的子代理（严禁 fable 5.2 及任何 fable 系列模型），通过并行拆解、写隔离与跨厂商协同以最高效方式完成任务。"
+      "summary": "主线程根据任务复杂度主动弹性调度不限个数的子代理（禁 fable 5.2），通过并行拆解、写隔离与跨厂商协同以最高效方式完成任务。"
     }
   ],
   "playbooks": [
@@ -107,7 +107,7 @@
       "slug": "swarm-orchestration",
       "track": "cross",
       "linked_skill": "w9-swarm",
-      "summary": "复杂任务弹性多子代理并发协同：按复杂度动态派发不限个数非 fable 子代理、写隔离防冲突与主线程集成实测"
+      "summary": "复杂任务弹性多子代理并发协同：按复杂度动态派发不限个数合规子代理、写隔离防冲突与主线程集成实测"
     },
     {
       "slug": "paper-pipeline",
@@ -170,7 +170,7 @@
     {
       "slug": "cross-provider-blind-review",
       "group": "collaboration",
-      "summary": "跨提供方中立盲审、严禁 fable、失败留痕并透明标注替代模型"
+      "summary": "跨提供方中立盲审、禁 fable 5.2、失败留痕并透明标注替代模型"
     },
     {
       "slug": "guard-context-and-boundaries",

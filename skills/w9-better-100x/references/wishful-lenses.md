@@ -21,9 +21,9 @@
 
 ---
 
-## 二、多子代理弹性并发审视策略（不限个数，严禁 `fable`）
+## 二、多子代理弹性并发审视策略（不限个数）
 
-主线程按目标对象的规模、模块/章节结构与任务复杂度，**自主弹性决定只读审计子代理的数量（不设上限）**，严格排除 `fable 5.2` 及任何 `fable` 系列模型（并发编排细节联动 [`../../w9-swarm/SKILL.md`](../../w9-swarm/SKILL.md) 与 [`../../w9-mode/references/model-routing.md`](../../w9-mode/references/model-routing.md)）：
+主线程按目标对象的规模、模块/章节结构与任务复杂度，**自主弹性决定只读审计子代理的数量（不设上限）**，并发编排与禁 `fable 5.2` 模型路由联动 [`../../w9-swarm/SKILL.md`](../../w9-swarm/SKILL.md) 与 [`../../w9-mode/references/model-routing.md`](../../w9-mode/references/model-routing.md)：
 
 | 对象复杂度 | 推荐审视拓扑 | 子代理数量 |
 | :--- | :--- | :--- |

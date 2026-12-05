@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 将重复性工作或个人/业务目标，从“人肉盯着做”转化为**独立、单一职责、可自检、可演进、定时或事件驱动自动巡航的 Bot**（原生面向 T3 Code，并可平滑降级至其他 Agent 宿主）。
 
-> 联动参考：落盘目录骨架、状态/日志模板与 T3 Routine 配置范式见 [`references/bot-blueprint.md`](references/bot-blueprint.md)；多模型选择与禁 `fable` 红线遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md)。
+> 联动参考：落盘目录骨架、状态/日志模板与 T3 Routine 配置范式见 [`references/bot-blueprint.md`](references/bot-blueprint.md)；多模型选择与禁 `fable 5.2` 红线遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md)。
 
 ---
 
@@ -22,7 +22,7 @@ disable-model-invocation: true
    - 凭据、API Key、Webhook 签名密钥严禁明文写入代码、Prompt 或日志，统一通过 T3 `request_secret`（或本地环境变量/隔离凭据文件）传入；
    - Webhook 外部入参一律按**不可信输入**处理，绝不直接拼接进 shell 命令或跳过签名/白名单校验；
    - 对外不可逆写操作（删数据、发正式通知、扣费、改生产库等）必须明确分级授权与人工确认门禁；
-   - Bot 默认模型与子代理**严禁选用任何 `fable` 系列模型**。
+   - Bot 默认模型与子代理遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md) 的模型路由红线。
 
 ---
 
@@ -30,7 +30,7 @@ disable-model-invocation: true
 
 在向用户发问之前，先只读核查当前环境，杜绝盲问可查证的事实：
 1. 探测现有 T3 项目（`t3_project_list`）、已有定时/Webhook 任务（`list_scheduled_tasks`）与已连通的远端环境（`t3_environment_links`），确认是否存在常驻服务器环境。
-2. 检查 `~/.agents/w9stack-models.yaml`（若存在）以了解用户偏好的非 `fable` 模型。
+2. 检查 `~/.agents/w9stack-models.yaml`（若存在）以了解用户偏好的合规模型。
 3. 判断入口模式：
    - **新建模式（默认）**：从零设计并落地一个全新单职责 Bot；
    - **体检 / 升级 / 迁移模式**：若已存在旧 Bot 目录或调度任务，先完整读取其 `BOT_SPEC.md`、`SOP.md`、`MEMORY.md` 与最近失败日志，保留有效状态与历史记录再做增量改造。
@@ -88,7 +88,7 @@ disable-model-invocation: true
 
 1. **确定运行落点与模型**：
    - 若阶段零发现已连通的常驻远端环境（如常驻服务器），向用户确认部署在**常驻远端环境**（透传对应 `environmentId`）还是**当前本机**；
-   - 为该 Bot 选定非 `fable` 的默认模型。
+   - 为该 Bot 选定合规默认模型（遵循 `model-routing.md`）。
 2. **创建隔离载体**：
    - 在 T3 Code 中调用 `t3_project_create` 注册独立 Project（设置语义化 `title`、`workspaceRoot`、`projectIcon`、`defaultModelSelection` 与常用 `scripts`）；
    - 在其他不支持 `t3_project_create` 的宿主中，创建独立目录并说明本地调度替代方式（如 `launchd` / `cron` / GitHub Actions）。
@@ -130,4 +130,4 @@ disable-model-invocation: true
 - ❌ 未经案例演练和至少 1 次真实试跑，直接开启无人值守定时或 Webhook 写操作；
 - ❌ 靠聊天上下文记状态、不建 `state/` 幂等防重，导致重启失忆或重复发送/重复建单；
 - ❌ 在文件、Prompt 或日志中硬编码密钥、个人路径或私密内网地址，或忽略 Webhook 外部输入的注入风险；
-- ❌ 为新 Bot 或其子代理配置任何 `fable` 系列模型。
+- ❌ 为新 Bot 或其子代理配置 `fable 5.2`（`claude-fable-5-2`）。

@@ -17,14 +17,14 @@ disable-model-invocation: true
 命中下列条件时直接按指针执行，不得口头略过：
 
 - **开工首条响应** → 先自主查证仓库与上下文可确认的事实，再向用户简要复述目标、问题边界与最小闭环方案；严禁询问能直接从代码、配置或日志查到的事实。
-- **目标模糊、高风险取舍、需对项目/论文/方案做四维极致审视或验收标准未定** → 遵循 `../w9-better-100x/SKILL.md`（结合四维许愿杠杆透镜自主尽调，支持完整 99.9% 对齐交付或纯诊断/单维点菜，并按复杂度弹性调度不限个数非 `fable` 子代理协同）。若问题属于“跑一下就能观测的客观事实”，自己先验证而非丢给用户猜。
-- **任务跨模块、探索面广或适合多路并行加速** → 路由至 `../w9-swarm/SKILL.md`（主线程按复杂度主动调度不限个数子代理，严禁 `fable 5.2` 及任何 `fable` 系列模型，契约先行、写隔离并发与主线程集成实测）。
+- **目标模糊、高风险取舍、需对项目/论文/方案做四维极致审视或验收标准未定** → 遵循 `../w9-better-100x/SKILL.md`（结合四维许愿杠杆透镜自主尽调，支持完整 99.9% 对齐交付或纯诊断/单维点菜，并按复杂度弹性调度不限个数合规子代理协同）。若问题属于“跑一下就能观测的客观事实”，自己先验证而非丢给用户猜。
+- **任务跨模块、探索面广或适合多路并行加速** → 路由至 `../w9-swarm/SKILL.md`（主线程按复杂度主动调度不限个数子代理，契约先行、写隔离并发与主线程集成实测；模型红线遵循 `references/model-routing.md`）。
 - **需要高可信逐项门禁或长循环精细打磨** → 路由至 `../w9-multi-agent-review/SKILL.md`（弹窗定提交策略 → 原子单元改动 → 基线快照 → 按情况选派 3–5 个跨厂商独立模型中立盲审全票 `PASS`）。
 - **涉及前端加载抖动、CLS 或弱网体验治理** → 路由至 `../w9-optimize-loading/SKILL.md`（Slow 3G 禁缓存 + 移动 `390×844` / 桌面 `1440×900` + 修复前录屏 + 根因治理 + 同条件复测）。
 - **涉及重复工作托管、设计单职责自动化 Bot 或配置自动巡航 Routine** → 路由至 `../w9-autopilot/SKILL.md`（Goal vs. Process 访谈 → 隐性规则演练 → 反馈闭环 → 独立 Project 落盘与试跑 → 定时/Webhook 托管）。
 - **涉及 UI、图表或视觉交付** → 优先使用当前宿主内置浏览器渲染并**实际查看截图**后才算完成；严禁只看代码或编译通过即宣称视觉达标。
 - **涉及科研课题、文献调研、实验复现、论文写作或期刊返修** → 统一路由至唯一科研主干 `playbooks/paper-pipeline.md`（Stage 0–8 第一性原理闭环 + 返修回环，配套 4 份操作手册位于 `references/paper-pipeline/`；关键分歧经 3–5 席跨厂商投票定案，不内置换模授权），强制遵守 `principles/evidence-boundary.md` 与 `principles/clean-replay-reproducibility.md`，绝不将模拟/smoke 结果混同为真实实测，严禁捏造数字或文献。
-- **需要多模型子代理、盲审或方案投票** → 先读取 `references/model-routing.md` 与 `~/.agents/w9stack-models.yaml`（如存在）；**严禁任何子代理使用 `fable` 系列模型**。
+- **需要多模型子代理、盲审或方案投票** → 先读取 `references/model-routing.md` 与 `~/.agents/w9stack-models.yaml`（如存在）；**严禁任何子代理使用 `fable 5.2`（`claude-fable-5-2`）**。
 - **重复踩坑、会话复盘或沉淀新工作流** → 任务结束后通过 `../w9-evolve/SKILL.md` 从当前会话（或指定线程）多视角挖掘问题、产出分级改进建议，经用户拍板后固化进结构（脚本、现有组件、原则、剧本或技能），不靠重复口头叮嘱。
 
 ---
@@ -50,7 +50,7 @@ disable-model-invocation: true
 - **可复现干净重放**（`principles/clean-replay-reproducibility.md`）：核心计算标配独立 `verify` 脚本、空目录 `clean-replay` 与校验清单，确保他人可独立复现。
 
 ### 协同与演进
-- **跨厂商中立盲审**（`principles/cross-provider-blind-review.md`）：多模型评审与投票坚持跨提供方（GPT / Gemini / Claude）、禁 `fable`、绝对中立；失败保留原记录并透明标注替代模型。
+- **跨厂商中立盲审**（`principles/cross-provider-blind-review.md`）：多模型评审与投票坚持跨提供方（GPT / Gemini / Claude）、禁 `fable 5.2`、绝对中立；失败保留原记录并透明标注替代模型。
 - **上下文与安全边界**（`principles/guard-context-and-boundaries.md`）：保护主会话上下文预算，批量检索下放子代理；不可逆操作前必暂停确认，绝不泄露凭据或隐私。
 - **经验固化进结构**（`principles/encode-lessons-in-structure.md`）：同一类纠偏出现第二次时，转为校验脚本、原则条目、Playbook 步骤或技能更新。
 
@@ -68,9 +68,9 @@ disable-model-invocation: true
 
 完整配置与替代梯度见 [`references/model-routing.md`](references/model-routing.md)，弹性并发编排规范见 [`../w9-swarm/SKILL.md`](../w9-swarm/SKILL.md)：
 1. 启动多模型任务前，优先读取 `~/.agents/w9stack-models.yaml`（由 `/w9-setup` 生成）；使用 T3 Code `delegate_task` 前先调用一次 `orchestrator_capabilities` 核实实时模型与合法选项。
-2. **硬禁令**：所有子代理（原生子代理、`delegate_task`、workflow、swarm 等）**严禁使用 `fable 5.2` 及任何 `fable` 系列模型**；主会话运行在 `fable` 上时必须显式指定非 `fable` 模型，禁止 `inherit`。
-3. **弹性并行协同**：主线程根据任务复杂度主动调度不限个数的非 `fable` 子代理协同提效（只读探索自由并发，写入切片先定契约并落实白名单或 worktree 隔离）；极简小改动直接主线程闭环，不为并行而并行。
-4. **失败不静默重试**：子代理失败或超时不得在同一模型盲目重试；默认保留原模型、错误原因与已有进展并上报；仅在用户明确授权容错，或用户直接显式发起独立 `/w9-multi-agent-review`（专职巡检门禁）与用户已显式授权容错接力的独立 `/w9-swarm` 时，才按配置梯度切换非 `fable` 替代模型接力并明确标注“替代模型结果”（`paper-pipeline` 不内置容错换模授权，其内部联动的 `/w9-swarm`、`/w9-multi-agent-review` 与方案投票均不自动继承换模授权，须用户显式授权容错）。
+2. **硬禁令**：所有子代理**严禁使用 `fable 5.2`（`claude-fable-5-2`）**；主会话运行在 `fable 5.2` 上时必须显式指定非 `fable 5.2` 模型，禁止 `inherit`（完整细则见 `references/model-routing.md`）。
+3. **弹性并行协同**：主线程根据任务复杂度主动调度不限个数的合规子代理协同提效（只读探索自由并发，写入切片先定契约并落实白名单或 worktree 隔离）；极简小改动直接主线程闭环，不为并行而并行。
+4. **失败不静默重试**：子代理失败或超时不得在同一模型盲目重试；默认保留原模型、错误原因与已有进展并上报；仅在用户明确授权容错，或用户直接显式发起独立 `/w9-multi-agent-review`（专职巡检门禁）与用户已显式授权容错接力的独立 `/w9-swarm` 时，才按配置梯度切换合规替代模型接力并明确标注“替代模型结果”（`paper-pipeline` 不内置容错换模授权，其内部联动的 `/w9-swarm`、`/w9-multi-agent-review` 与方案投票均不自动继承换模授权，须用户显式授权容错）。
 5. **独立新线程**：每次返工重审必须新建独立评审子代理，严禁复用旧评审线程继续追问。
 
 ---
@@ -89,7 +89,7 @@ disable-model-invocation: true
 
 ### 软件研发主线
 - **深度对齐与高杠杆交付** → [`playbooks/alignment-delivery.md`](playbooks/alignment-delivery.md)：跨软件项目、学术论文与方案文档通用，结合四维许愿透镜打破局部微调、对齐至 99.9% 或做纯诊断体检（直接联动 `/w9-better-100x`）。
-- **弹性多子代理并发协同** → [`playbooks/swarm-orchestration.md`](playbooks/swarm-orchestration.md)：任务跨模块、需广度尽调或适合多路并发加速时，由主线程按复杂度主动调度不限个数非 `fable` 子代理协同推进（直接联动 `/w9-swarm`）。
+- **弹性多子代理并发协同** → [`playbooks/swarm-orchestration.md`](playbooks/swarm-orchestration.md)：任务跨模块、需广度尽调或适合多路并发加速时，由主线程按复杂度主动调度不限个数合规子代理协同推进（直接联动 `/w9-swarm`）。
 - **新功能开发** → [`playbooks/feature.md`](playbooks/feature.md)：新增业务能力、接口、页面或模块。
 - **缺陷定位与根因修复** → [`playbooks/bug-fix.md`](playbooks/bug-fix.md)：报错、回归、异常状态或边界 bug 修复。
 - **多子代理会审渐进式迭代** → [`playbooks/review-gate.md`](playbooks/review-gate.md)：要求高可信门禁、逐项打磨、多轮连续优化，按情况选派 3–5 席跨厂商盲审（直接联动 `/w9-multi-agent-review`）。

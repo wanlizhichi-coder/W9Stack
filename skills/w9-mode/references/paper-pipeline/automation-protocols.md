@@ -2,7 +2,7 @@
 
 - **单一真源（SSOT）声明**：本手册隶属于 [`../../playbooks/paper-pipeline.md`](../../playbooks/paper-pipeline.md)，为其提供可执行的状态文件 Schema、目录布局、双轨切入与级联失效算法、跨厂商多子代理投票细则及容错/熔断操作契约；任何口径冲突一律以主干 Playbook 为准。
 - **关联规范**：
-  - 多模型路由与禁 `fable` 红线：[`../model-routing.md`](../model-routing.md)
+  - 多模型路由与禁 `fable 5.2` 红线：[`../model-routing.md`](../model-routing.md)
   - 弹性多子代理编排：[`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md)
   - 跨厂商盲审门禁：[`../../../w9-multi-agent-review/SKILL.md`](../../../w9-multi-agent-review/SKILL.md)
   - 证据边界与干净重放原则：[`../../principles/evidence-boundary.md`](../../principles/evidence-boundary.md)、[`../../principles/clean-replay-reproducibility.md`](../../principles/clean-replay-reproducibility.md)、[`../../principles/cross-provider-blind-review.md`](../../principles/cross-provider-blind-review.md)
@@ -219,7 +219,7 @@
 
 ### 4.2 席位配置与投票前冻结静态排序键
 
-1. **跨提供方席位**：并行派发 **3–5 个跨提供方独立只读子代理**，必须覆盖 GPT / Gemini / Claude，**严禁 `fable 5.2` 及任何 `fable` 系列模型**；**优先奇数 3 席或 5 席**。常规分支使用轻量模型（`low` 档），高风险方向/方法/统计大决策使用高推理模型（`high` 档）。
+1. **跨提供方席位**：并行派发 **3–5 个跨提供方独立只读子代理**，必须覆盖 GPT / Gemini / Claude（遵循 [`../model-routing.md`](../model-routing.md)，禁 `fable 5.2`）；**优先奇数 3 席或 5 席**。常规分支使用轻量模型（`low` 档），高风险方向/方法/统计大决策使用高推理模型（`high` 档）。
 2. **预冻结唯一静态排序键**：发起投票前，主线程必须按统一客观先验维度 **「可证伪性优先 → 可复现性优先 → 实现/方法低复杂度优先」** 为全部候选赋予唯一且不可更改的静态编号（`A < B < C < ...`），并在发题前先落盘写入 `PIPELINE_STATE.md` 与投票简报。
 
 ### 4.3 中立投票简报模板（发送给每个投票子代理）
@@ -249,7 +249,7 @@ RATIONALE: <不超过 3 句的客观理由>
    - 若超时挂起，先执行 `task_cancel` 清理该子代理；
    - 立即保留原模型名、失败/超时原因与其余席位已有有效票，更新 `PIPELINE_STATE.md` 为 `PAUSED_BLOCKED` 并暂停上报用户。
 2. **仅当 `fault_tolerance_authorized == true`（用户已明确授权本流水线容错接力）**：
-   - 对异常或超时席位执行 `task_cancel`，按 **`Gemini → Claude → GPT`** 优先级选取当前实时可用、非 `fable` 且尽量不与同轮其余席位重复的模型补席重投（**单席最多补 1 次**，在投票账本与汇报中显式标注 **“替代模型结果”**）；
+   - 对异常或超时席位执行 `task_cancel`，按 **`Gemini → Claude → GPT`** 优先级选取当前实时可用、合规（非 `fable 5.2`）且尽量不与同轮其余席位重复的模型补席重投（**单席最多补 1 次**，在投票账本与汇报中显式标注 **“替代模型结果”**）；
    - 补席耗尽后核验法定门槛：**至少 3 张合规有效票且覆盖 ≥2 个不同提供方**；
      - 满足法定门槛 → 完整记录缺席席位原因后，以全部有效票数 `N_valid` 进入计票；
      - 低于法定门槛 → 立即熔断暂停，落盘 `PIPELINE_STATE.md` 并上报用户。
@@ -297,7 +297,7 @@ RATIONALE: <不超过 3 句的客观理由>
 - **显式授权接力（`fault_tolerance_authorized: true`）**：
   - 仅在用户明确授权本流水线容错接力时启用；
   - 通过 `task_cancel` 终止原任务后，写入型切片接力前须先核查并清理半成品脏改动；
-  - 按 **`Gemini → Claude → GPT`** 优先级切换另一实时可用、非 `fable` 且尽量不与原失败模型及同轮其余席位重复的高质量模型接力，同步累加 `PIPELINE_STATE.md` 的 `authorized_slice_replacements["<slice_id>"]`，并在状态文件与最终汇报中显式标注 **“替代模型结果”**、原模型及替换原因。
+  - 按 **`Gemini → Claude → GPT`** 优先级切换另一实时可用、合规（非 `fable 5.2`）且尽量不与原失败模型及同轮其余席位重复的高质量模型接力，同步累加 `PIPELINE_STATE.md` 的 `authorized_slice_replacements["<slice_id>"]`，并在状态文件与最终汇报中显式标注 **“替代模型结果”**、原模型及替换原因。
 - **与独立直接调用的区别**：仅当用户**直接显式发起**独立 `/w9-multi-agent-review`（专职巡检门禁）或已显式授权容错的独立 `/w9-swarm` 时，才按各自独立技能的授权规则执行，不反向赋予 `paper-pipeline` 自动换模权。
 
 ### 5.2 全部预算上限一览

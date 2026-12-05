@@ -93,7 +93,7 @@
 1. 先调用 `t3_environment_links` 探测可用常驻环境；若用户选择部署到远端常驻环境，后续 `t3_project_create`、`schedule_task` 等调用统一透传目标 `environmentId`。
 2. 调用 `t3_project_create` 注册独立项目：
    - 明确 `title`、`workspaceRoot`、`createWorkspaceRootIfMissing: true`、`projectIcon`；
-   - `defaultModelSelection` 选用已核实的非 `fable` 模型；
+   - `defaultModelSelection` 选用已核实的合规模型（排除 `fable 5.2`）；
    - 可在 `scripts` 中挂载常用手动检查脚本（如 `dry-run`、`verify`）。
 
 ### 3.2 `schedule_task` 四种触发模式选型

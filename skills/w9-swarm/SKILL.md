@@ -1,14 +1,14 @@
 ---
 name: w9-swarm
-description: "主线程根据任务复杂度主动弹性调度不限个数的子代理（严禁 fable 5.2 及任何 fable 系列模型），通过并行拆解、写隔离与跨厂商协同以最高效方式完成任务。"
+description: "主线程根据任务复杂度主动弹性调度不限个数的子代理（禁 fable 5.2），通过并行拆解、写隔离与跨厂商协同以最高效方式完成任务。"
 disable-model-invocation: true
 ---
 
 # W9Stack Swarm（弹性多子代理协同引擎）
 
-让主线程作为总控编排器，**根据任务的复杂度主动决定并调度不限个数的子代理（绝对排除 `fable 5.2` 及任何 `fable` 系列模型）**，通过并行拆解、契约先行、写隔离与异构模型协同，共同以最高效的方式完成任务。
+让主线程作为总控编排器，**根据任务的复杂度主动决定并调度不限个数的子代理**，通过并行拆解、契约先行、写隔离与异构模型协同，共同以最高效的方式完成任务。
 
-> 联动参考：子代理任务简报模板、波次编排拓扑与汇总表格式见 [`references/dispatch-patterns.md`](references/dispatch-patterns.md)；跨宿主模型池与容错策略遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md)；需要 3–5 席全票只读质量门禁时联动 [`../w9-multi-agent-review/SKILL.md`](../w9-multi-agent-review/SKILL.md)；需求存在关键空白时先联动 [`../w9-better-100x/SKILL.md`](../w9-better-100x/SKILL.md) 对齐至 99.9%。
+> 联动参考：子代理任务简报模板、波次编排拓扑与汇总表格式见 [`references/dispatch-patterns.md`](references/dispatch-patterns.md)；跨宿主模型池、禁 `fable 5.2` 红线与容错策略遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md)；需要 3–5 席全票只读质量门禁时联动 [`../w9-multi-agent-review/SKILL.md`](../w9-multi-agent-review/SKILL.md)；需求存在关键空白时先联动 [`../w9-better-100x/SKILL.md`](../w9-better-100x/SKILL.md) 对齐至 99.9%。
 
 ---
 
@@ -17,9 +17,8 @@ disable-model-invocation: true
 1. **复杂度驱动、不设数量上限**：
    - 主线程根据当前任务的模块数量、依赖拓扑、探索广度与上下文压力，**主动按需派发 1 个到不限个数（N）的子代理**，并允许在执行过程中按新发现动态追加波次，无需等用户手动指定人数。
    - **效率至上、拒绝伪并行**：主线程 1~2 步即可直接秒解的微小改动绝不强行拆子代理（避免调度开销超过收益）；只要任务具备可并行切片、海量只读检索、多视角方案探索或独立测试核验价值，立即果断并发提速。
-2. **绝对禁止 `fable 5.2` 及任何 `fable` 系列模型**：
-   - 所有子代理（无论通过 T3 `delegate_task`、原生 `Agent` / `spawn_agent` / `invoke_subagent`、`run_workflow`、`swarm` 还是终端 `acp-mcp-call`）**严禁选用 `fable 5.2`（`claude-fable-5-2`）及任何名称包含 `fable` 的模型**。
-   - 当主线程本身运行在 `fable` 模型上时，发起任何子代理**必须显式指定非 `fable` 模型**，严禁省略 `model` 参数或使用 `inherit`。
+2. **严守模型路由红线（禁 `fable 5.2`）**：
+   - 所有子代理选型与主线程显式指定规则严格遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md)（绝对禁用 `fable 5.2` / `claude-fable-5-2`；主线程为 `fable 5.2` 时禁止省略 `model` 或使用 `inherit`）。
    - 调度前优先读取 `~/.agents/w9stack-models.yaml`（若存在），并在 T3 Code 环境下每会话先调用一次 `orchestrator_capabilities` 核实实时可用模型与合法参数。
 3. **写所有权强隔离（零并发写冲突）**：
    - **只读型子代理**（广度代码探索、长日志剖析、文档核对、方案评估、独立评审）可无上限并发共享同一工作区（如 `isolation: "shared"`）。
@@ -33,7 +32,7 @@ disable-model-invocation: true
 6. **运行安全与故障替代接力（内置容错授权）**：
    - 每个子代理必须携带运行安全约束：非交互命令、禁止前台常驻进程、同一错误最多重试 2 次即停、不泄露凭据、不擅自执行未授权的不可逆写操作；
    - 遵循宿主异步唤醒机制，**严禁在 shell 中用 `sleep` 死循环轮询子代理状态**；
-   - `/w9-swarm` **默认授权故障替代接力**：当任一子代理失败、异常退出、超时卡死或未产出有效结果时，**严禁在同一失败模型上盲目原样重试**，而是保留原模型名、错误原因与已完成进展，用 `task_cancel` 终止原任务（不用 `t3_thread_interrupt`），直接切换至另一个可用的**非 `fable` 模型**新建替代子代理接力完成该切片（写入型切片先核查/清理半成品脏改动再接力；单切片最多替换接力 2 次防死循环），并在汇报中明确标注 **“替代模型结果”**。
+   - `/w9-swarm` **默认授权故障替代接力**：当任一子代理失败、异常退出、超时卡死或未产出有效结果时，**严禁在同一失败模型上盲目原样重试**，而是保留原模型名、错误原因与已完成进展，用 `task_cancel` 终止原任务（不用 `t3_thread_interrupt`），直接切换至另一个合规可用模型新建替代子代理接力完成该切片（写入型切片先核查/清理半成品脏改动再接力；单切片最多替换接力 2 次防死循环），并在汇报中明确标注 **“替代模型结果”**。
 
 ---
 
@@ -52,23 +51,23 @@ disable-model-invocation: true
 
 ## 阶段二：异构模型路由与跨宿主派发映射
 
-### 1. 按切片属性择优配模型（严禁 `fable 5.2` 及所有 `fable`）
+### 1. 按切片属性择优配模型
 
-依据 `~/.agents/w9stack-models.yaml` 与实时 `orchestrator_capabilities` 结果，将合适算力精准匹配到每类子任务：
+依据 `~/.agents/w9stack-models.yaml` 与实时 `orchestrator_capabilities` 结果，遵循 `model-routing.md` 红线将合适算力匹配到每类子任务：
 
-| 切片类型 | 推荐角色 / 档位 | 模型选择倾向（排除全部 `fable`） |
+| 切片类型 | 推荐角色 / 档位 | 模型选择倾向（遵循 `model-routing.md`） |
 | :--- | :--- | :--- |
-| **广度检索 / 日志清洗 / 批量扫描 / 轻量投票** | `vote_panel` / 轻量高速档（`low` / 标准） | 高吞吐低延迟模型（非 `fable` 的轻量 Gemini / Claude Haiku / GPT 轻量档），保护主会话上下文 |
+| **广度检索 / 日志清洗 / 批量扫描 / 轻量投票** | `vote_panel` / 轻量高速档（`low` / 标准） | 高吞吐低延迟模型（轻量 Gemini / Claude Haiku / GPT 轻量档），保护主会话上下文 |
 | **模块化实现 / 重构 / 测试与脚本编写** | `primary_coding`（`high`） | 主力编程模型（GPT / Claude Sonnet / Gemini 旗舰） |
-| **架构定型 / 棘手并发 / 根因攻坚 / 科研数学核验** | `hardest_tasks` / `research_verify`（`high` / `max`） | 当前环境最强推理模型（跨厂商优先，严禁 `fable`） |
-| **多方案竞赛 / 独立交叉盲审** | `review_panel`（跨提供方并行） | 组合 GPT + Gemini + Claude（非 `fable`）消除同源盲区 |
+| **架构定型 / 棘手并发 / 根因攻坚 / 科研数学核验** | `hardest_tasks` / `research_verify`（`high` / `max`） | 当前环境最强推理模型（跨厂商优先） |
+| **多方案竞赛 / 独立交叉盲审** | `review_panel`（跨提供方并行） | 组合 GPT + Gemini + Claude 消除同源盲区 |
 
 ### 2. 跨宿主调度机制适配
 
 | 宿主环境 | 推荐调度方式 | 关键约束 |
 | :--- | :--- | :--- |
 | **T3 Code** | 先调一次 `orchestrator_capabilities`，再按波次批量调用 `delegate_task`（`mode: "async"`） | 跨提供方、自定义 `target.options`、后台并发或 `isolation: "worktree"` 一律走 `delegate_task`；清理多余任务用 `task_cancel` |
-| **Claude Code / Codex / Antigravity 原生** | 同提供方轻量协作可用原生子代理（`Agent` / `spawn_agent` / `invoke_subagent`）；大批量编排脚本可用 `run_workflow` | 显式传入非 `fable` 模型参数，不依赖可能继承 `fable` 的默认设置 |
+| **Claude Code / Codex / Antigravity 原生** | 同提供方轻量协作可用原生子代理（`Agent` / `spawn_agent` / `invoke_subagent`）；大批量编排脚本可用 `run_workflow` | 主线程为 `fable 5.2` 时禁止省略 `model` 或使用 `inherit`，须显式传入合规模型参数 |
 | **混合多机环境** | 涉及远端常驻机时先查 `t3_environment_links`，透传对应 `environmentId` | 仅在目标环境具备对应代码/资源时跨机派发，严禁泄露凭据 |
 
 ---
@@ -93,7 +92,7 @@ disable-model-invocation: true
      1. **保留记录并止损**：记录原模型名、失败/超时原因与已有有效进展，对未结束的原任务调用 `task_cancel`（严禁在同一失败模型上盲目原样重试）；
      2. **选择处理路径**：极小收尾问题由主线程直接顺手修掉；其余未完成切片直接**派发替代子代理接力完成**；
      3. **写入切片防脏写检查**：接力写入型切片前，先核查对应路径白名单或 worktree 的现状（回滚/清理破损半成品，或明确告知替代子代理基于哪些已确认成果继续）；
-     4. **异构替换与防循环**：优先按 **`Gemini → Claude → GPT`** 梯度切换至另一可用**非 `fable` 模型**（禁止 `fable 5.2` 及所有 `fable`），在简报中附带原失败原因与需规避的坑；单切片最多替换接力 **2 次**（仍失败则由主线程接管或上报阻塞），最终汇报中必须透明标注 **“替代模型结果”**。
+     4. **异构替换与防循环**：优先按 **`Gemini → Claude → GPT`** 梯度切换至另一合规可用模型，在简报中附带原失败原因与需规避的坑；单切片最多替换接力 **2 次**（仍失败则由主线程接管或上报阻塞），最终汇报中必须透明标注 **“替代模型结果”**。
 2. **统一集成与消歧**：
    - 合并独立 worktree 或互斥文件切片的变更，清理跨切片的接口缝合问题、重复工具函数与风格偏差。
 3. **全局真实验证（主线程必做）**：
@@ -106,7 +105,7 @@ disable-model-invocation: true
 
 严禁直接粘贴冗长子代理原始输出，按以下结构简洁交付：
 1. **结论与核心成果**：任务达成的核心目标与关键高杠杆提升；
-2. **多子代理协同摘要表**：波次 / 子代理职责切片 / 实际使用模型（确认无 `fable`，如有替代显式标注）/ 状态与核心产出；
+2. **多子代理协同摘要表**：波次 / 子代理职责切片 / 实际使用模型（如有替代显式标注）/ 状态与核心产出；
 3. **端到端实测证据**：主线程复核后的构建、测试、运行输出或视觉截图结论；
 4. **改动文件清单与边界提醒**：所有最终变更文件及任何未覆盖路径或后续建议。
 
@@ -114,7 +113,7 @@ disable-model-invocation: true
 
 ## 反模式清单（严禁行为）
 
-- ❌ 在任何主/副/替代子代理中选用 `fable 5.2` 或任何 `fable` 系列模型，或在主线程为 `fable` 时省略 `model` / 使用 `inherit`；
+- ❌ 在任何子代理中选用 `fable 5.2`（`claude-fable-5-2`），或在主线程为 `fable 5.2` 时省略 `model` / 使用 `inherit`；
 - ❌ 为了“用上集群”而把 1 步就能改完的小修拆成多个子代理，徒增通信延迟与上下文开销；
 - ❌ 让多个写入型子代理在共享工作区无边界并发修改同一组文件，引发静默覆盖与合并灾难；
 - ❌ 发送含糊简报（缺少文件路径、共享契约、权限白名单或完成判据），导致子代理反复猜错或越界修改；

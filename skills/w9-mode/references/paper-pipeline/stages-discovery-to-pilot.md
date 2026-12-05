@@ -3,7 +3,7 @@
 - **单一真源（SSOT）声明**：本手册隶属于 [`../../playbooks/paper-pipeline.md`](../../playbooks/paper-pipeline.md)，并与状态机与投票规范 [`automation-protocols.md`](automation-protocols.md) 配套使用；任何流程口径、投票规则、访问锁与容错边界冲突一律以主干 Playbook 为准。
 - **关联规范**：
   - 状态机、双轨切入、投票与硬暂停契约：[`automation-protocols.md`](automation-protocols.md)
-  - 多模型路由与禁 `fable` 红线：[`../model-routing.md`](../model-routing.md)
+  - 多模型路由与禁 `fable 5.2` 红线：[`../model-routing.md`](../model-routing.md)
   - 弹性多子代理编排：[`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md)
   - 核心原则：[`../../principles/evidence-boundary.md`](../../principles/evidence-boundary.md)、[`../../principles/model-the-domain.md`](../../principles/model-the-domain.md)、[`../../principles/fix-root-causes.md`](../../principles/fix-root-causes.md)
 
@@ -63,7 +63,7 @@
 ### 1. 时间倒序分层精读（≥100 篇）与零幻觉元数据核验
 - **时间梯度检索顺序（硬要求）**：围绕用户在 Stage 0 给定的 `research_topic`，严格按 **「近 1 年 → 近 2 年 → 近 3 年 → ……」** 由近及远逐年递推检索与阅读（先吃透最近 1 年最新进展与刚发表的 SOTA，再向近 2 年、近 3 年及更早经典奠基文献扩展）。
 - **阅读量硬下限（≥100 篇）**：去重并完成元数据核验后，**累计阅读并整理至少 100 篇真实论文**（若极窄细分主题客观存量不足 100 篇，须通过同义词扩展与直接上下游邻域补齐；若穷尽各库后仍客观不足 100 篇，须附完整检索日志上报用户确认，**严禁编造或注水凑数**）。
-- **弹性并发切片**：按 **时间窗口（近 1 年 / 近 2 年 / 近 3 年 / 更早）× 数据库/子方向**（arXiv / Semantic Scholar / OpenAlex / PubMed / Crossref / 本地文献库）联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数非 `fable` 只读子代理并行检索、精读与结构化提取，主线程负责全局去重、总数核对与跨时间层综合整理（容错授权严格受 [`automation-protocols.md`](automation-protocols.md) 第五.1 节约束，不自动继承换模授权）。
+- **弹性并发切片**：按 **时间窗口（近 1 年 / 近 2 年 / 近 3 年 / 更早）× 数据库/子方向**（arXiv / Semantic Scholar / OpenAlex / PubMed / Crossref / 本地文献库）联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数合规只读子代理并行检索、精读与结构化提取，主线程负责全局去重、总数核对与跨时间层综合整理（模型红线与容错边界见 [`../model-routing.md`](../model-routing.md) 与 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1）。
 - **逐条元数据真伪核验（零幻觉底线）**：
   - 每条收入 `refs.bib` 的文献必须核实真实作者列表、发表年份、准确标题、期刊/会议名与可解析标识（DOI / arXiv ID / PMID / ISBN，灰色文献须标明可复核的本地归档或官方公开出处）；
   - 无法核实的疑似幻觉条目一律标为 `UNVERIFIED_REJECTED` 并丢弃，严禁写入 `refs.bib` 或计入 100 篇计数。
@@ -120,7 +120,7 @@
 3. 严格按主干 Playbook Stage 2 与 [`automation-protocols.md`](automation-protocols.md) §4.5 #4 的唯一确定性规则定案：
    - **0 个合格候选** → 触发 `S2 → S1` 回环（单边上限 2 次），扩大或切换问题域重新侦察；
    - **仅剩 1 个合格候选** → 免互斥投票，直接立为主课题并显式登记 `fallback_topic: 无合格备选课题`（不强行凑数）；
-   - **合格候选 ≥ 2 个** → 发起 **3–5 席高推理跨厂商子代理投票**（必覆盖 GPT / Gemini / Claude，禁 `fable`），确定性定出唯一主课题与 1 个备选回退课题。
+   - **合格候选 ≥ 2 个** → 按 [`automation-protocols.md`](automation-protocols.md) 第四节发起 **3–5 席高推理跨厂商子代理投票**，确定性定出唯一主课题与 1 个备选回退课题。
 
 ### 2. `02_hypothesis_charter.md` 版本化模板（追加修订，严禁静默覆盖）
 

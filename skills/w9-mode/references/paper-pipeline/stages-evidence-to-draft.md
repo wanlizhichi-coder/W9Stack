@@ -3,7 +3,7 @@
 - **单一真源（SSOT）声明**：本手册隶属于 [`../../playbooks/paper-pipeline.md`](../../playbooks/paper-pipeline.md)，并与状态机与投票规范 [`automation-protocols.md`](automation-protocols.md) 配套使用；任何流程口径、验证标签、级联失效、投票与容错边界冲突一律以主干 Playbook 为准。
 - **关联规范**：
   - 状态机、目录隔离、双轨切入、投票与硬暂停契约：[`automation-protocols.md`](automation-protocols.md)
-  - 多模型路由与禁 `fable` 红线：[`../model-routing.md`](../model-routing.md)
+  - 多模型路由与禁 `fable 5.2` 红线：[`../model-routing.md`](../model-routing.md)
   - 弹性多子代理编排：[`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md)
   - 跨厂商盲审门禁：[`../../../w9-multi-agent-review/SKILL.md`](../../../w9-multi-agent-review/SKILL.md)
   - 四维许愿杠杆体检：[`../../../w9-better-100x/references/wishful-lenses.md`](../../../w9-better-100x/references/wishful-lenses.md)
@@ -22,7 +22,7 @@
 - **四类产物物理隔离（严格对齐 [`automation-protocols.md`](automation-protocols.md) 第一节）**：
   - `experiments/full/measured/`（真实实测主产物）、`baseline_repro/`（原始基线复现）、`external_published/`（外部公开对照数值档案及出处）、`simulation_calibration/`（模拟校准产物）；
   - 严禁将 `experiments/pilot/`、`smoke` 或模拟结果混入正式主证据目录。
-- **弹性并发全量生产**：按互不重叠的实验组、消融切片、定理/引理模块、文献筛选与编码切片或统计模型任务，联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数非 `fable` 子代理（严格写隔离；容错换模授权受 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1 约束，不自动继承换模授权；异质长耗时执行切片禁止套用 180 秒短波次超时公式，须按切片工作量登记独立停滞预算）。
+- **弹性并发全量生产**：按互不重叠的实验组、消融切片、定理/引理模块、文献筛选与编码切片或统计模型任务，联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数合规子代理（严格写隔离；模型红线与容错授权遵循 [`../model-routing.md`](../model-routing.md) 与 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1；异质长耗时切片须登记独立停滞预算，禁套 180 秒短波次公式）。
 
 ### 2. 分范式对称独立 `verify` 与等价 `clean-replay` 清单
 
@@ -101,7 +101,7 @@
 
 - **目标期刊叙事 Skill 自动搜索与 `/w9-swarm` 多 Skill 协同定案流程**：
   1. 依据 `00_intake_spec.md` 锁定的 `target_venue`、学科领域与范式，**自动扫描本机已安装的 skills 目录**（如 `~/.agents/skills/*/SKILL.md` 的 `name`/`description`），筛选所有相关的目标期刊/领域叙事与学术写作 skill；
-  2. 联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 并行派发多个非 `fable` 只读子代理（容错换模授权严格服从 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1，不自动继承），**每个子代理各自读入并应用不同的匹配 skill**，严格在 `06_claim_evidence_ledger.md` 约束内独立给出目标期刊叙事主轴、章节节奏、摘要/引言策略与图表编排提案；
+  2. 联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 并行派发多个合规只读子代理（容错授权遵循 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1），**每个子代理各自读入并应用不同的匹配 skill**，严格在 `06_claim_evidence_ledger.md` 约束内独立给出目标期刊叙事主轴、章节节奏、摘要/引言策略与图表编排提案；
   3. 主线程汇总各 skill 视角提案的共识并融合定案；若存在互斥叙事主轴或重大结构分歧，按 [`automation-protocols.md`](automation-protocols.md) 第四节发起 3–5 席跨厂商投票拍板；
   4. 若本机零匹配到相关叙事/写作 skill，自动降级为抽样该目标期刊近 1–2 年 3–5 篇已发表范文提炼叙事惯例并入账；**所有叙事定案均严禁突破证据账本与性质标签边界**。
 
@@ -165,7 +165,7 @@
 4. **相关工作、讨论与局限性**（如实披露阴性/部分结果与 `Exploratory`/`Interpretive` 边界）；
 5. **摘要与标题**（浓缩已核准核心贡献，零超证据夸大）。
 
-> **多子代理并发起草写隔离规则**：按复杂度联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数非 `fable` 写入子代理时，所有子代理共享只读冻结上下文（`06_claim_evidence_ledger.md`、`06_paper_blueprint.md` 含 Stage 6 共同确定的期刊叙事方案与配套写作 skill 规范、`refs.bib` 与已验图表清单），并强制绑定**互不重叠的章节源文件白名单**（如 `sec_results.*`、`sec_method.*`、`sec_related.*`）；严禁因迎合期刊叙事风格而突破证据账本或性质标签；容错换模授权严格服从 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1（不自动继承）；全部章节落盘后由**主线程亲自统稿**，消除术语漂移、统一文风与交叉引用编号（默认输出规范语义样式的 Word `.docx`，含原生 OMML 公式、学术三线表与 Zotero 引文域）。
+> **多子代理并发起草写隔离规则**：按复杂度联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数合规写入子代理时，所有子代理共享只读冻结上下文（`06_claim_evidence_ledger.md`、`06_paper_blueprint.md` 含 Stage 6 共同确定的期刊叙事方案与配套写作 skill 规范、`refs.bib` 与已验图表清单），并强制绑定**互不重叠的章节源文件白名单**（如 `sec_results.*`、`sec_method.*`、`sec_related.*`）；严禁因迎合期刊叙事风格而突破证据账本或性质标签；模型红线与容错授权遵循 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1；全部章节落盘后由**主线程亲自统稿**，消除术语漂移、统一文风与交叉引用编号（默认输出规范语义样式的 Word `.docx`，含原生 OMML 公式、学术三线表与 Zotero 引文域）。
 
 ### 3. `07_claim_citation_audit.md` 零造假双审计模板
 
@@ -209,7 +209,7 @@
 - 清除机械过渡词与 AI 套话，**严禁篡改原始事实、更改统计结论，或将 `Exploratory` / `Interpretive` 拔高为 `Confirmatory`**。
 
 ### 步骤 3：3–5 席跨厂商对抗性模拟审稿与整改闭环
-- **盲审席位角色分工**（联动 [`../../../w9-multi-agent-review/SKILL.md`](../../../w9-multi-agent-review/SKILL.md)，选派 3–5 个跨提供方 GPT / Gemini / Claude 独立只读非 `fable` 子代理；**容错换模授权严格受 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1 约束，不自动继承**）：
+- **盲审席位角色分工**（联动 [`../../../w9-multi-agent-review/SKILL.md`](../../../w9-multi-agent-review/SKILL.md)，选派 3–5 个跨提供方 GPT / Gemini / Claude 独立只读合规子代理；模型红线与容错授权遵循 [`../model-routing.md`](../model-routing.md) 与 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1）：
   - **席位 1（严苛 Reviewer #2）**：专攻新颖性、核心贡献强度、基线公平性、叙事漏洞与拒稿致命点；
   - **席位 2（方法学 / 防泄漏 / 证明 / 暴露审计员）**：按所属范式（A/B/C1/C2/C3）深挖数据泄漏、暴露资格、证明跳步、统计假设违背或编码一致率缺陷；
   - **席位 3（数字 / 引文 / 图表 / 性质标签一致性审计员）**：对照 `06_claim_evidence_ledger.md` 与 `07_claim_citation_audit.md` 核查摘要/正文/图表零偏差与性质标签合规；
