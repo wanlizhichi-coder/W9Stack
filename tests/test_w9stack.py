@@ -2,8 +2,10 @@
 """Automated tests and deterministic property-based checks for W9Stack scripts & invariants."""
 from __future__ import annotations
 
+import fnmatch
 import json
 import random
+import re
 import shutil
 import string
 import subprocess
@@ -17,6 +19,7 @@ SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import install  # noqa: E402
 import manifest_schema  # noqa: E402
 import validate  # noqa: E402
 
@@ -133,6 +136,51 @@ class TestRepositoryInvariants(unittest.TestCase):
             errors, _ = validate.validate_repo(sb)
             self.assertTrue(any("symlinks are forbidden under skills/" in e for e in errors), errors)
 
+    def test_rejects_broken_markdown_anchor_and_accepts_valid_anchor(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sb = clone_repo_to_sandbox(Path(tmp) / "repo")
+            target = sb / "skills" / "w9-mode" / "SKILL.md"
+            original = target.read_text(encoding="utf-8")
+
+            # Valid heading anchor in model-routing.md passes
+            target.write_text(
+                original + "\n- Ref: [redlines](references/model-routing.md#2-不可违背的红线)\n",
+                encoding="utf-8",
+            )
+            ok_errors, _ = validate.validate_repo(sb)
+            self.assertEqual(ok_errors, [], f"Valid markdown anchor should pass: {ok_errors}")
+
+            # Nonexistent heading anchor fails
+            target.write_text(
+                original + "\n- Broken: [bad](references/model-routing.md#nonexistent-anchor)\n",
+                encoding="utf-8",
+            )
+            bad_errors, _ = validate.validate_repo(sb)
+            self.assertTrue(any("broken markdown anchor" in e for e in bad_errors), bad_errors)
+
+    def test_core_safety_redlines_preserved(self) -> None:
+        """Prevent accidental softening or deletion of critical multi-model safety clauses."""
+        mr_text = (REPO_ROOT / "skills" / "w9-mode" / "references" / "model-routing.md").read_text(encoding="utf-8")
+        self.assertIn("遵循下方全部硬红线", mr_text)
+        self.assertIn("严禁未经授权静默替换模型", mr_text)
+
+        mode_text = (REPO_ROOT / "skills" / "w9-mode" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("不自动继承换模授权", mode_text)
+
+    def test_tests_do_not_create_tempdir_in_repo_root(self) -> None:
+        """Ensure test isolation: never allocate TemporaryDirectory directly inside REPO_ROOT."""
+        forbidden = re.compile(r"TemporaryDirectory\([^)]*dir\s*=\s*REPO_ROOT")
+        for test_file in sorted((REPO_ROOT / "tests").glob("*.py")):
+            text = test_file.read_text(encoding="utf-8")
+            # Strip comments/strings check only on actual calls (exclude this regex literal line itself)
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if "forbidden = re.compile" in line:
+                    continue
+                self.assertIsNone(
+                    forbidden.search(line),
+                    f"{test_file.name}:{lineno} must not create TemporaryDirectory inside REPO_ROOT",
+                )
+
     def test_property_manifest_schema_fuzz_invariants(self) -> None:
         """Deterministic property-based checks on kebab-case, description bounds, and schema enums."""
         rng = random.Random(20261205)
@@ -196,11 +244,38 @@ class TestInstallAndScaffoldScripts(unittest.TestCase):
 
             manifest, _ = manifest_schema.load_manifest_file(REPO_ROOT / "stack.json")
             assert manifest is not None
+            self.assertIn(".DS_Store", install.INSTALL_IGNORE_PATTERNS)
+            self.assertIn("__pycache__", install.INSTALL_IGNORE_PATTERNS)
+
+            def collect_tree_bytes(root: Path, ignore_marker: bool) -> dict[str, bytes]:
+                files: dict[str, bytes] = {}
+                for path in sorted(root.rglob("*")):
+                    rel = path.relative_to(root)
+                    if any(
+                        any(fnmatch.fnmatch(part, pat) for pat in install.INSTALL_IGNORE_PATTERNS)
+                        for part in rel.parts
+                    ):
+                        continue
+                    if ignore_marker and rel.as_posix() == install.MARKER_FILE:
+                        continue
+                    if path.is_file():
+                        files[rel.as_posix()] = path.read_bytes()
+                return files
+
             for skill in manifest.skills:
                 installed = target / skill.name
                 self.assertTrue(installed.is_dir())
                 self.assertFalse(installed.is_symlink(), f"{skill.name} must be a real copy, not symlink")
-                self.assertTrue((installed / ".w9stack-managed").exists())
+                self.assertTrue((installed / install.MARKER_FILE).is_file())
+                src_files = collect_tree_bytes(REPO_ROOT / "skills" / skill.name, ignore_marker=False)
+                dst_files = collect_tree_bytes(installed, ignore_marker=True)
+                self.assertEqual(dst_files, src_files, f"Installed copy of {skill.name} diverged from source")
+
+            # Verify every registered playbook and principle is synced under installed w9-mode
+            for pb in manifest.playbooks:
+                self.assertTrue((target / "w9-mode" / "playbooks" / f"{pb.slug}.md").is_file())
+            for pr in manifest.principles:
+                self.assertTrue((target / "w9-mode" / "principles" / f"{pr.slug}.md").is_file())
 
             # Uninstall only removes managed skills
             proc_un = subprocess.run(

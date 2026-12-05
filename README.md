@@ -15,7 +15,7 @@ L2  场景剧本层        skills/w9-mode/playbooks/*.md + skills/w9-mode/refere
 L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/*.md（按需加载）
 ```
 
-> 详细架构与与原版 PStack 的对照见 [docs/architecture.md](docs/architecture.md)；扩展新技能/剧本/原则见 [docs/extending.md](docs/extending.md)。
+> 组件层级选择判据见 [docs/extending.md](docs/extending.md)。
 
 ---
 

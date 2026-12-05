@@ -79,19 +79,50 @@ def parse_frontmatter(skill_md: Path, repo_root: Path) -> tuple[dict[str, str], 
     return meta, errors
 
 
+def _github_heading_anchors(md_path: Path) -> set[str]:
+    """Compute GitHub-style heading anchors for a Markdown file (excluding fenced code)."""
+    text = CODE_FENCE_RE.sub("", md_path.read_text(encoding="utf-8"))
+    anchors: set[str] = set()
+    counts: dict[str, int] = {}
+    for line in text.splitlines():
+        m = re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", line)
+        if not m:
+            continue
+        heading = re.sub(r"`([^`]*)`", r"\1", m.group(1)).strip().lower()
+        heading = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", heading)
+        slug = re.sub(r"[^\w\u4e00-\u9fff\s-]", "", heading)
+        slug = re.sub(r"\s+", "-", slug).strip("-")
+        if not slug:
+            continue
+        idx = counts.get(slug, 0)
+        counts[slug] = idx + 1
+        anchors.add(slug if idx == 0 else f"{slug}-{idx}")
+    return anchors
+
+
 def check_markdown_links(md_path: Path, repo_root: Path) -> list[str]:
     errors: list[str] = []
     text = CODE_FENCE_RE.sub("", md_path.read_text(encoding="utf-8"))
+    anchor_cache: dict[Path, set[str]] = {}
     for target in LINK_RE.findall(text):
         cleaned = target.strip().strip("<>")
-        if not cleaned or cleaned.startswith(("http://", "https://", "mailto:", "#")):
+        if not cleaned or cleaned.startswith(("http://", "https://", "mailto:")):
             continue
-        path_part = cleaned.split("#", 1)[0]
-        if not path_part or "<" in path_part or ">" in path_part:
+        if "#" in cleaned:
+            path_part, fragment = cleaned.split("#", 1)
+        else:
+            path_part, fragment = cleaned, ""
+        if "<" in path_part or ">" in path_part:
             continue
-        resolved = (md_path.parent / path_part).resolve()
+        resolved = md_path.resolve() if not path_part else (md_path.parent / path_part).resolve()
         if not resolved.exists():
             errors.append(f"{md_path.relative_to(repo_root)}: broken relative link -> {target}")
+            continue
+        if fragment and resolved.is_file() and resolved.suffix.lower() == ".md":
+            if resolved not in anchor_cache:
+                anchor_cache[resolved] = _github_heading_anchors(resolved)
+            if fragment.lower() not in anchor_cache[resolved]:
+                errors.append(f"{md_path.relative_to(repo_root)}: broken markdown anchor -> {target}")
     return errors
 
 

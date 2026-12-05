@@ -21,6 +21,7 @@ REPO_ROOT = SCRIPT_DIR.parent
 STACK_JSON = REPO_ROOT / "stack.json"
 SKILLS_SRC = REPO_ROOT / "skills"
 MARKER_FILE = ".w9stack-managed"
+INSTALL_IGNORE_PATTERNS: tuple[str, ...] = (".DS_Store", "__pycache__", "*.pyc")
 
 
 def load_manifest():
@@ -44,7 +45,7 @@ def copy_skill_dir(src: Path, dst: Path, version: str, dry_run: bool) -> None:
 
     with tempfile.TemporaryDirectory(prefix=f".w9-stage-{src.name}-", dir=dst.parent) as tmp_str:
         staged = Path(tmp_str) / src.name
-        shutil.copytree(src, staged, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__", "*.pyc"))
+        shutil.copytree(src, staged, ignore=shutil.ignore_patterns(*INSTALL_IGNORE_PATTERNS))
         (staged / MARKER_FILE).write_text(
             json.dumps({"stack": "W9Stack", "version": version, "skill": src.name}, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
