@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Setup W9Stack（多宿主模型与预算配置）
 
-为 `W9Stack` 生成或更新跨宿主通用的角色模型配置文件 `~/.agents/w9stack-models.yaml`，供 `/w9-mode`、`/w9-three-agent-review` 及后续扩展技能统一读取，彻底解耦宿主差异（适配 T3 Code / Codex / Claude Code / Antigravity）。
+为 `W9Stack` 生成或更新跨宿主通用的角色模型配置文件 `~/.agents/w9stack-models.yaml`，供 `/w9-mode`、`/w9-multi-agent-review` 及后续扩展技能统一读取，彻底解耦宿主差异（适配 T3 Code / Codex / Claude Code / Antigravity）。
 
 ---
 
@@ -29,7 +29,7 @@ disable-model-invocation: true
 优先使用宿主原生交互提问工具（如 `ask_question` / `AskUserQuestion`），分最多 2 步完成确认：
 
 1. **选择默认推理预算档位**：
-   - `high`（推荐）：复杂开发、科研核验与三方盲审用高推理档，轻量投票用低推理档；
+   - `high`（推荐）：复杂开发、科研核验与多子代理盲审用高推理档，轻量投票用低推理档；
    - `max`：关键架构、困难并发或核心科研证明追求上限推理；
    - `balanced`：常规开发用中等推理档，仅核心盲审与难题升档；
    - `economy`：控制 token 消耗，更多角色走轻量模型或 `inherit-non-fable`。
@@ -37,8 +37,8 @@ disable-model-invocation: true
    - `primary_coding`：常规功能开发、重构与脚本实现；
    - `hardest_tasks`：跨模块架构设计、棘手并发、科研方法学核查与根因攻坚；
    - `research_verify`：科研计算复现核对、统计/不等式验证与证据审计；
-   - `review_panel`：三方独立盲审 3 席位（必须覆盖不同提供方，如 GPT / Gemini / Claude）；
-   - `vote_panel`：互斥方案三轻量模型投票 3 席位（跨提供方、低延迟）；
+   - `review_panel`：多子代理独立盲审 3–5 席位池（核心 3 席必覆盖 GPT / Gemini / Claude，按需配第 4–5 席互补型号）；
+   - `vote_panel`：互斥方案轻量模型投票 3–5 席位池（跨提供方、低延迟，优先奇数 3/5 席）；
    - `fallback_order`：容错替代优先级（默认 `[gemini, claude, gpt]`，且严禁与其余席位重复、严禁 `fable`）。
 
 > 校验要求：写入配置的所有模型 ID 必须是第 1 步探测确认可用的非 `fable` 模型（或明确标注的占位别名 `inherit-non-fable`）。

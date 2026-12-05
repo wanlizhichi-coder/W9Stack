@@ -27,19 +27,19 @@
       "name": "w9-evolve",
       "category": "core",
       "track": "cross",
-      "summary": "W9Stack 复盘与扩展引擎：从真实任务中提炼可复用经验，规范化新增或迭代 Skill、Playbook、Principle，并自动校验与安装同步。"
+      "summary": "W9Stack 自进化复盘与扩展引擎：从当前会话或历史线程挖掘踩坑与纠偏，经多视角审计过滤提出分级改进建议，确认后规范落盘并校验同步。"
     },
     {
       "name": "w9-better-100x",
       "category": "domain",
       "track": "cross",
-      "summary": "先自主尽调上下文，再分批聚焦提问（每次 3~5 个并附默认推荐）直至 99.9% 对齐验收标准，随后以高杠杆、无过度设计的方式交付质的飞跃成果。"
+      "summary": "跨项目、论文与方案通用：结合五维许愿杠杆透镜自主尽调，分批聚焦提问（3~5题+推荐）对齐至99.9%，弹性调度不限个数非fable子代理高杠杆交付或纯诊断。"
     },
     {
-      "name": "w9-three-agent-review",
+      "name": "w9-multi-agent-review",
       "category": "domain",
       "track": "cross",
-      "summary": "启用通用三代理一致通过迭代流程：按用户输入拆分单元小改动，启动弹窗选自动提交合并或人工终审，每轮3模型盲审，未指明停止条件时默认至少完成100项通过优化。"
+      "summary": "启用通用多子代理会审迭代流程：按用户输入拆分单元小改动，启动弹窗选自动提交合并或人工终审，每轮按情况选派3-5个独立模型全票盲审，未指明停止条件时默认至少完成100项通过优化。"
     },
     {
       "name": "w9-optimize-loading",
@@ -52,6 +52,12 @@
       "category": "domain",
       "track": "cross",
       "summary": "访谈式单职责自动化 Bot 设计师：先厘清目标与流程、挖掘隐性规则与反馈闭环，再在 T3 Code 落盘独立项目、脚本与定时/Webhook 自动巡航。"
+    },
+    {
+      "name": "w9-swarm",
+      "category": "domain",
+      "track": "cross",
+      "summary": "主线程根据任务复杂度主动弹性调度不限个数的子代理（严禁 fable 5.2 及任何 fable 系列模型），通过并行拆解、写隔离与跨厂商协同以最高效方式完成任务。"
     }
   ],
   "playbooks": [
@@ -59,7 +65,7 @@
       "slug": "alignment-delivery",
       "track": "cross",
       "linked_skill": "w9-better-100x",
-      "summary": "需求深度对齐至 99.9% 把握与高杠杆克制交付"
+      "summary": "跨项目/论文/方案通用：五维许愿透镜诊断发散、深度对齐至 99.9% 把握与高杠杆弹性交付"
     },
     {
       "slug": "feature",
@@ -76,8 +82,8 @@
     {
       "slug": "review-gate",
       "track": "cross",
-      "linked_skill": "w9-three-agent-review",
-      "summary": "原子单元改动与三跨厂商模型中立盲审全票 PASS 门禁"
+      "linked_skill": "w9-multi-agent-review",
+      "summary": "原子单元改动与 3-5 个跨厂商子代理中立盲审全票 PASS 门禁"
     },
     {
       "slug": "loading-cls-audit",
@@ -92,22 +98,22 @@
       "summary": "UI/UX 去模板化视觉精修、响应式零溢出与前后截图验收"
     },
     {
-      "slug": "research-repro",
-      "track": "research",
-      "linked_skill": null,
-      "summary": "科研计算复现、真实与模拟隔离、独立 verify 与空目录 clean-replay"
-    },
-    {
-      "slug": "paper-revision",
-      "track": "research",
-      "linked_skill": null,
-      "summary": "期刊返修审稿意见拆解、时间/数据泄漏核查、折内重跑与合规措辞降调"
-    },
-    {
       "slug": "auto-bot-design",
       "track": "cross",
       "linked_skill": "w9-autopilot",
       "summary": "将重复工作托管为独立单职责自动化 Bot：目标与流程对齐、隐性规则演练、反馈闭环与 T3 定时/Webhook 自动巡航"
+    },
+    {
+      "slug": "swarm-orchestration",
+      "track": "cross",
+      "linked_skill": "w9-swarm",
+      "summary": "复杂任务弹性多子代理并发协同：按复杂度动态派发不限个数非 fable 子代理、写隔离防冲突与主线程集成实测"
+    },
+    {
+      "slug": "research-pipeline",
+      "track": "research",
+      "linked_skill": null,
+      "summary": "科研全自动唯一主干（Stage 0–8 九阶段第一性原理闭环 + 返修回环）：先侦察后立项、先协议与 Kill-Test 探针止损再全量复核、先证据账本再大纲、图表先行与实渲染模拟审稿封包，兼容三大范式与全载体并配 4 份细则手册（子代理换模须用户显式授权）"
     }
   ],
   "principles": [
@@ -125,6 +131,11 @@
       "slug": "high-leverage-restraint",
       "group": "alignment",
       "summary": "攻克最大杠杆点、先减后加，拒绝过度设计与无关大改"
+    },
+    {
+      "slug": "wishful-leverage-lenses",
+      "group": "alignment",
+      "summary": "用五维许愿透镜（100x跃升/50%减法/红队破洞/无限时间重审/顶级打磨）做跨领域诊断发散，再以克制与证据收敛落地"
     },
     {
       "slug": "fix-root-causes",

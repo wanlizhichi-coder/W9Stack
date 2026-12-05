@@ -2,7 +2,7 @@
 
 - **主线**：软件研发
 - **适用场景**：新增业务功能、API、页面交互或工程模块。
-- **可选联动**：需求不清先走 `alignment-delivery`；高风险交付收尾可衔接 `review-gate`。
+- **可选联动**：需求不清、需用五维许愿透镜打破架构惯性或先做深度减法/红队审计时，先走 `alignment-delivery`（或按需读取 `wishful-leverage-lenses`）；高风险交付收尾可衔接 `review-gate`。
 - **必读原则**：`investigate-before-asking`、`model-the-domain`、`high-leverage-restraint`、`atomic-verifiable-units`、`prove-it-works`
 
 ## 执行步骤

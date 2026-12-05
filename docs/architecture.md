@@ -14,9 +14,9 @@
 | :--- | :--- | :--- |
 | **宿主适配** | 强绑定 Cursor（`poteto-agent`、`~/.cursor/rules/`、Bugbot、Cloud Agent） | 面向 **T3 Code / Codex / Claude Code / Antigravity** 通用设计；配置落盘至 `~/.agents/w9stack-models.yaml` |
 | **原则组织** | 24 条 `principle-*` 平铺为顶层 Skill，菜单冗长且易污染触发列表 | 收拢为 `skills/w9-mode/principles/*.md`，按需读取，不污染顶层 `/skill` 菜单 |
-| **核心能力底座** | 通用软件工程与 PR 栈为主 | 以已实战验证的 `/w9-better-100x`、`/w9-three-agent-review`、`/w9-optimize-loading` 为核心支柱，支持持续扩展 |
-| **业务主线** | 纯软件工程 | **研发 + 科研双主线**，将“真实/模拟证据边界”、“`verify` + `clean-replay` 复现”与“期刊返修核查”提升为一等 Playbook |
-| **模型治理** | 默认 Grok + Opus 固定 slug | 严格基于宿主实时可用能力（如 `orchestrator_capabilities`），内置**严禁 `fable`**、三厂商（GPT/Gemini/Claude）独立盲审与透明故障替代 |
+| **核心能力底座** | 通用软件工程与 PR 栈为主 | 以已实战验证的 `/w9-better-100x`、`/w9-multi-agent-review`、`/w9-optimize-loading`、`/w9-swarm` 为核心支柱，支持持续扩展 |
+| **业务主线** | 纯软件工程 | **研发 + 科研双主线**，将科研全流程沉淀为 Stage 0–8 第一性原理唯一主干 `research-pipeline`（配套 4 份按需加载细则手册见 [`../skills/w9-mode/references/research-pipeline/`](../skills/w9-mode/references/research-pipeline/)，覆盖三大范式、全输出载体、证据边界、`verify`/`clean-replay` 与投稿返修闭环） |
+| **模型治理** | 默认 Grok + Opus 固定 slug | 严格基于宿主实时可用能力（如 `orchestrator_capabilities`），内置**严禁 `fable`**、三厂商（GPT/Gemini/Claude）独立盲审；默认失败留痕上报，仅在用户显式授权容错，或用户直接显式发起独立 `/w9-multi-agent-review`（专职巡检门禁）与已获容错授权的独立 `/w9-swarm` 时执行透明故障替代（`research-pipeline` 内部联动与方案投票不自动继承换模授权，均须用户显式授权容错） |
 
 ## 3. 与原版 PStack 及其他技能的共存边界
 

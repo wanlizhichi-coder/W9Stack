@@ -8,8 +8,9 @@
 
 | 技能 | 定位 | 典型触发时机 |
 | :--- | :--- | :--- |
-| `../w9-better-100x/SKILL.md` | 极致尽调 + 99.9% 对齐 + 高杠杆交付 | 需求开放、高风险改造、架构定型前 |
-| `../w9-three-agent-review/SKILL.md` | 原子单元改动 + 三跨厂商盲审 3/3 `PASS` | 高可信迭代、多轮连续精细打磨、严格门禁 |
+| `../w9-better-100x/SKILL.md` | 通用五维许愿透镜 + 极致尽调 + 99.9% 对齐 + 不限个数非 `fable` 子代理协同交付/纯诊断 | 项目/论文/方案突破瓶颈、极简减法、红队审计、需求开放或高杠杆攻坚 |
+| `../w9-swarm/SKILL.md` | 弹性多子代理并发协同（不限个数、严禁 `fable 5.2` / `fable`、契约与写隔离） | 跨模块并行开发、大仓库广度尽调、多方案竞赛与多波次复杂任务 |
+| `../w9-multi-agent-review/SKILL.md` | 原子单元改动 + 按情况选派 3–5 个跨厂商子代理中立盲审全票 `PASS` | 高可信迭代、多轮连续精细打磨、严格门禁 |
 | `../w9-optimize-loading/SKILL.md` | Slow 3G 禁缓存双端 CLS 与交互抖动根因治理 | 前端首屏/异步加载抖动、骨架屏与交互控件变形 |
 | `../w9-autopilot/SKILL.md` | 访谈式单职责自动化 Bot 设计、试跑与定时/Webhook 托管 | 重复工作自动化、长期巡检、事件响应 Bot 落地与升级 |
 
@@ -47,5 +48,6 @@
 | Nature/Science/IEEE 出版级多子图可视化 | `scientific-visualization` | 色盲安全配色、矢量导出与视觉自检 |
 | 学术流程图 / 社科框架图 / PRISMA 流程图 | `draw-academic-algorithm-flowcharts` / `draw-humanities-social-science-frameworks` / `draw-prisma-study-selection-flow-diagrams` | 可编辑矢量源图 + 300 PPI 高清输出 |
 | 科研机理图设计与复刻（draw.io/PPT） | `design-scientific-figure` / `recreate-scientific-figure` / `audit-scientific-figure` | 从简报设计或逐面板复刻并做视觉评审 |
-| 中英文论文与审稿回复润色（守证据边界） | `academic-human-polish` / `humanizer-academic-zh` | 严格保真原始数据与边界，不夸大结论 |
-| 学位论文 DOCX 样式统一与 Zotero 引文管理 | `unify-thesis-docx-styles` / `manage-zotero-docx-citations` | 语义样式规范与引文域刷新 |
+| 中英文论文与审稿回复润色（守证据边界） | `academic-human-polish` / `humanizer-academic-zh` / `nature-polishing` | 严格保真原始数据与边界，不夸大结论 |
+| 学位论文 DOCX 样式统一与 Zotero 引文管理 | `unify-thesis-docx-styles` / `manage-zotero-docx-citations` / `nature-paper2word` | 语义样式规范、原生公式、三线表与引文域刷新 |
+| 文献检索、引文真实性核验与投稿前审计 | `research-lit` / `nature-ref-verifier` / `citation-audit` / `paper-claim-audit` / `pre-submission-reviewer` | 逐条交叉核验文献元数据与正文中数字/主张一致性，提前做严苛模拟审稿 |

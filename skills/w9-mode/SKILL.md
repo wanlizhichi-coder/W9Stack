@@ -17,14 +17,15 @@ disable-model-invocation: true
 命中下列条件时直接按指针执行，不得口头略过：
 
 - **开工首条响应** → 先自主查证仓库与上下文可确认的事实，再向用户简要复述目标、问题边界与最小闭环方案；严禁询问能直接从代码、配置或日志查到的事实。
-- **目标模糊、高风险取舍或验收标准未定** → 遵循 `../w9-better-100x/SKILL.md`（先自主尽调，再分批聚焦提 3~5 个带默认推荐的问题，直至 99.9% 把握再动手）。若问题属于“跑一下就能观测的客观事实”，自己先验证而非丢给用户猜。
-- **需要高可信逐项门禁或长循环精细打磨** → 路由至 `../w9-three-agent-review/SKILL.md`（弹窗定提交策略 → 原子单元改动 → 基线快照 → 3 跨厂商模型中立盲审 3/3 `PASS`）。
+- **目标模糊、高风险取舍、需对项目/论文/方案做五维极致审视或验收标准未定** → 遵循 `../w9-better-100x/SKILL.md`（结合五维许愿杠杆透镜自主尽调，支持完整 99.9% 对齐交付或纯诊断/单维点菜，并按复杂度弹性调度不限个数非 `fable` 子代理协同）。若问题属于“跑一下就能观测的客观事实”，自己先验证而非丢给用户猜。
+- **任务跨模块、探索面广或适合多路并行加速** → 路由至 `../w9-swarm/SKILL.md`（主线程按复杂度主动调度不限个数子代理，严禁 `fable 5.2` 及任何 `fable` 系列模型，契约先行、写隔离并发与主线程集成实测）。
+- **需要高可信逐项门禁或长循环精细打磨** → 路由至 `../w9-multi-agent-review/SKILL.md`（弹窗定提交策略 → 原子单元改动 → 基线快照 → 按情况选派 3–5 个跨厂商独立模型中立盲审全票 `PASS`）。
 - **涉及前端加载抖动、CLS 或弱网体验治理** → 路由至 `../w9-optimize-loading/SKILL.md`（Slow 3G 禁缓存 + 移动 `390×844` / 桌面 `1440×900` + 修复前录屏 + 根因治理 + 同条件复测）。
 - **涉及重复工作托管、设计单职责自动化 Bot 或配置自动巡航 Routine** → 路由至 `../w9-autopilot/SKILL.md`（Goal vs. Process 访谈 → 隐性规则演练 → 反馈闭环 → 独立 Project 落盘与试跑 → 定时/Webhook 托管）。
 - **涉及 UI、图表或视觉交付** → 优先使用当前宿主内置浏览器渲染并**实际查看截图**后才算完成；严禁只看代码或编译通过即宣称视觉达标。
-- **涉及科研计算、仿真、统计复核或论文返修** → 强制读取 `principles/evidence-boundary.md` 与 `principles/clean-replay-reproducibility.md`，绝不将模拟数据、目标拟合或 smoke-test 混同为真实实测。
+- **涉及科研课题、文献调研、实验复现、论文写作或期刊返修** → 统一路由至唯一科研主干 `playbooks/research-pipeline.md`（Stage 0–8 第一性原理闭环 + 返修回环，配套 4 份操作手册位于 `references/research-pipeline/`；关键分歧经 3–5 席跨厂商投票定案，不内置换模授权），强制遵守 `principles/evidence-boundary.md` 与 `principles/clean-replay-reproducibility.md`，绝不将模拟/smoke 结果混同为真实实测，严禁捏造数字或文献。
 - **需要多模型子代理、盲审或方案投票** → 先读取 `references/model-routing.md` 与 `~/.agents/w9stack-models.yaml`（如存在）；**严禁任何子代理使用 `fable` 系列模型**。
-- **重复踩坑或沉淀新工作流** → 任务结束后建议或通过 `../w9-evolve/SKILL.md` 固化进结构（原则、剧本、脚本或技能），不靠重复口头叮嘱。
+- **重复踩坑、会话复盘或沉淀新工作流** → 任务结束后通过 `../w9-evolve/SKILL.md` 从当前会话（或指定线程）多视角挖掘问题、产出分级改进建议，经用户拍板后固化进结构（脚本、现有组件、原则、剧本或技能），不靠重复口头叮嘱。
 
 ---
 
@@ -36,6 +37,7 @@ disable-model-invocation: true
 - **先尽调后发问**（`principles/investigate-before-asking.md`）：任何提问或开工前，先读代码、配置、Git 历史与报错，杜绝盲问。
 - **对齐至 99.9%**（`principles/align-to-999.md`）：存在关键空白或验收歧义时，分批聚焦 3~5 题附默认推荐对齐，不抢跑改文件。
 - **高杠杆克制**（`principles/high-leverage-restraint.md`）：攻克最大杠杆瓶颈，删繁就简，拒绝过度设计与顺手大改无关代码。
+- **五维许愿式杠杆透镜**（`principles/wishful-leverage-lenses.md`）：跨项目、论文与方案通用，用 100x 跃升 / 50% 减法 / 红队破洞 / 无限时间重审 / Top 1% 打磨做诊断发散，再以克制与证据收敛落地。
 
 ### 工程与架构
 - **根因修复**（`principles/fix-root-causes.md`）：定位缺陷或 CLS/抖动时，追到首个出错环节从根因治理，禁止遮罩/兜底式假修复。
@@ -64,11 +66,12 @@ disable-model-invocation: true
 
 ## 4. 多模型与子代理调度摘要
 
-完整配置与替代梯度见 [`references/model-routing.md`](references/model-routing.md)：
+完整配置与替代梯度见 [`references/model-routing.md`](references/model-routing.md)，弹性并发编排规范见 [`../w9-swarm/SKILL.md`](../w9-swarm/SKILL.md)：
 1. 启动多模型任务前，优先读取 `~/.agents/w9stack-models.yaml`（由 `/w9-setup` 生成）；使用 T3 Code `delegate_task` 前先调用一次 `orchestrator_capabilities` 核实实时模型与合法选项。
-2. **硬禁令**：所有子代理（原生子代理、`delegate_task`、workflow、swarm 等）**严禁使用任何 `fable` 系列模型**；主会话运行在 `fable` 上时必须显式指定非 `fable` 模型，禁止 `inherit`。
-3. **失败不静默重试**：子代理失败或超时不得在同一模型盲目重试；默认保留原模型、错误原因与已有进展并上报；仅在用户明确授权容错或 `w9-three-agent-review` 等专职巡检门禁中，按配置梯度替换并明确标注“替代模型结果”。
-4. **独立新线程**：每次返工重审必须新建独立评审子代理，严禁复用旧评审线程继续追问。
+2. **硬禁令**：所有子代理（原生子代理、`delegate_task`、workflow、swarm 等）**严禁使用 `fable 5.2` 及任何 `fable` 系列模型**；主会话运行在 `fable` 上时必须显式指定非 `fable` 模型，禁止 `inherit`。
+3. **弹性并行协同**：主线程根据任务复杂度主动调度不限个数的非 `fable` 子代理协同提效（只读探索自由并发，写入切片先定契约并落实白名单或 worktree 隔离）；极简小改动直接主线程闭环，不为并行而并行。
+4. **失败不静默重试**：子代理失败或超时不得在同一模型盲目重试；默认保留原模型、错误原因与已有进展并上报；仅在用户明确授权容错，或用户直接显式发起独立 `/w9-multi-agent-review`（专职巡检门禁）与用户已显式授权容错接力的独立 `/w9-swarm` 时，才按配置梯度切换非 `fable` 替代模型接力并明确标注“替代模型结果”（`research-pipeline` 不内置容错换模授权，其内部联动的 `/w9-swarm`、`/w9-multi-agent-review` 与方案投票均不自动继承换模授权，须用户显式授权容错）。
+5. **独立新线程**：每次返工重审必须新建独立评审子代理，严禁复用旧评审线程继续追问。
 
 ---
 
@@ -85,16 +88,16 @@ disable-model-invocation: true
 按任务类型匹配下列 Playbook，打开对应的 `playbooks/<slug>.md` 并将其阶段转化为本次任务的执行清单（跳过某一步时明确注明原因）：
 
 ### 软件研发主线
-- **深度对齐与高杠杆交付** → [`playbooks/alignment-delivery.md`](playbooks/alignment-delivery.md)：目标开放、需求有关键空白、或期望带来质的飞跃（直接联动 `/w9-better-100x`）。
+- **深度对齐与高杠杆交付** → [`playbooks/alignment-delivery.md`](playbooks/alignment-delivery.md)：跨软件项目、学术论文与方案文档通用，结合五维许愿透镜打破局部微调、对齐至 99.9% 或做纯诊断体检（直接联动 `/w9-better-100x`）。
+- **弹性多子代理并发协同** → [`playbooks/swarm-orchestration.md`](playbooks/swarm-orchestration.md)：任务跨模块、需广度尽调或适合多路并发加速时，由主线程按复杂度主动调度不限个数非 `fable` 子代理协同推进（直接联动 `/w9-swarm`）。
 - **新功能开发** → [`playbooks/feature.md`](playbooks/feature.md)：新增业务能力、接口、页面或模块。
 - **缺陷定位与根因修复** → [`playbooks/bug-fix.md`](playbooks/bug-fix.md)：报错、回归、异常状态或边界 bug 修复。
-- **三方盲审渐进式迭代** → [`playbooks/review-gate.md`](playbooks/review-gate.md)：要求高可信门禁、逐项打磨、多轮连续优化（直接联动 `/w9-three-agent-review`）。
+- **多子代理会审渐进式迭代** → [`playbooks/review-gate.md`](playbooks/review-gate.md)：要求高可信门禁、逐项打磨、多轮连续优化，按情况选派 3–5 席跨厂商盲审（直接联动 `/w9-multi-agent-review`）。
 - **加载过程与 CLS 抖动治理** → [`playbooks/loading-cls-audit.md`](playbooks/loading-cls-audit.md)：慢网冷启动布局偏移、骨架屏、字体跳动与交互抖动排查（直接联动 `/w9-optimize-loading`）。
 - **UI / UX 视觉精修与盲评** → [`playbooks/ui-polish.md`](playbooks/ui-polish.md)：去模板化页面改版、响应式/平板适配、前后截图对比验收。
 - **单职责自动化 Bot 设计与托管** → [`playbooks/auto-bot-design.md`](playbooks/auto-bot-design.md)：把重复工作托管为独立单职责 Bot，打通目标流程对齐、隐性规则、反馈闭环与 T3 定时/Webhook 自动巡航（直接联动 `/w9-autopilot`）。
 
-### 科研计算与论文主线
-- **科研计算复现与仿真验证** → [`playbooks/research-repro.md`](playbooks/research-repro.md)：深度学习、强化学习、有限元/物理仿真、约束求解与可复现交付。
-- **期刊返修与方法学合规核查** → [`playbooks/paper-revision.md`](playbooks/paper-revision.md)：审稿意见拆解、数据泄漏/统计矛盾核查、折内重跑与论文措辞降调。
+### 科研计算与论文主线（唯一主干）
+- **科研全自动流水线（Stage 0–8 九阶段端到端闭环）** → [`playbooks/research-pipeline.md`](playbooks/research-pipeline.md)：按第一性原理贯穿「启动盘点 → 前沿侦察 → 假设立项 → 方案与协议 → 最小探针与 Kill-Test → 全量证据生产与复核 → 主张冻结与叙事蓝图 → 图表先行与成文 → 实渲染、模拟审稿与初稿封包」（含返修回环），配套 4 份按需操作手册位于 `references/research-pipeline/`（[`automation-protocols.md`](references/research-pipeline/automation-protocols.md)、[`stages-discovery-to-pilot.md`](references/research-pipeline/stages-discovery-to-pilot.md)、[`stages-evidence-to-draft.md`](references/research-pipeline/stages-evidence-to-draft.md)、[`domain-and-format-adapters.md`](references/research-pipeline/domain-and-format-adapters.md)），兼容三大范式（A/B/C1–C3）与 LaTeX/DOCX/MD 全载体，自动推进并经 3–5 席跨厂商多子代理投票自主决策（子代理换模须遵循用户容错授权边界）。
 
 > 如任务需要借助本机共存的第三方或原版 `pstack` 叶子技能（如 `how`、`why`、`blast-radius`、`impeccable`、`oil-ui`、`scientific-visualization` 等），查阅 [`references/external-skills-map.md`](references/external-skills-map.md)。
