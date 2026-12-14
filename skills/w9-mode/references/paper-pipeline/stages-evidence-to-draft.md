@@ -23,6 +23,7 @@
   - `experiments/full/measured/`（真实实测主产物）、`baseline_repro/`（原始基线复现）、`external_published/`（外部公开对照数值档案及出处）、`simulation_calibration/`（模拟校准产物）；
   - 严禁将 `experiments/pilot/`、`smoke` 或模拟结果混入正式主证据目录。
 - **弹性并发全量生产**：按互不重叠的实验组、消融切片、定理/引理模块、文献筛选与编码切片或统计模型任务，联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数合规子代理（严格写隔离；模型红线与容错授权遵循 [`../model-routing.md`](../model-routing.md) 与 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1；异质长耗时切片须登记独立停滞预算，禁套 180 秒短波次公式）。
+- **复现信息（S5）**。同步登记原始输入与来源、代码和环境版本、依赖、平台与硬件、种子、运行命令、输出及其哈希。明确可随包分发的材料、受限依赖与可独立重跑范围。
 
 ### 2. 分范式对称独立 `verify` 与等价 `clean-replay` 清单
 
@@ -34,6 +35,13 @@
 | **范式 C2 · 固定队列推断** | 在干净环境独立重跑完整数据清洗、主统计模型、稳健性检验、异质性检验与缺失值敏感性分析脚本；核验主分析对象、协变量与 `03_method_and_protocol.md` 100% 一致且无隐藏事后删样 | `synthesis/full/`、`scripts/verify.*`、主/稳健性复核输出与 SHA-256 清单 |
 | **范式 C3 · 质性研究（`Interpretive`）** | 独立复核全量双审编码一致率（$\kappa$）、分歧仲裁记录、编码本迭代轨迹与**原始证据来源三角映射账本**（每条核心主题可回溯至具体原始访谈/文献/观察编号及反例核查记录） | `synthesis/full/`、全量编码一致率与三角互证审计日志、SHA-256 清单 |
 
+**逐项复核**。按 Stage 3 计划把定理、算法、算例和实测结果列成独立检查项，记录失败与反例。混合论文中每项只据对应证据裁定，不能以主范式的整体通过覆盖未验部分。
+
+- **证明**。核对命题量词、前提、推导方向、等号条件和退化端点。归纳证明须覆盖基例、递推的合法范围与终止边界。抽样计算或符号特例不能证明一般命题。
+- **算法与算例（S2）**。以小规模穷举或独立实现对照伪代码、约束、目标值和边界情形，不复用被测核心函数生成预期答案。固定算例与反例逐一复算，分别报告覆盖率与正确性。现稿未生成时先以冻结方案为准，成稿后重建应检清单。
+- **对照表**。逐表核对实际计算预算、分组构成、重复次数与基线改动，从原始记录复核独立样本量、指标分母、方向、聚合顺序、效应量及适用的不确定性。区分独立样本与重复运行，核查分层、混杂、失败与超时的处理。报告计时范围、分辨率与可测下限，低于下限不得记成零耗时或用作加速比分母。逐行区分原样复现、适配实现与外部报告值，列明预算或条件差异。不可比的行不得直接排名或宣称优势。
+
+
 ### 3. `05_raw_evidence_bundle.md` 标准化模板与三路门禁分流
 
 ```markdown
@@ -42,14 +50,18 @@
 ## 1. 证据绑定上下文
 - charter_version: `vJ`
 - protocol_version: `vK`
-- active_protocol_track: Confirmatory | Exploratory | Deductive | Interpretive   # 与 PIPELINE_STATE.md 枚举一致；C1 混合集合的分层性质在下方逐条证据表与第 3 节体现
+- active_protocol_track: Confirmatory | Exploratory | Deductive | Interpretive   # 与 PIPELINE_STATE.md 枚举一致；混合论文在下方逐条登记核验方法与资格，C1 分层详见第 3 节
 - verification_command_or_method: `<scripts/verify.* 命令 或 独立证明/编码复核方式>`
-- clean_replay_status: `PASS` | `FAIL`
+- clean_replay_status: `PASS` | `FAIL` | `UNVERIFIED`（注明重放范围）
 
 ## 2. 正式证据与 SHA-256 校验清单（仅收录正式隔离目录，不含 pilot）
 | Evidence ID | Category (`measured` / `baseline_repro` / `external_published` / `simulation_calibration` / `proof` / `synthesis`) | Artifact Path | SHA-256 | Verify Check ID | Nature Eligibility (`Confirmatory` / `Exploratory` / `Deductive / Verified` / `Interpretive`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `E-01` | `<category>` | `<path>` | `<sha256>` | `CHK-01` | `<nature>` |
+
+| Verify Check ID | 主张或表、式、例 ID | 独立核验方法与范围 | 预期与容差 | 实测或反例 | 状态与证据路径 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| CHK-01 | <位置与版本> | <方法与命令> | <判据> | <结果> | <状态、报告与哈希> |
 
 ## 3. C1 分层综合 / Meta 核验摘要（仅范式 C1 填写，其余范式填 N/A）
 - confirmatory_unexposed_pool: `<未暴露研究数量、非 Meta 综合结论，或 Meta 合并效应量/CI/I²/τ²/Q；无合格集合时填 "无合格未暴露验证集合 / 无法估计">`
@@ -65,7 +77,7 @@
 ```
 
 按以下**严格优先且互斥完备的顺序（1 → 2 → 3）**执行 Stage 5 出口裁决，覆盖全部可能结果并防止未达标情形绕过强制投票：
-1. **第一优先级 · 硬缺陷与复核未过禁行分支（`BLOCKED_HARD_DEFECT` / `PAUSED_UNFIXABLE_SOURCE_DEFECT`）**：先核查是否存在数据泄漏、证明致命漏洞、数值违背数学不等式，**或任一证据未通过对应范式独立 `verify` / 等价 `clean-replay` / Stage 3 冻结核验标准（如复核不一致、$\kappa$ 未达阈值、证明存在非致命跳步或隐含未证假设、`clean_replay_status = FAIL`）** → 任一触发即**严禁放行进入 Stage 6**；可修复时按 [`automation-protocols.md`](automation-protocols.md) 第三节 §3.2 回退 **Stage 3**（改核心假设先回 **Stage 2** 并必重过 **Stage 4**；不动假设但触及划分/样本口径/核心方法/Stage 4 标准同样须重过 **Stage 4**）再重跑 Stage 5；属不可消除的源数据硬伤时立即记录反证并触发 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.3 #5 熔断上报。
+1. **第一优先级 · 硬缺陷与复核未过禁行分支（`BLOCKED_HARD_DEFECT` / `PAUSED_UNFIXABLE_SOURCE_DEFECT`）**：先核查是否存在数据泄漏、证明致命漏洞、数值违背数学不等式，**或任一证据未通过对应范式独立 `verify` / 等价 `clean-replay` / Stage 3 冻结核验标准（如复核不一致、$\kappa$ 未达阈值、证明存在非致命跳步或隐含未证假设、应检项为 `FAIL` 或 `UNVERIFIED`）** → 任一触发即**严禁放行进入 Stage 6**；可修复时按 [`automation-protocols.md`](automation-protocols.md) 第三节 §3.2 回退 **Stage 3**（改核心假设先回 **Stage 2** 并必重过 **Stage 4**；不动假设但触及划分/样本口径/核心方法/Stage 4 标准同样须重过 **Stage 4**）再重跑 Stage 5；属不可消除的源数据硬伤时立即记录反证并触发 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.3 #5 熔断上报。
 2. **第二优先级 · 未达支持判据分流分支（`NOT_SUPPORTED_OR_INCONCLUSIVE`）**：全部证据均通过对应范式独立复核、等价 `clean-replay` 与 Stage 3 冻结核验标准且零泄漏/零硬缺陷，再对照 `02_hypothesis_charter.md` 核查核心假设——凡**未完全满足支持判据**的全部情形（包括核心假设被真实证伪、仅部分成立，或因检验功效不足/置信区间同时跨越支持与证伪阈值而呈**证据不足 / `Inconclusive`**），**严禁跳过投票直接放行**，必须按 [`automation-protocols.md`](automation-protocols.md) 第四节发起 **3–5 席跨厂商投票** 择一（单条回环边上限 2 次）：
    - 按根因回流上游：变更核心假设走 **`Stage 2 → Stage 3 → Stage 4 → Stage 5`**（强制重过 Stage 4，记入 `S5->S2->S3->S4->S5`）；不改核心假设但需修订协议、扩大样本量或补充验证一律走 **`Stage 3`（登记 `Protocol Amendment` 并升版协议 `vK → v(K+1)`；触及划分/样本口径/核心方法/Stage 4 标准须重过 `Stage 4`）`→ Stage 5`**（记入 `S5->S3->S5_or_S4`；A/C1/C2 严守 `Exploratory` 或此前未检视独立新数据分界，B 登记 `Deductive` 修订，C3 登记 `Interpretive` 理论/编码本修订）；
    - 放行进入 **Stage 6**，基于已验证的真实阴性、部分或不确定结果诚实收窄主张并合规降调。
@@ -90,12 +102,17 @@
 | `C-01` | `<claim>` | `Supported` | `Confirmatory` | `E-01 / CHK-01` | `<exact wording>` | `Core Contribution` |
 | `C-02` | `<claim>` | `Partially Supported` | `Exploratory` | `E-02 / CHK-02` | `<限定条件并标明探索性的精确表述，经核实 100% Supported>` | `Core Contribution` |
 | `C-03` | `<claim>` | `Unsupported` | `Exploratory` | `E-03 / CHK-03` | `<如实披露阴性/不成立结果>` | `Limitations or Negative Results` |
+
+| Claim ID | 对应 RQ | 适用范围、前提与例外 | 比较基线、分母、单位与限定语 | 核验方法与状态（回指 CHK） | 不能推出的结论 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| C-01 | <编号> | <人群、参数域等> | <按适用项> | <方法、状态、CHK ID> | <推断边界> |
 ```
 
 - **定标校验规则**：
   - `Partially Supported` 必须先收窄适用范围或降调为探索性，**直至降调后的精确表述被绑定证据 100% `Supported`** 方可保留；
   - `Unsupported` 一律剔除出核心贡献，必要时如实转入 Limitations / 阴性结果讨论；
-  - 四类性质标签严格按范式承接 Stage 3/5 资格锁（A/C1/C2 仅允许 `Confirmatory` 或 `Exploratory`；B 标注 `Deductive / Verified`；C3 标注 `Interpretive`）。
+  - 复合主张拆分编号，四类性质标签按各自证据承接 Stage 3/5 资格锁（A/C1/C2 仅允许 `Confirmatory` 或 `Exploratory`；B 标注 `Deductive / Verified`；C3 标注 `Interpretive`）。
+  - 多个因素同时变化，只报告组合差异。单模块归因必须有隔离该模块的对照支持。任一主张、方法或证据变动都需按 [自动化协议](automation-protocols.md) §3.2–3.3 复核受影响条目。
 
 ### 2. `06_paper_blueprint.md` 标准化模板（多 Skill 协同叙事定案 + 大纲 + 图表蓝图 + 全局符号/术语表）
 
@@ -116,11 +133,15 @@
   - `<子代理 2 / skill-B>`: `<该 skill 视角下的叙事骨架、引言节奏与图表编排提案摘要>`
 - synthesized_narrative_decision: `<主线程融合共识（或投票 V-ID 裁决）后的最终期刊叙事方案，及 Stage 7 沿用的写作 skill 清单>`
 
-## 1. 证据驱动论文结构大纲（受 00_intake_spec.md 篇幅硬上限约束）
+## 1. 证据驱动论文结构大纲（受 00_intake_spec.md 各项适用需求约束）
 | 章节 | 服务的 Claim ID | 核心逻辑递进（每段目标） | 目标篇幅占比 / 字数 | 主文 / 附录分流 |
 | :--- | :--- | :--- | :--- | :--- |
 | `1. Introduction` | `C-01, C-02` | `<痛点 → Gap → 方法直觉 → 严格闭环的贡献列表>` | `<如 1.2 页>` | 主文 |
 | `...` | `...` | `...` | `...` | `...` |
+
+- requirements_plan: <逐条需求 ID → 对应章节、图表、公式、参考文献、格式或交付文件 → 预算与预检方法 → 余量或缺口>
+- length_budget: <按每种计数口径汇总，含计入的图表、公式、参考文献与补充材料，核对上下限>
+
 
 ## 2. 冻结图表蓝图（Figure / Table Plan）
 | 图/表编号 | 类型与用途 | 绑定 Stage 5 证据 ID 与源文件路径 | 生成脚本路径 | 独立可读要点（脱正文可读） | 主文 / 附录 |
@@ -141,7 +162,7 @@
 ### 3. Stage 6 出口门禁核验
 - [ ] 保留的每条核心贡献 100% 对应已复核且经合规定调的 `Supported` 证据条目，并显式标明四类性质标签之一；
 - [ ] 已完成本机已安装目标期刊/领域相关叙事与写作 skill 自动检索，并通过 `/w9-swarm` 派发不同 skill 视角子代理共同确定最终叙事方案（零匹配时已走目标期刊近期范文降级，且未突破证据账本）；
-- [ ] `06_paper_blueprint.md` 的章节大纲、图表蓝图与全局符号/术语表全部冻结，且符合 `00_intake_spec.md` 篇幅硬上限规划。
+- [ ] `06_paper_blueprint.md` 的章节大纲、图表蓝图与全局符号/术语表全部冻结，且S1 已确认各项硬要求可同时满足。超出预算先重排结构，禁止靠删除必要前提或改计数范围达标。
 
 ---
 
@@ -165,7 +186,7 @@
 4. **相关工作、讨论与局限性**（如实披露阴性/部分结果与 `Exploratory`/`Interpretive` 边界）；
 5. **摘要与标题**（浓缩已核准核心贡献，零超证据夸大）。
 
-> **多子代理并发起草写隔离规则**：按复杂度联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数合规写入子代理时，所有子代理共享只读冻结上下文（`06_claim_evidence_ledger.md`、`06_paper_blueprint.md` 含 Stage 6 共同确定的期刊叙事方案与配套写作 skill 规范、`refs.bib` 与已验图表清单），并强制绑定**互不重叠的章节源文件白名单**（如 `sec_results.*`、`sec_method.*`、`sec_related.*`）；严禁因迎合期刊叙事风格而突破证据账本或性质标签；模型红线与容错授权遵循 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1；全部章节落盘后由**主线程亲自统稿**，消除术语漂移、统一文风与交叉引用编号（默认输出规范语义样式的 Word `.docx`，含原生 OMML 公式、学术三线表与 Zotero 引文域）。
+> **多子代理并发起草写隔离规则**：按复杂度联动 [`../../../w9-swarm/SKILL.md`](../../../w9-swarm/SKILL.md) 派发不限个数合规写入子代理时，所有子代理共享只读冻结上下文（`06_claim_evidence_ledger.md`、`06_paper_blueprint.md` 含 Stage 6 共同确定的期刊叙事方案与配套写作 skill 规范、`refs.bib` 与已验图表清单），并强制绑定**互不重叠的章节源文件白名单**（如 `sec_results.*`、`sec_method.*`、`sec_related.*`）；严禁因迎合期刊叙事风格而突破证据账本或性质标签；模型红线与容错授权遵循 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1；全部章节落盘后由**主线程亲自统稿**，消除术语漂移、统一文风与交叉引用编号（默认输出规范语义样式的 Word `.docx`，含原生 OMML 公式、学术三线表与 Zotero 引文域，指定对象按 [载体手册](domain-and-format-adapters.md) 第二节验收）。
 
 ### 3. `07_claim_citation_audit.md` 零造假双审计模板
 
@@ -181,16 +202,41 @@
 ## B. 引文真实元数据与引用语境核验表
 | 正文位置 | CiteKey | `refs.bib` 真实元数据校验（作者/年/标题/卷期页码/DOI） | 原文真实立场核对（无错误归因/歪曲） | 状态 (`VERIFIED` / `FIX_REQUIRED`) |
 | :--- | :--- | :--- | :--- | :--- |
-| `Intro L18` | `@key2025` | `PASS (DOI 核实)` | `PASS` | `VERIFIED` |
+| `Intro L18` | `@key2025` | `PASS (DOI 核实)` | `<原文定位、适用条件、核对结果>` | `VERIFIED` |
 
-## C. 双审计汇总结论
+## C. 改写前后语义对照（每条受影响的主张一行）
+| Claim ID | 旧版原句与位置 | 新版表述与位置 | 原始证据定位 | 差异与成因（原有 / 本轮引入） | 裁决与修正 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| <ID> | <版本、原句> | <版本、新句> | <原文、证明或结果> | <变化及影响> | <保留、修正或回流> |
+
+## D. 六维审校与双审计汇总
+- editorial_findings: <维度、原句与位置、问题、证据、建议替换文本或具体修法、复核状态>
+- question_map: <RQ → 方法 → 结果及位置 → 明确回答与限制 → 摘要和结论位置>
+- checks: <S1–S4 本版检查结果与报告索引>
 - numeric_and_label_deviation_count: `0`
 - unverified_or_misattributed_citation_count: `0`
 - all_figures_visually_inspected: `true`
 ```
 
+**语义复核触发条件**。转投、压缩、翻译、大幅润色、段落重排或移入补充材料后，逐一比对旧稿、新稿与原始证据。检查量词、假设、例外、对象范围、比较基线与分母、公式和伪代码的输入、步骤与停止条件，确认主文仍保留理解结论所需的限制与准确指引。原稿已有错误也要修正。仅措辞问题在 Stage 7 处理，主张变动回 6，证据不足回 5，触及协议或假设再按 §3.2 回流。
+
+**按现稿复验**。按 S1 核对需求，S2 从实际稿件重新提取应验算例，S3 用 DOI 等稳定标识与引用句定位变化，避免因编号重排误判。对新增、替换和语境改变的引文重新精读，删除后检查论据是否悬空。按 S4 对照各交付件与源文件。
+
+**六维审校**。Stage 7 统稿时逐维检查，Stage 8 在实际受审版本复查。每个维度单独报告，按 D 节记录原句、证据与可执行修改，无问题也注明检查范围。
+
+| 维度 | 核对要点 |
+| :--- | :--- |
+| 文本质量 | 重复论述、过度限定、机械过渡与模板化表达，删改后保留事实和必要限定语 |
+| 逻辑递进 | 章节衔接、概念引入、论证连贯性、前后矛盾、因果方向与反例 |
+| 参考文献 | 真实性、归属、原文立场与适用条件，检查引用堆叠、过度引用及正文与文末的对应关系 |
+| 学术规范 | 术语统一、方法完整性、参数依据、数据来源、统计单位、检验假设及复现细节 |
+| 语言与排版 | 语法、特殊字符与数学符号、图表编号与可读性、交叉引用与实际渲染 |
+| 研究问题与回答 | 引言中每个 RQ 对照方法、结果和明确回答。阴性、不确定或未解决项如实列出，核对摘要、正文与结论的范围和强度 |
+
+
 ### 4. Stage 7 出口门禁核验
 - [ ] 全部章节完整，全局符号与术语与 `06_paper_blueprint.md` 100% 统一；
+- [ ] 改写差异已裁定，六维审校与 RQ 对照表已完成，适用的 S1–S4 检查均有本版证据。
 - [ ] `07_claim_citation_audit.md` 确认数字与性质标签回溯偏差为 `0`、全部引文 100% 真实准确、所有图表已目视过关。
 
 ---
@@ -200,18 +246,20 @@
 严格按以下 **5 步不可颠倒顺序** 执行，确保最终交付文件在全部修订完成后通过终版重渲染与零改动只读终检：
 
 ### 步骤 1：初次编译 / 渲染基线检查（默认 Word DOCX + Microsoft Word 软件，兼顾其他载体）
-- **Word DOCX（默认载体）**：默认调用本机 **Microsoft Word 软件** 核查语义样式层级、原生 OMML 公式、三线表排版、刷新 Zotero 引文域并导出渲染检查（不默认使用 LibreOffice 等替代品近似渲染）；
+- **Word DOCX（默认载体）**：默认调用本机 **Microsoft Word 软件** 核查语义样式层级、约定公式对象（默认 OMML）、三线表排版、刷新 Zotero 引文域并导出渲染检查（不默认使用 LibreOffice 等替代品近似渲染）；
 - **LaTeX**：跑通完整编译链（含参考文献编译），确认零编译报错、零 `??` 未解析交叉引用/引文；
 - **Markdown**：执行实际渲染预览，核查数学公式语法、表格对齐、图片嵌入与全部相对链接零断链。
 
 ### 步骤 2：四维许愿体检与保真去 AI 腔
 - 按 [`../../../w9-better-100x/references/wishful-lenses.md`](../../../w9-better-100x/references/wishful-lenses.md) 与 [`../../principles/wishful-leverage-lenses.md`](../../principles/wishful-leverage-lenses.md) 执行精修：删减冗余铺垫与重复图表（L2）、将历史踩坑与审稿硬伤固化为自动化一致性/防泄漏校验（L3）、抽检并证明或证伪关键隐式不变量与假设边界（L4）；
 - 清除机械过渡词与 AI 套话，**严禁篡改原始事实、更改统计结论，或将 `Exploratory` / `Interpretive` 拔高为 `Confirmatory`**。
+- 对本轮及转投、缩稿等涉及的主张按 Stage 7 重做语义对照与适用检查，区分原有缺陷与本轮引入的问题。语言润色、按规定披露 AI 使用和文件元数据清理分别核验，任何一项不能替代另外两项。
 
 ### 步骤 3：3–5 席跨厂商对抗性模拟审稿与整改闭环
+- **受审版本**。审前冻结主文及附件清单，记录每席实际读取的文件、版本、SHA-256 与覆盖范围。各席独立评同版，合计覆盖 Stage 7 六维。若收到旧稿、错件或文件中途变化，该意见仅作历史记录，按变更范围对新稿重审，严禁拼接跨版通过票。
 - **盲审席位角色分工**（联动 [`../../../w9-multi-agent-review/SKILL.md`](../../../w9-multi-agent-review/SKILL.md)，选派 3–5 个跨提供方 GPT / Gemini / Claude 独立只读合规子代理；模型红线与容错授权遵循 [`../model-routing.md`](../model-routing.md) 与 [`automation-protocols.md`](automation-protocols.md) 第五节 §5.1）：
   - **席位 1（严苛 Reviewer #2）**：专攻新颖性、核心贡献强度、基线公平性、叙事漏洞与拒稿致命点；
-  - **席位 2（方法学 / 防泄漏 / 证明 / 暴露审计员）**：按所属范式（A/B/C1/C2/C3）深挖数据泄漏、暴露资格、证明跳步、统计假设违背或编码一致率缺陷；
+  - **席位 2（方法学 / 防泄漏 / 证明 / 暴露审计员）**：按各主张对应范式（A/B/C1/C2/C3）深挖数据泄漏、暴露资格、证明跳步、统计假设违背或编码一致率缺陷；
   - **席位 3（数字 / 引文 / 图表 / 性质标签一致性审计员）**：对照 `06_claim_evidence_ledger.md` 与 `07_claim_citation_audit.md` 核查摘要/正文/图表零偏差与性质标签合规；
   - **席位 4–5（高风险稿件可选增补）**：领域细分化专家与可读性/版式审校员。
 - **问题分级与确定性根因路由**（全部 `Fatal` 与 `Major` 必须整改闭环；整改后须**新建同等规模 3–5 席独立盲审子代理逐席复审，仅当全体席位全票复核确认 Fatal/Major 均已关闭且返回 `PASS` 方可通过**；整改闭环上限 **2 轮**，超限仍有未清零 Fatal/Major 则标为阻塞上报，绝不强行封包）：
@@ -219,20 +267,25 @@
   - 需主张收窄、局限降调、性质标签或符号变动：走 **`Stage 6 → 7 → 8`**（同步更新账本、正文/摘要/局限与双审计）；
   - 纯文本、图表版式、数字或引文笔误修正：走 **`Stage 7 → 8`**；
   - 存在重大路径分歧时按 [`automation-protocols.md`](automation-protocols.md) 第四节投票定案。
+- 对检查工具自身的边界问题单独记录复现实例、影响与处置。已独立确认不影响现稿、验收口径和结论的工具问题不延长审稿。可能漏掉稿件错误时先补核，再定级。
 
 ### 步骤 4：按目标出口匿名模式与合规声明终检修订（置于终版渲染之前）
 - 严格依据 `00_intake_spec.md` 凭官方规范查证的 `anonymity_mode` 执行：
   - `double_blind`：彻底脱敏正文、图表、脚注与补充材料中的作者、单位、基金号、致谢、本地路径与非匿名仓库链接；
   - `single_blind` / `open_review` / `thesis_named`：核验真实署名、单位、基金资助编号与致谢完整无误；
 - 核查并补齐伦理批件/豁免声明、利益冲突声明、Data & Code Availability 与复现包清单；
+- 查明目标出口对 AI 辅助的披露条款，对照实际用途与范围填写。无法确认的事实列为 `UNVERIFIED`，不得推测、虚构或以删除元数据替代声明。
 - **步骤 4 改动路由门禁**：若本步增删触及正文结论、主张范围或证据口径 → 必须按步骤 3 路由回流 **`Stage 6 → 7 → 8`**（先更新账本、重跑双审计，再重过盲审）；若触及数字或引文笔误 → 回流 **`Stage 7 → 8`**；若仅为不涉及主张/数字/引文的纯合规声明与匿名化文本补齐 → 直接进入步骤 5。
 
 ### 步骤 5：最终交付版完整重编译 / 重渲染、目视与零改动只读终检
 1. **完整重编译 / 重渲染**：步骤 1–4 全部定稿冻结后，对实际拟交付的 `08_first_draft.{pdf,docx,md}` 重新执行完整编译/渲染；
 2. **全载体目视与篇幅上限验收**：实际查看最终交付版本渲染图——PDF/DOCX 逐页目视零溢出、零裁切、零断页异常与零 `??`；Markdown 渲染预览通篇核验公式、图表、表格与相对链接零断链；三类载体一律核验严格满足 `00_intake_spec.md` 锁定的 `page_word_limit`；
 3. **最终封包文件零改动只读终检**：对刚生成的最终交付文件执行**只读元数据/匿名检查**——双盲出口核验最终 PDF 元数据（Author/Creator/Producer/文件路径）、DOCX 核心属性/批注/修订记录，或 Markdown 头部元数据/注释/本地路径，确认零身份泄漏；
+   - **逐项验收**。回读最初指令、官方依据及获准变更，按 S1 列出每项现行要求、实测值、证据位置与判定。对最终主文与补充材料重跑适用的 S2–S4，逐件对照受审哈希。哈希不符时先判 `FAIL`，核实原因并完成相应复验后另记新结果。步骤 4 允许的纯声明、匿名化及步骤 5 纯元数据或零内容版式差异须单列新旧哈希与差异，核实其未改变受审内容并复验合规、渲染和篇幅。原票只对应原版本，其余变化按步骤 3 回流。
+   - **交付包复验（S5）**。按用户要求生成交付清单与 SHA-256 校验文件。对实际压缩包逐件核对相对路径、文件集合、版本与哈希。排除缺件、旧稿、无关材料、缓存、中间日志、本机路径与身份泄漏。清单不对自身求哈希，包及清单摘要另存包外。解压到全新空目录，仅用包内材料与明确声明的依赖，禁止回读原工作区。按约定检查代码与依赖、重编译、再生成图表、复算统计量与重跑代码，对照预期及容差，保留命令、结果与错误。
+   - **分开报告**文件完整性、代码检查、编译与图表再生成、统计复算、完整实验重跑。未实际完成的层次标 `UNVERIFIED` 并说明影响，禁止用验包或统计复算声称完整复现。是否要求全量重跑以已冻结协议和交付要求为准。
 4. **终检异常回流规则**：若发现任何排版、篇幅或元数据问题，清理修正后按变动影响重新走完对应门禁（波及结论/证据口径回 `6→7→8`；波及正文内容/数字/引文回 `7→8`；纯元数据清理或零内容变动版式微调则**完整重跑本步骤 5 全套重编译、目视、篇幅与只读终检**）；
-5. **零改动冻结与交接**：确认全部零硬伤且**不再对交付文件做任何修改**后，计算最终交付文件 SHA-256，在 `PIPELINE_STATE.md` 的 §2（格式见 [`automation-protocols.md`](automation-protocols.md) 第二节 Schema）冻结 `submission_binding`（同时绑定最终交付文件 SHA-256 与冻结 `06_claim_evidence_ledger.md` SHA-256），更新状态为 `FIRST_DRAFT_READY` 并交付初稿包（**严禁擅自对外提交投稿**）。
+5. **零改动冻结与交接**：确认硬要求及全部适用必检项均通过且**不再对交付文件做任何修改**后，计算最终交付文件 SHA-256，在 `PIPELINE_STATE.md` 的 §2（格式见 [`automation-protocols.md`](automation-protocols.md) 第二节 Schema）登记逐件 `release_manifest` 并冻结 `submission_binding`（同时绑定最终交付文件 SHA-256 与冻结 `06_claim_evidence_ledger.md` SHA-256），更新状态为 `FIRST_DRAFT_READY` 并交付初稿包（**严禁擅自对外提交投稿**）。
 
 ### `08_mock_review_and_qa.md` 标准化模板
 
@@ -244,16 +297,22 @@
 - wishful_lenses_polish_summary: `<L2 删减项 / L3 自动化防线核查 / L4 隐式假设证明或反例；确认事实与性质标签零篡改>`
 
 ## 2. 3–5 席模拟审稿与整改闭环记录（上限 2 轮；须全票复核关闭全部 Fatal/Major）
+- reviewed_files_by_seat: <每席文件清单、版本、哈希、六维覆盖与问题记录>
+- changes_after_review: <变更范围、前后哈希、差异证据、失效与重验结果>
+
 | Cycle | Reviewers (Models & Roles) | Per-Seat Verdicts (`PASS`/`FAIL`) | Fatal Count | Major Count | Remediation Route (`2/3/5/6/7→8`) | Unanimous Fatal/Major Closure (`true`/`false`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Cycle 1` | `<Seat 1..N>` | `<S1:PASS/FAIL, ...>` | `<n>` | `<m>` | `<routes>` | `false` |
-| `Cycle 2` | `<Fresh Seat 1..N>` | `<S1:PASS, ..., SN:PASS>` | `0` | `0` | `-` | `true`（全票关闭方可进入步骤 4–5 封包） |
+| `Cycle 1` | `<Seat 1..N>` | `<Seat 1 PASS/FAIL, ...>` | `<n>` | `<m>` | `<routes>` | `false` |
+| `Cycle 2` | `<Fresh Seat 1..N>` | `<Seat 1 PASS, ..., Seat N PASS>` | `0` | `0` | `-` | `true`（全票关闭方可进入步骤 4–5 封包） |
 
 ## 3. 匿名模式、合规声明与终版只读封包终检
 - anonymity_mode_verified: `double_blind | single_blind | open_review | thesis_named`
-- declarations_checked: `Ethics / COI / Data & Code Availability`
+- declarations_checked: `Ethics / COI / Data & Code Availability / AI use（适用条款及实际披露位置）`
 - final_rerender_visual_qa: `PASS`（全页/全篇目视零硬伤）
-- page_word_limit_check: `<实测页数或字数> <= <00_intake_spec.md 硬上限>` (`PASS`)
+- page_word_limit_check: <各口径、范围、实测值、有效上下限和结果>
+- requirements_acceptance: <原要求 ID、有效变更、现行要求、实测、证据、状态>
+- checks_and_replay: <S1–S5 各自状态、报告索引、复验层次与未验证范围>
+- release_manifest: <逐件清单与摘要，交付包摘要如适用>
 - readonly_metadata_audit: `PASS`（最终封包文件只读核验零泄漏，此后零改动）
 - final_deliverable_sha256: `<08_first_draft.<ext> 的 SHA-256>`
 - bound_ledger_sha256: `<06_claim_evidence_ledger.md 的 SHA-256>`
@@ -263,11 +322,13 @@
 
 ## 延伸回环：投稿后期刊返修（Revision Loop · `rebuttal/`）
 
+保留原投稿及绑定的账本，按 [自动化协议](automation-protocols.md) §3.1–3.4 逐件匹配投稿基线。返修另建版本，记录审稿要求、逐条改动和局部复核依据，交付前对实际返修稿重走适用检查与 Stage 8。
+
 初稿投稿后收到审稿人或编辑意见时，严禁跳过前置基线核验或下游审计门禁：
 
 ### 1. 前置双哈希与绑定核验
 严格按 [`automation-protocols.md`](automation-protocols.md) 第三节 §3.1 判定：
-- **已核验本流水线返修件（`verified_native_revision`）**：同时确认实际投稿文件 SHA-256、当前 `06_claim_evidence_ledger.md` 冻结哈希及 `PIPELINE_STATE.md` 中 `submission_binding` 三项 100% 匹配 → 直接进入下方步骤 2；
+- **已核验本流水线返修件（`verified_native_revision`）**：同时逐件核对实际投稿文件 SHA-256、当前 `06_claim_evidence_ledger.md` 冻结哈希及 `PIPELINE_STATE.md` 中 `submission_binding` 三项 100% 匹配 → 直接进入下方步骤 2；
 - **外部冷启动返修件或任一哈希/绑定不匹配（`path2_external_revision`）**：先按路径 2 完成缺失文献基线补齐、防泄漏审计、对应范式 Stage 5 独立复核、Stage 6 基线账本重建与 Stage 7 原投稿数字/引文双审计基线后，再进入下方步骤 2。
 
 ### 2. 逐条审稿意见账本与残酷诚实核查（`rebuttal/reviewer_comment_ledger.md`）

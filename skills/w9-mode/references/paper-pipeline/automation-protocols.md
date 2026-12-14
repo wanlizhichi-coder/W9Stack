@@ -17,6 +17,8 @@
 <PROJECT_ROOT>/
 ├── PIPELINE_STATE.md                  # 全局状态机、哈希登记、暴露锁、投票与回环计数
 ├── 00_intake_spec.md                  # Stage 0：环境盘点、研究定位与凭文件核验的合规硬约束
+├── requirements/                      # S1 需求版本与变更来源，按 v1.json、v2.json… 追加
+├── audit/                             # 各版检查报告、复核证据与交付清单，置于受检文件之外
 ├── 01_landscape_matrix.md             # Stage 1：前沿格局、SOTA 失效边界与结构性 Gap
 ├── refs.bib                           # Stage 1 生成并在 Stage 7 双审计锁定的真实文献库
 ├── 02_hypothesis_charter.md           # Stage 2：版本化选题立项书（主/备选假设与证伪记录）
@@ -37,7 +39,7 @@
 │       └── simulation_calibration/    # 模拟校准/合成对照产物
 ├── proofs/                            # 范式 B：pilot 校验、完整证明链与形式化/符号校验脚本
 ├── synthesis/                         # 范式 C：C1 PRISMA/Meta 提取与双审日志；C2 队列脚本；C3 编码本与三角互证
-├── scripts/                           # 独立 verify.*、clean-replay 脚本与图表生成脚本
+├── scripts/                           # 独立 verify.*、clean-replay 脚本、图表脚本及按需生成的 S1–S5 检查
 ├── figures/                           # Stage 7 出版级矢量/高清图表（附源码与目视核验记录）
 ├── manuscript/                        # LaTeX / DOCX / Markdown 源文件与编译中间目录
 └── rebuttal/                          # Revision Loop：逐条审稿意见账本与 Response to Reviewers
@@ -49,7 +51,7 @@
 
 ## 二、`PIPELINE_STATE.md` 标准化 Schema
 
-每次阶段切换、协议修订、投票落锤、自愈/回环计数变更或暂停熔断时，必须同步落盘更新 `<PROJECT_ROOT>/PIPELINE_STATE.md`：
+每次阶段切换、需求变更、受审版本变更、协议修订、投票落锤、自愈/回环计数变更或暂停熔断时，必须同步落盘更新 `<PROJECT_ROOT>/PIPELINE_STATE.md`：
 
 ```markdown
 # PIPELINE_STATE
@@ -61,12 +63,15 @@
 - entry_mode: path1_fresh_or_resume | path2_external_results | path2_external_draft | path2_external_revision | verified_native_revision
 - research_topic: <用户给定的研究题目或主题>                                  # 必须由用户指定
 - target_venue: <期刊/顶会/学位/综述出口>                                      # 必须由用户指定，严禁投票
-- paradigm: A | B | C1 | C2 | C3                                             # 必须由用户指定，严禁投票
-- output_format: docx | latex | markdown                                     # 默认 docx（且默认使用 Microsoft Word 软件）
+- paradigm: A | B | C1 | C2 | C3  # 用户指定的主范式，附加核验见 Stage 3 逐主张计划
+- requirements_version: <当前生效版本、相对路径、SHA-256、前版摘要与变更依据索引>
+- output_baseline: <主源相对路径与版本，含主文、补充材料及适用模板>
+- deliverables: [<目标文件、格式、对象类型、编辑器、允许差异及适用需求 ID>]
+- output_format: docx | latex | markdown                                     # 主载体，默认 docx（且默认使用 Microsoft Word 软件）
 - docx_app: microsoft_word                                                   # Word 载体默认使用本机 Microsoft Word 软件
 - language: zh | en
 - anonymity_mode: double_blind | single_blind | open_review | thesis_named   # 凭出口官方规范查证，严禁投票
-- page_word_limit: <例如：8 pages excl. refs / 8000 words>                  # 凭出口官方规范查证，严禁投票
+- page_word_limit: <引用当前有效的篇幅要求 ID、范围与计数口径>
 - ethics_and_data_clearance: <VERIFIED(<批件/授权文件路径>) | NOT_APPLICABLE | MISSING_BLOCKED>
 - fault_tolerance_authorized: false                                          # 默认 false；仅用户显式授权容错时置 true
 - last_updated_utc: <YYYY-MM-DDTHH:MM:SSZ>
@@ -82,9 +87,11 @@
 | Stage 8 | `08_first_draft.<ext>` | v1 | `<draft_sha256>` | PENDING | - |
 
 - submission_binding: `{ submitted_artifact: "08_first_draft.<ext>", submitted_sha256: "<draft_sha256>", bound_ledger_version: "v1", bound_ledger_sha256: "<ledger_sha256>" }`  # Stage 8 封包投稿时冻结；返修进入 `verified_native_revision` 须三项（投稿文件哈希、账本哈希、绑定关系）全部 100% 匹配
+- release_manifest: <本版交付清单相对路径及 SHA-256，列出所有交付文件与各自的源版本、SHA-256、审查记录。交付包另记包摘要>
+- audit_results: [<检查编号、输入版本、运行命令、报告路径、人工复核位置、状态及影响范围>]
 
 ## 3. Protocol Track, Sample Access & Exposure Lock
-- active_protocol_track: Confirmatory | Exploratory | Deductive | Interpretive
+- active_protocol_track: Confirmatory | Exploratory | Deductive | Interpretive  # 主轨，混合论文另按主张记录资格与协议版本
 - protocol_version: v1
 - protocol_freeze_timestamp_utc: <YYYY-MM-DDTHH:MM:SSZ | UNVERIFIED>
 
@@ -131,6 +138,11 @@
 | :--- | :--- | :--- | :--- |
 | `<sample_id>` | `true / false` | `v1` | `<透明披露/复编口径>` |
 
+### 逐项验证计划（混合型论文）
+| Claim ID | 证据类型 | 适用轨与协议版本 | 适用资源及暴露快照 | 核验方法、判据与 CHK ID |
+| :--- | :--- | :--- | :--- | :--- |
+| <ID> | <证明、算法、算例、实测等> | <轨、版本> | <引用前表或 N/A 与原因> | <独立检查与证据索引> |
+
 ## 4. Protocol Amendment Log Summary
 | Version | UTC | Trigger Stage | Touches Core Hypothesis | Touches Split/Sample/Method/S4 Criteria | Stage 4 Invalidated | Summary & Diff Pointer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -169,7 +181,7 @@
 ### 3.1 入口路径分流判定
 
 1. **已核验本流水线返修件（`verified_native_revision`）**：
-   - 同时满足三项核验方可直入 **Revision Loop**：① 存在本流水线生成的 `PIPELINE_STATE.md` 与 `06_claim_evidence_ledger.md`；② 实际投稿文件的 SHA-256 与 `PIPELINE_STATE.md` 登记的交付版哈希 **100% 一致**；③ 当前 `06_claim_evidence_ledger.md` 的 SHA-256 与 `PIPELINE_STATE.md` 登记的 Stage 6 冻结账本哈希 **100% 一致**，且账本绑定版本与该投稿版本严格对应。**任一项缺失或哈希不符，一律按下方 `path2_external_revision` 走外部返修基线重建**。
+   - 同时满足三项核验方可直入 **Revision Loop**：① 存在本流水线生成的 `PIPELINE_STATE.md` 与 `06_claim_evidence_ledger.md`；② 实际投稿文件的 SHA-256 与 `PIPELINE_STATE.md` 登记的交付版哈希 **100% 一致**（多文件投稿逐件核对 `release_manifest` 所列的投稿文件，缺清单或缺件按不匹配处理）；③ 当前 `06_claim_evidence_ledger.md` 的 SHA-256 与 `PIPELINE_STATE.md` 登记的 Stage 6 冻结账本哈希 **100% 一致**，且账本绑定版本与该投稿版本严格对应。**任一项缺失或哈希不符，一律按下方 `path2_external_revision` 走外部返修基线重建**。
 2. **路径 1 · 从零启动 / 本流水线半程续跑（`path1_fresh_or_resume`）**：
    - 严格按 `Stage 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8` 顺序逐项核验：产物存在性、出口门禁结论、文件 SHA-256 一致性、以及是否被上游修订标记为 `Invalidated`；
    - 一律**从最早未通过或已失效的阶段恢复**（缺已核验文献矩阵/`refs.bib` 回 Stage 1；缺立项书回 Stage 2；缺协议回 Stage 3；缺有效 Stage 4 记录回 Stage 4），严禁跳级。
@@ -183,7 +195,7 @@
      - `path2_external_results`（外部既有结果，尚无完整初稿）→ **Stage 6（冻结账本 + 大纲/图表蓝图/符号表）→ Stage 7（出版级图表渲染目视 + 逆向起草 + 数字/引文双审计）→ Stage 8**；
      - `path2_external_draft`（外部已有完整初稿）→ **Stage 6（重建账本、核对符号表与图表蓝图）→ Stage 7（按账本修订主张与性质标签措辞、目视复查全部图表、完成数字与引文双审计）→ Stage 8**；
      - `path2_external_revision`（外部冷启动返修，或与登记哈希不匹配的返修件）→ 先完成 **Stage 6 基线账本重建与 Stage 7 原投稿数字/引文双审计基线**，再进入 **Revision Loop**；
-     - **新增实验/证明/验证性主张规则**：以上三路中，仅当决定新增实验、新增证明或立新 `Confirmatory` 主张时，才对新增部分走 `Stage 2/3 → Stage 4 → Stage 5`。
+     - **新增实验/证明/验证性主张规则**：以上三路均按当前阶段补做适用的 S1–S5，沿用旧核验须有同版本证据。仅当决定新增实验、新增证明或立新 `Confirmatory` 主张时，才对新增部分走 `Stage 2/3 → Stage 4 → Stage 5`。
    - **路径 2 的验证性质标签核验矩阵（按范式精确区分）**：
 
 | 范式 / 子类型 | 核验判据 | 判定结果与下游标签 |
@@ -199,6 +211,8 @@
 
 | 变更类型 | 强制回流入口 | 自动失效的下游阶段 | 关键说明 |
 | :--- | :--- | :--- | :--- |
+| 转投、用户新增或调整要求 | **Stage 0** 更新约束与工具实测 | 视影响按本表回流 | 重查新出口规范，延续适用的用户要求。重排篇幅或章节回 6，转写载体或改写正文回 7，纯封包变更重过 8 步骤 5。涉及科研内容时优先按更早入口处理 |
+| 仅更换非核心引文、增删引用位置或改写引用语境 | **Stage 7** 重核受影响引文 | Stage 7、8 | 若改变查新依据、科学主张或需补证据，按下列对应入口处理 |
 | Stage 1 文献矩阵或核心文献基线实质变更（影响查新格局、SOTA 基线或立项依据，如 `S2→S1` 回环或新增/替换核心对照文献） | **Stage 2**（重新查新评估立项书） | Stage 2、3、4、5、6、7、8 | 路径 2 补齐缺失文献基线时不倒跑 Stage 2 候选投票，仅核验既有 RQ/基线是否撞车或失效；**仅修正 `refs.bib` 中 DOI/卷期页码等纯引文元数据笔误而不影响查新、基线与立项依据的，不触发本行，走下方纯引文笔误 `7→8` 分流** |
 | 变更或新增核心假设 | **Stage 2**（版本化追加立项书，保留原假设与证伪记录） | Stage 3、**Stage 4（必重过）**、Stage 5、Stage 6、Stage 7、Stage 8 | 无论在哪一阶段触发，核心假设变动一律强制重过 Stage 4 |
 | 不动核心假设，但触及数据划分、样本口径、核心方法框架或 Stage 4 通过标准 | **Stage 3**（追加 `Protocol Amendment Log`） | **Stage 4（必重过）**、Stage 5、Stage 6、Stage 7、Stage 8 | 范式 A/C1/C2 复用已检视评估数据时须切入 `Exploratory` 轨；范式 B 沿用 `Deductive` 轨；范式 C3 沿用 `Interpretive` 轨 |
@@ -207,6 +221,29 @@
 | Stage 8 或返修中涉及主张收窄、局限降调、性质标签或符号变更 | **Stage 6**（更新账本与符号表） | Stage 7、Stage 8 | 必须走完 `6 → 7 → 8`（重跑双审计与独立盲审） |
 | Stage 8 或返修中仅涉及纯文本、图表版式、数字或引文笔误修正（不改变主张与证据口径） | **Stage 7**（更新正文/图表与双审计） | Stage 8 | 必须走完 `7 → 8` |
 | Stage 8 步骤 5 终检发现纯元数据泄漏或零内容变动版式微调 | **Stage 8 步骤 5**（清理后重编译/重渲染） | Stage 8 步骤 5 全套终检（重编译、目视、篇幅与零改动只读终检） | 若清理波及正文内容/数字/引文退 `7→8`；波及结论/证据口径退 `6→7→8` |
+
+### 3.3 需求变更与版本追踪
+
+1. **只追加版本**。Stage 0 冻结原始要求及可回查的依据，逐项保留原话和验收口径，登记只读快照的 SHA-256。每次变更记入 `requirements/vN.json`，记录前版摘要、时间、来源定位、受影响 ID、旧值与新值、原因及失效范围。未涉及的有效条目继续适用。用户明确修改自己的要求或官方依据变更后才可调整对应硬要求。不得以改动后的配置、哈希或投票证明变更获准。
+2. **处理冲突**。先尝试兼顾硬要求并调整默认项或偏好。若确实无法兼顾，列出冲突 ID、差额、备选方案和影响，按 §5.3 仅暂停待裁决部分。不得将用户偏好升级为期刊规定，也不得把未核实的推测记作用户要求。
+3. **按影响失效**。每版记录主源 → 衍生文件 → 审查与交付清单的依赖。变更前核对第二节哈希，变更后将受影响的产物、检查与审稿结论标为 `Invalidated`，追溯 §3.2 最早入口。复验后才可更新绑定。原版及失败证据保留，严禁把旧票移给新文件。
+
+### 3.4 论文项目的五项自动化检查
+
+下表 S1–S5 是检查编号。状态文件中 `S2→S1` 等回环仍表示阶段流转。在目标项目的 `scripts/` 下按下表生成并运行适用脚本。已有等效工具可由同名入口调用，保留原实现。续跑、接手外部稿和返修时，在首次使用证据前补齐对应检查。不得虚构历史审批、实验或审查记录。
+
+| 编号与项目入口 | 触发时机 | 输入与最低验收要求 |
+| :--- | :--- | :--- |
+| S1 · `scripts/check_requirements.py` | Stage 0 建档、每次变更、Stage 6 规划、7–8 验收 | 从原始来源和有效变更重建要求，逐项比对现行配置、检查器实际阈值与计数方法。对数值阈值测试边界及两侧样例，终验独立读取交付物实测。未授权修改即 `FAIL`，同时修改规格和脚本也须检出。 |
+| S2 · `scripts/verify_paper_examples.py` | 含算例、反例或可计算关键结论时，Stage 5 建断言，7–8 对照现稿重跑 | 从主文与补充材料独立列出应检项目，按稳定 ID 对照公式、条件、输入、预期、容差和实际执行的断言。条件或参数变化即失效重验，终验重跑全部算例。逐项给出位置、误差和覆盖数。漏项、参数错配、未执行断言或超差均为 `FAIL`。 |
+| S3 · `scripts/verify_references.py` | Stage 1 建库，Stage 7 改稿或换引文，Stage 8 全稿复查 | 以文献标识和引用位置比对前后版本，输出新增、删除、替换、语境变化及待精读项。双向核对正文、补充材料与最终参考文献表（独立于调研库），检查字段、重复、频次、年份分布和有效核验覆盖率。条目及语境均未变才可复用核验记录。来源错配、原文不支持或漏核新增引用均为 `FAIL`。 |
+| S4 · `scripts/verify_cross_format.py` | Stage 0 定基准，7–8 多格式生成、指定对象、审稿和重建时 | 依 [载体手册](domain-and-format-adapters.md) 自动提取内容与编号，逐项映射主源与交付件，核对对象类型、内容差异和受审哈希。单一载体仍须核对受审版本。缺失、未授权差异或过期审稿引用均为 `FAIL`。 |
+| S5 · `scripts/verify_delivery.py` | Stage 5 记录复现依赖，Stage 8 步骤 5 有交付包时 | 以预定交付清单、SHA-256 校验文件和实际成包文件为输入，按 [下册](stages-evidence-to-draft.md) 步骤 5 从空目录解压、验哈希并执行约定的包内复验。修改受检文件的临时副本应当触发失败。 |
+
+每次执行在 `audit/<版本>/` 留存逐项结果，包含输入哈希、检查命令、对象 ID 与位置、预期、实测、差异和证据。脚本只能判定可计算部分，原文立场、证明、数学等价、可编辑性与渲染须由 Agent 另附实读或实测记录。修改检查器后补跑一个应通过和一个应失败的对照，复验受影响项目。
+
+- `PASS` 表示本次范围内证据齐全且符合要求。`FAIL` 表示已发现错配、缺件或违反要求。未执行、无法解析或证据不足标 `UNVERIFIED`。确实不适用标 `N/A` 并说明理由。
+- 预检只判当前步骤，不能预填终验结果。硬要求或适用必检项存在 `FAIL` / `UNVERIFIED` 时，检查入口返回非零，按 §3.2 回流或补核，禁止标记 `FIRST_DRAFT_READY`。可选项和偏好单列未达原因。禁止用空清单、脚本退出码或文件数量代替逐项证据。
 
 ---
 
@@ -320,13 +357,14 @@ RATIONALE: <不超过 3 句的客观理由>
 3. 未获用户容错授权下发生子代理失败/超时；或已获容错授权但当前已无合规可用替代模型、任一非投票执行/评审切片耗尽替换上限（2 次）仍失败，或投票补席后仍低于法定门槛；
 4. 涉及对外投稿提交、删除源数据或公开发布等不可逆操作；
 5. 耗尽工程自愈（3 次）、单条科学回环（2 次）或 Stage 8 模拟审稿（2 轮）预算仍无解，或在 Stage 5 发现不可消除的源数据硬伤。
+6. 经尝试仍无法兼顾的硬要求或缺少决定验收结论的用户信息，按 §3.3 仅暂停受影响步骤，独立工作继续。
 
 **暂停时必须落盘并向用户交付的阻塞诊断报告模板**：
 
 ```markdown
 ## PIPELINE PAUSED — 阻塞诊断报告
 - **当前阶段与已通过最近阶段**：<Current Stage> / <Last Passed Stage>
-- **触发的硬边界类别**：<上述 1–5 之一>
+- **触发的硬边界类别**：<上述 0–6 之一>
 - **具体阻塞事实**：<精确文件路径、错误日志、原失败模型与原因，或缺失批件名称>
 - **已完成并落盘的产物**：<列出路径与 SHA-256，确认状态已写入 PIPELINE_STATE.md>
 - **解除阻塞所需的最小用户输入**：<给出 1–3 个明确可执行选项；解除后从何阶段无缝续跑>
