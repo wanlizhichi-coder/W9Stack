@@ -45,19 +45,12 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 | `/w9-rsync-simple` | 以 rsync 般的简洁标准审视与打磨软件：目的简单、架构简单、设计简单、实现简单、用户用起来也简单 |
 | `/w9-product-craft` | **自动触发**（亦可手动调用）：面向用户界面、交互流程、产品文案、Demo 与 Onboarding 的视觉去噪、渐进交互、人话文案与产品哲学准则 |
 
-### 3. 双主线场景剧本（`skills/w9-mode/playbooks/`，10 套）
+### 3. 双主线场景剧本（`skills/w9-mode/playbooks/`，3 套）
 
 | 分类 | Playbook | 核心闭环 |
 | :--- | :--- | :--- |
-| **跨领域** | `alignment-delivery` | 项目/论文/方案深度体检或高杠杆改造 → 联动 `/w9-better-100x` 四维许愿透镜诊断、99.9% 对齐或纯诊断体检与弹性多子代理交付 |
-| **跨领域** | `swarm-orchestration` | 复杂跨模块/多维度任务 → 联动 `/w9-swarm` 弹性调度不限个数合规子代理并发推进与主线程实测集成 |
-| **研发主线** | `feature` | 新功能开发 → 领域建模 → 原子实现 → 真实验证 |
-| **研发主线** | `bug-fix` | 缺陷治理 → 先复现 → 追根因 → 回归验证 |
 | **研发主线** | `software-testing` | 软件测试循环 → 每轮从预设技能（`/w9-better-100x`、`/w9-state-breaker`、`/w9-rules-to-tests`、`/w9-find-10x`、`/w9-optimize-loading`、`/w9-rsync-simple`）任选其一执行，或选择结束 |
-| **研发主线** | `review-gate` | 高质量/长循环打磨 → 联动 `/w9-multi-agent-review` 选派 3–5 个独立模型盲审推进 |
-| **研发主线** | `loading-cls-audit` | 加载与交互布局偏移治理 → 联动 `/w9-optimize-loading` 慢速连接禁缓存双端排查与根因修复 |
-| **研发主线** | `ui-polish` | 去模板化 UI/UX 精修 → 视觉方向对齐 → 渲染并实看前后截图 |
-| **跨领域** | `auto-bot-design` | 重复工作自动化托管 → 联动 `/w9-autopilot` 访谈设计独立单职责 Bot 与自动巡航 |
+| **研发主线** | `software-uiux` | 去模板化 UI/UX 精修 → 视觉方向对齐 → 渲染并实看前后截图 |
 | **科研主线（唯一）** | `paper-pipeline` | 科研全自动流水线（Stage 0–8 九阶段第一性原理闭环 + 返修回环）：启动盘点 → 前沿侦察 → 假设立项 → 协议冻结 → Kill-Test 探针 → 全量证据独立复核 → 主张账本与大纲 → 图表先行与成文 → 实渲染、3–5 席模拟审稿与零改动封包；配 4 份操作手册（[`skills/w9-mode/references/paper-pipeline/`](skills/w9-mode/references/paper-pipeline/)），兼容三大范式（A/B/C1–C3）与 LaTeX/DOCX/MD 全载体（子代理换模须用户显式授权） |
 
 ### 4. 核心原则库（`skills/w9-mode/principles/`，13 条）

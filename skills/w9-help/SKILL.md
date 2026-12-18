@@ -37,7 +37,7 @@ disable-model-invocation: true
 | 遵循产品视觉、交互、文案与产品哲学准则 | `/w9-product-craft`（自动触发） | 设计/开发/审校界面、交互、文案、Demo 与 Onboarding 时自动生效，亦可手动召唤 |
 | 配置 W9Stack 各角色模型与推理预算 | `/w9-setup` | 写入跨宿主通用的 `~/.agents/w9stack-models.yaml` |
 | 复盘当前会话/历史线程提出 W9Stack 改进建议，或新增组件 | `/w9-evolve [复盘要求或线程 ID]` | 多视角只读挖掘 → 7 条准绳过滤出分级建议表 → 用户勾选拍板 → 落盘校验同步 |
-| 新功能开发 / Bug 根因修复 / UI 精修 / 软件测试循环 | `/w9-mode`（自动路由对应 Playbook） | 详见 `../w9-mode/playbooks/`（测试循环见 `software-testing.md`） |
+| UI 精修 / 软件测试循环 | `/w9-mode`（自动路由对应 Playbook） | 详见 `../w9-mode/playbooks/`（测试循环见 `software-testing.md`） |
 | 科研全流程（Stage 0–8 从启动到可提交初稿 + 返修回环） | `/w9-mode`（唯一科研主干 `paper-pipeline`） | 按第一性原理九阶段推进（先侦察后立项、先协议与 Kill-Test 再全量复核、先证据后大纲、图表先行与实渲染模拟审稿封包），兼容三大范式（A/B/C1–C3）与 LaTeX/DOCX/MD 全载体，配 4 份细则手册（`../w9-mode/references/paper-pipeline/`）；关键分歧经 3–5 席跨厂商投票自主定案（子代理换模须用户显式授权） |
 
 ---

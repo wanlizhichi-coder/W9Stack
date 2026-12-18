@@ -93,52 +93,10 @@
   ],
   "playbooks": [
     {
-      "slug": "alignment-delivery",
-      "track": "cross",
-      "linked_skill": "w9-better-100x",
-      "summary": "跨项目/论文/方案通用：四维许愿透镜诊断发散、深度对齐至 99.9% 把握与高杠杆弹性交付"
-    },
-    {
-      "slug": "feature",
-      "track": "engineering",
-      "linked_skill": null,
-      "summary": "新功能开发：领域建模、原子拆分与端到端实测"
-    },
-    {
-      "slug": "bug-fix",
-      "track": "engineering",
-      "linked_skill": null,
-      "summary": "缺陷治理：先复现、追根因、补防回归测试"
-    },
-    {
-      "slug": "review-gate",
-      "track": "cross",
-      "linked_skill": "w9-multi-agent-review",
-      "summary": "原子单元改动与 3-5 个跨厂商子代理中立盲审全票 PASS 门禁"
-    },
-    {
-      "slug": "loading-cls-audit",
-      "track": "engineering",
-      "linked_skill": "w9-optimize-loading",
-      "summary": "慢速连接禁缓存下双端加载与交互布局偏移排查及根因修复"
-    },
-    {
-      "slug": "ui-polish",
+      "slug": "software-uiux",
       "track": "engineering",
       "linked_skill": null,
       "summary": "UI/UX 去模板化视觉精修、响应式零溢出与前后截图验收"
-    },
-    {
-      "slug": "auto-bot-design",
-      "track": "cross",
-      "linked_skill": "w9-autopilot",
-      "summary": "将重复工作托管为独立单职责自动化 Bot：目标与流程对齐、隐性规则演练、反馈闭环与 T3 定时/Webhook 自动巡航"
-    },
-    {
-      "slug": "swarm-orchestration",
-      "track": "cross",
-      "linked_skill": "w9-swarm",
-      "summary": "复杂任务弹性多子代理并发协同：启动弹窗选协同策略（自动/分治并行/同题赛马）与验收门禁（纯并行/交付门禁·搭配 w9-multi-agent-review），写隔离并发与主线程集成实测"
     },
     {
       "slug": "paper-pipeline",

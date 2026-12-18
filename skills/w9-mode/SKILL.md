@@ -88,14 +88,7 @@ disable-model-invocation: true
 按任务类型匹配下列 Playbook，打开对应的 `playbooks/<slug>.md` 并将其阶段转化为本次任务的执行清单（跳过某一步时明确注明原因）：
 
 ### 软件研发主线
-- **深度对齐与高杠杆交付** → [`playbooks/alignment-delivery.md`](playbooks/alignment-delivery.md)：跨软件项目、学术论文与方案文档通用，结合四维许愿透镜打破局部微调、对齐至 99.9% 或做纯诊断体检（直接联动 `/w9-better-100x`）。
-- **弹性多子代理并发协同** → [`playbooks/swarm-orchestration.md`](playbooks/swarm-orchestration.md)：任务跨模块、需广度尽调或适合多路并发加速时，由主线程按复杂度主动调度不限个数合规子代理协同推进（直接联动 `/w9-swarm`）。
-- **新功能开发** → [`playbooks/feature.md`](playbooks/feature.md)：新增业务能力、接口、页面或模块。
-- **缺陷定位与根因修复** → [`playbooks/bug-fix.md`](playbooks/bug-fix.md)：报错、回归、异常状态或边界 bug 修复。
-- **多子代理会审渐进式迭代** → [`playbooks/review-gate.md`](playbooks/review-gate.md)：要求高可信门禁、逐项打磨、多轮连续优化，按情况选派 3–5 席跨厂商盲审（直接联动 `/w9-multi-agent-review`）。
-- **加载过程与 CLS 抖动治理** → [`playbooks/loading-cls-audit.md`](playbooks/loading-cls-audit.md)：慢网冷启动布局偏移、骨架屏、字体跳动与交互抖动排查（直接联动 `/w9-optimize-loading`）。
-- **UI / UX 视觉精修与盲评** → [`playbooks/ui-polish.md`](playbooks/ui-polish.md)：去模板化页面改版、响应式/平板适配、前后截图对比验收。
-- **单职责自动化 Bot 设计与托管** → [`playbooks/auto-bot-design.md`](playbooks/auto-bot-design.md)：把重复工作托管为独立单职责 Bot，打通目标流程对齐、隐性规则、反馈闭环与 T3 定时/Webhook 自动巡航（直接联动 `/w9-autopilot`）。
+- **UI / UX 视觉精修与盲评** → [`playbooks/software-uiux.md`](playbooks/software-uiux.md)：去模板化页面改版、响应式/平板适配、前后截图对比验收。
 - **软件测试循环** → [`playbooks/software-testing.md`](playbooks/software-testing.md)：软件测试专用菜单循环，每轮让用户从预设测试技能（`/w9-better-100x`、`/w9-state-breaker`、`/w9-rules-to-tests`、`/w9-find-10x`、`/w9-optimize-loading`、`/w9-rsync-simple`）中选一项执行，或选择结束。
 
 ### 科研计算与论文主线（唯一主干）

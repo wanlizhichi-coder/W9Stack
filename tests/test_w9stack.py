@@ -38,7 +38,7 @@ class TestRepositoryInvariants(unittest.TestCase):
         errors, counts = validate.validate_repo(REPO_ROOT)
         self.assertEqual(errors, [], f"Unexpected validation errors: {errors}")
         self.assertGreaterEqual(counts["skills"], 9)
-        self.assertGreaterEqual(counts["playbooks"], 9)
+        self.assertGreaterEqual(counts["playbooks"], 3)
         self.assertGreaterEqual(counts["principles"], 13)
 
     def test_rejects_top_level_principle_skill(self) -> None:
@@ -128,7 +128,7 @@ class TestRepositoryInvariants(unittest.TestCase):
     def test_rejects_unknown_principle_reference_and_missing_role(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             sb = clone_repo_to_sandbox(Path(tmp) / "repo")
-            pb = sb / "skills" / "w9-mode" / "playbooks" / "bug-fix.md"
+            pb = sb / "skills" / "w9-mode" / "playbooks" / "paper-pipeline.md"
             pb.write_text(
                 pb.read_text(encoding="utf-8").replace("`fix-root-causes`", "`nonexistent-principle`"),
                 encoding="utf-8",
@@ -303,10 +303,10 @@ class TestRepositoryInvariants(unittest.TestCase):
         for line in expected_lines:
             self.assertIn(line, pc_text)
 
-        ui_pb = (REPO_ROOT / "skills" / "w9-mode" / "playbooks" / "ui-polish.md").read_text(encoding="utf-8")
-        feat_pb = (REPO_ROOT / "skills" / "w9-mode" / "playbooks" / "feature.md").read_text(encoding="utf-8")
+        ui_pb = (REPO_ROOT / "skills" / "w9-mode" / "playbooks" / "software-uiux.md").read_text(encoding="utf-8")
+        mode_skill = (REPO_ROOT / "skills" / "w9-mode" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("../../w9-product-craft/SKILL.md", ui_pb)
-        self.assertIn("../../w9-product-craft/SKILL.md", feat_pb)
+        self.assertIn("../w9-product-craft/SKILL.md", mode_skill)
 
         with tempfile.TemporaryDirectory() as tmp:
             sb = clone_repo_to_sandbox(Path(tmp) / "repo")
