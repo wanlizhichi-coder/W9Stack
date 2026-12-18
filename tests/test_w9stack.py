@@ -180,6 +180,156 @@ class TestRepositoryInvariants(unittest.TestCase):
         mode_text = (REPO_ROOT / "skills" / "w9-mode" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("不自动继承换模授权", mode_text)
 
+    def test_multi_agent_review_offers_single_and_multi_line_modes(self) -> None:
+        """Ensure review skill lets the user choose single-line or multi-line (w9-swarm) execution."""
+        text = (REPO_ROOT / "skills" / "w9-multi-agent-review" / "SKILL.md").read_text(encoding="utf-8")
+        frontmatter = text.split("---", 2)[1]
+        self.assertIn("执行模式", text)
+        self.assertIn("单线（默认）", text)
+        self.assertIn("多线（搭配 w9-swarm）", text)
+        self.assertIn("../w9-swarm/SKILL.md", text)
+        self.assertIn("每片独立", text)
+        self.assertIn("主线程", text)
+        self.assertIn("单线", frontmatter)
+        self.assertIn("多线", frontmatter)
+
+    def test_swarm_offers_pure_parallel_and_delivery_review_gate_modes(self) -> None:
+        """Ensure w9-swarm lets the user choose collaboration strategy and delivery review gate."""
+        text = (REPO_ROOT / "skills" / "w9-swarm" / "SKILL.md").read_text(encoding="utf-8")
+        frontmatter = text.split("---", 2)[1]
+        self.assertIn("协同策略", text)
+        self.assertIn("自动判断（默认）", text)
+        self.assertIn("分治并行", text)
+        self.assertIn("同题赛马", text)
+        self.assertIn("验收门禁模式", text)
+        self.assertIn("纯并行（默认）", text)
+        self.assertIn("交付门禁（搭配 w9-multi-agent-review）", text)
+        self.assertIn("../w9-multi-agent-review/SKILL.md", text)
+        self.assertIn("../w9-multi-agent-review/references/prompts.md", text)
+        self.assertIn("不触发", text)
+        self.assertIn("100 项", text)
+        self.assertIn("全票 `PASS`", text)
+        self.assertIn("返工重审 3 次", text)
+        self.assertIn("分治并行", frontmatter)
+        self.assertIn("同题赛马", frontmatter)
+        self.assertIn("纯并行", frontmatter)
+        self.assertIn("交付门禁", frontmatter)
+
+    def test_better_100x_preserves_mode_selection_and_super_prompts(self) -> None:
+        """Ensure w9-better-100x asks 普通模式 vs Super 模式 only for code tasks and keeps all 9 Super prompts verbatim."""
+        text = (REPO_ROOT / "skills" / "w9-better-100x" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("普通模式", text)
+        self.assertIn("Super 模式", text)
+        self.assertIn("代码/软件任务", text)
+        self.assertIn("非代码任务", text)
+        expected_super_items = [
+            "1. 软件速度提升 100 倍",
+            "2. 内存占用减少 100 倍",
+            "3. 存储占用减少 100 倍",
+            "4. 性能提升 100 倍",
+            "5. 质量提升 100 倍",
+            "6. 漏洞减少 100 倍",
+            "7. 隐式边界清晰度提升 100 倍",
+            "8. 代码量减少 100 倍",
+            "9. 用户满意度提升 100 倍",
+        ]
+        for item in expected_super_items:
+            self.assertIn(item, text)
+
+    def test_paper_pipeline_peer_benchmarking_invariants(self) -> None:
+        """Ensure peer-anchored benchmarking is optional, non-gating, blind, and safely bounded."""
+        pp_dir = REPO_ROOT / "skills" / "w9-mode"
+        playbook = (pp_dir / "playbooks" / "paper-pipeline.md").read_text(encoding="utf-8")
+        s14 = (pp_dir / "references" / "paper-pipeline" / "stages-discovery-to-pilot.md").read_text(encoding="utf-8")
+        s58 = (pp_dir / "references" / "paper-pipeline" / "stages-evidence-to-draft.md").read_text(encoding="utf-8")
+        adapters = (pp_dir / "references" / "paper-pipeline" / "domain-and-format-adapters.md").read_text(encoding="utf-8")
+
+        self.assertIn("目标期刊同行对标与竞争力评估", playbook)
+        self.assertIn("目标期刊同行对标池", s14)
+        self.assertIn("peer_benchmark_pool_status", s14)
+        self.assertIn("peer_benchmark_gap_notes", s58)
+
+        for phrase in [
+            "先盲审、后揭晓对标",
+            "匿名混排盲审",
+            "六维独立排名",
+            "A/B 双向换位对决",
+            "对标结果不计入盲审投票",
+            "不因概率或排名偏低自动增加整改轮次",
+            "仅经核实的具体缺陷触发阶段回退",
+            "无合适参考论文时直接跳过，不降验收标准",
+            "未公开稿件严控外发范围",
+            "我们的论文在目标期刊同类论文中处于什么水平？",
+            "哪些方面已经超过已发表论文？",
+            "哪些方面明显落后？",
+            "最可能导致拒稿的三个问题是什么？",
+            "优先做哪三项改进，最有可能提高论文竞争力？",
+        ]:
+            self.assertIn(phrase, s58)
+
+        self.assertIn("p-accept", adapters)
+        self.assertIn("目标期刊同行对标与竞争力评估", adapters)
+
+    def test_auto_invoke_skill_contract_and_product_craft_verbatim(self) -> None:
+        """Ensure auto_invoke skills are strictly validated and w9-product-craft preserves all 22 rules verbatim."""
+        pc_text = (REPO_ROOT / "skills" / "w9-product-craft" / "SKILL.md").read_text(encoding="utf-8")
+        frontmatter = pc_text.split("---", 2)[1]
+        self.assertNotIn("disable-model-invocation", frontmatter)
+
+        expected_lines = [
+            "禁止无意义的装饰性小字。",
+            "禁止无意义的解释性文案。",
+            "禁止在功能界面随意添加 Slogan。",
+            "禁止把页面塞得太满。",
+            "禁止过度卡片化、容器套容器。",
+            "颜色、阴影、渐变都要有存在的理由。",
+            "允许高信息密度，但必须有清晰的视觉层级。",
+            "复杂度留在底层，用户界面尽可能简单。",
+            "动画从哪里进、从哪里出，都要有空间连续性。",
+            "用户操作后必须立即获得反馈。",
+            "二级功能按需展开，避免一次性全部展示。",
+            "日常操作保持克制，关键时刻可以有仪式感。",
+            "说人话，一句话只表达一个意思。",
+            "禁止 PRD 腔、工程师腔、咨询报告腔。",
+            "不向普通用户解释内部架构和技术实现。",
+            "能删掉 30% 的文案，就继续删。",
+            "用户要的是结果，后台处理尽量无感。",
+            "功能可用只是基本要求。",
+            "所有 Demo 尽可能使用真实产品交互。",
+            "即使用户一辈子只看一次的 Onboarding，也值得打磨四五个版本。",
+            "整个产品必须拥有统一的设计语言。",
+            "AI 负责实现，产品判断和审美决策由人主导。",
+        ]
+        for line in expected_lines:
+            self.assertIn(line, pc_text)
+
+        ui_pb = (REPO_ROOT / "skills" / "w9-mode" / "playbooks" / "ui-polish.md").read_text(encoding="utf-8")
+        feat_pb = (REPO_ROOT / "skills" / "w9-mode" / "playbooks" / "feature.md").read_text(encoding="utf-8")
+        self.assertIn("../../w9-product-craft/SKILL.md", ui_pb)
+        self.assertIn("../../w9-product-craft/SKILL.md", feat_pb)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sb = clone_repo_to_sandbox(Path(tmp) / "repo")
+            # 1. auto_invoke=true skill with disable-model-invocation: true is rejected
+            pc_sb = sb / "skills" / "w9-product-craft" / "SKILL.md"
+            pc_orig = pc_sb.read_text(encoding="utf-8")
+            pc_sb.write_text(
+                pc_orig.replace("\n---\n", "\ndisable-model-invocation: true\n---\n", 1),
+                encoding="utf-8",
+            )
+            errors, _ = validate.validate_repo(sb)
+            self.assertTrue(any("auto_invoke=true" in e for e in errors), errors)
+
+            # 2. Manual skill omitting disable-model-invocation is still rejected
+            pc_sb.write_text(pc_orig, encoding="utf-8")
+            help_sb = sb / "skills" / "w9-help" / "SKILL.md"
+            help_sb.write_text(
+                help_sb.read_text(encoding="utf-8").replace("disable-model-invocation: true\n", ""),
+                encoding="utf-8",
+            )
+            errors2, _ = validate.validate_repo(sb)
+            self.assertTrue(any("w9-help/SKILL.md: must set disable-model-invocation: true" in e for e in errors2), errors2)
+
     def test_tests_do_not_create_tempdir_in_repo_root(self) -> None:
         """Ensure test isolation: never allocate TemporaryDirectory directly inside REPO_ROOT."""
         forbidden = re.compile(r"TemporaryDirectory\([^)]*dir\s*=\s*REPO_ROOT")

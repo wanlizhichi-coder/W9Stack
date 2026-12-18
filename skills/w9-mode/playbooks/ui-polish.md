@@ -2,6 +2,7 @@
 
 - **主线**：软件研发（前端视觉与交互）
 - **适用场景**：页面去 AI 模板化改版、信息层级重组、深浅主题与色盲友好调色、桌面/平板/移动端零横向滚动适配。
+- **直接联动**：产品视觉、交互、文案与哲学底线联动 [`../../w9-product-craft/SKILL.md`](../../w9-product-craft/SKILL.md)
 - **可选联动**：设计审美与对比探索可联动共生技能 `impeccable` / `oil-ui`；高严苛多轮打磨可衔接 `review-gate`。
 - **必读原则**：`investigate-before-asking`、`high-leverage-restraint`、`prove-it-works`、`guard-context-and-boundaries`
 

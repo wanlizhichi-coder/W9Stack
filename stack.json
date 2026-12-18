@@ -33,19 +33,19 @@
       "name": "w9-better-100x",
       "category": "domain",
       "track": "cross",
-      "summary": "跨项目、论文与方案通用：结合四维许愿杠杆透镜自主尽调，提问对齐至99.9%把握，弹性调度不限个数合规子代理高杠杆交付或纯诊断。"
+      "summary": "跨项目、论文与方案通用：代码任务启动必选普通/Super双模式（Super叠加9项100x目标），非代码任务直走四维透镜，自主尽调对齐99.9%并弹性调度不限个数合规子代理。"
     },
     {
       "name": "w9-multi-agent-review",
       "category": "domain",
       "track": "cross",
-      "summary": "启用通用多子代理会审迭代流程：按用户输入拆分单元小改动，启动弹窗选自动提交合并或人工终审，每轮按情况选派3-5个独立模型全票盲审，未指明停止条件时默认至少完成100项通过优化。"
+      "summary": "启用通用多子代理会审迭代流程：启动弹窗选单线串行或多线（搭配 w9-swarm 并行切片）与提交策略；每轮按情况选派3-5个独立模型全票盲审，未指明停止条件时默认至少完成100项通过优化。"
     },
     {
       "name": "w9-optimize-loading",
       "category": "domain",
       "track": "engineering",
-      "summary": "在慢网（Slow 3G）禁缓存与移动/桌面双端视口下审计加载与交互期布局偏移（CLS/抖动），先录修复前视频，再根因修复并同条件复测验证。"
+      "summary": "在慢速连接和禁用缓存的移动与桌面端宽度下检查每个页面及主要交互流程的布局偏移，并修复根本原因。"
     },
     {
       "name": "w9-autopilot",
@@ -57,7 +57,38 @@
       "name": "w9-swarm",
       "category": "domain",
       "track": "cross",
-      "summary": "主线程根据任务复杂度主动弹性调度不限个数的子代理（禁 fable 5.2），通过并行拆解、写隔离与跨厂商协同以最高效方式完成任务。"
+      "summary": "主线程按复杂度弹性调度不限个数子代理（禁 fable 5.2），启动弹窗选协同策略（自动/分治并行/同题赛马）与验收门禁（纯并行/交付门禁·搭配 w9-multi-agent-review），写隔离并发与主线程集成实测。"
+    },
+    {
+      "name": "w9-state-breaker",
+      "category": "domain",
+      "track": "engineering",
+      "summary": "找出应用中所有隐式状态机，构建并持续强化路径击穿检查器循环修 bug，在不破坏功能前提下同步提升 UX/DX/AX，每轮先同步 main 直至零问题。"
+    },
+    {
+      "name": "w9-rules-to-tests",
+      "category": "domain",
+      "track": "engineering",
+      "summary": "审计并精简仓库中面向智能体的文本，用代码、类型、lint 规则和测试替代可强制执行的指令，通过盲法消融评估决定保留哪些文本。"
+    },
+    {
+      "name": "w9-find-10x",
+      "category": "domain",
+      "track": "cross",
+      "summary": "根据当前项目列出可提升的方向，按用户选择寻找 10 倍提升的机会。"
+    },
+    {
+      "name": "w9-rsync-simple",
+      "category": "domain",
+      "track": "engineering",
+      "summary": "以 rsync 般的简洁标准审视与打磨软件：目的简单、架构简单、设计简单、实现简单、用户用起来也简单。"
+    },
+    {
+      "name": "w9-product-craft",
+      "category": "domain",
+      "track": "engineering",
+      "auto_invoke": true,
+      "summary": "面向用户界面、交互流程、产品文案、Demo 与 Onboarding 的设计、开发与审校准则：视觉去噪与层级、复杂度下沉与即时反馈、极简人话文案，人主导审美决策；纯后端或无界面任务不触发。"
     }
   ],
   "playbooks": [
@@ -89,7 +120,7 @@
       "slug": "loading-cls-audit",
       "track": "engineering",
       "linked_skill": "w9-optimize-loading",
-      "summary": "Slow 3G 禁缓存双端 CLS 与交互抖动先录屏后根因修复闭环"
+      "summary": "慢速连接禁缓存下双端加载与交互布局偏移排查及根因修复"
     },
     {
       "slug": "ui-polish",
@@ -107,13 +138,19 @@
       "slug": "swarm-orchestration",
       "track": "cross",
       "linked_skill": "w9-swarm",
-      "summary": "复杂任务弹性多子代理并发协同：按复杂度动态派发不限个数合规子代理、写隔离防冲突与主线程集成实测"
+      "summary": "复杂任务弹性多子代理并发协同：启动弹窗选协同策略（自动/分治并行/同题赛马）与验收门禁（纯并行/交付门禁·搭配 w9-multi-agent-review），写隔离并发与主线程集成实测"
     },
     {
       "slug": "paper-pipeline",
       "track": "research",
       "linked_skill": null,
       "summary": "科研全自动唯一主干（Stage 0–8 九阶段第一性原理闭环 + 返修回环）：先侦察后立项、先协议与 Kill-Test 探针止损再全量复核、先证据账本再大纲、图表先行与实渲染模拟审稿封包，兼容三大范式与全载体并配 4 份细则手册（子代理换模须用户显式授权）"
+    },
+    {
+      "slug": "software-testing",
+      "track": "engineering",
+      "linked_skill": null,
+      "summary": "软件测试循环入口：每轮让用户从预设测试技能列表（/w9-better-100x、/w9-state-breaker、/w9-rules-to-tests、/w9-find-10x、/w9-optimize-loading、/w9-rsync-simple）中任选其一执行，或选择结束"
     }
   ],
   "principles": [

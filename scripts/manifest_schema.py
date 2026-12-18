@@ -41,6 +41,7 @@ class SkillEntry:
     category: SkillCategory
     track: Track
     summary: str
+    auto_invoke: bool = False
 
 
 @dataclass(frozen=True)
@@ -137,7 +138,13 @@ def parse_manifest_data(raw: Any) -> tuple[StackManifest | None, list[str]]:
                 errors.append(f"{ctx}: summary must be single-line")
             if len(summary) > MAX_SKILL_DESCRIPTION_CHARS:
                 errors.append(f"{ctx}: summary exceeds {MAX_SKILL_DESCRIPTION_CHARS} chars ({len(summary)})")
-        skills.append(SkillEntry(sname, category, track, summary))  # type: ignore[arg-type]
+        raw_auto = item.get("auto_invoke", False)
+        if not isinstance(raw_auto, bool):
+            errors.append(f"{ctx}: field 'auto_invoke' must be a boolean")
+            auto_invoke = False
+        else:
+            auto_invoke = raw_auto
+        skills.append(SkillEntry(sname, category, track, summary, auto_invoke=auto_invoke))  # type: ignore[arg-type]
 
     if mode_skill and mode_skill not in seen_skills:
         errors.append(f"stack.json: mode_skill {mode_skill!r} is not declared in skills[]")

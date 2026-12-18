@@ -17,12 +17,12 @@ disable-model-invocation: true
 命中下列条件时直接按指针执行，不得口头略过：
 
 - **开工首条响应** → 先自主查证仓库与上下文可确认的事实，再向用户简要复述目标、问题边界与最小闭环方案；严禁询问能直接从代码、配置或日志查到的事实。
-- **目标模糊、高风险取舍、需对项目/论文/方案做四维极致审视或验收标准未定** → 遵循 `../w9-better-100x/SKILL.md`（结合四维许愿杠杆透镜自主尽调，支持完整 99.9% 对齐交付或纯诊断/单维点菜，并按复杂度弹性调度不限个数合规子代理协同）。若问题属于“跑一下就能观测的客观事实”，自己先验证而非丢给用户猜。
-- **任务跨模块、探索面广或适合多路并行加速** → 路由至 `../w9-swarm/SKILL.md`（主线程按复杂度主动调度不限个数子代理，契约先行、写隔离并发与主线程集成实测；模型红线遵循 `references/model-routing.md`）。
+- **目标模糊、高风险取舍、需对项目/论文/方案做四维极致审视或验收标准未定** → 遵循 `../w9-better-100x/SKILL.md`（代码任务启动必选普通/Super 双模式：四维许愿透镜或叠加 9 项 100x 目标，非代码任务直走普通模式；支持完整 99.9% 对齐交付或纯诊断/单维点菜，并按复杂度弹性调度不限个数合规子代理协同）。若问题属于“跑一下就能观测的客观事实”，自己先验证而非丢给用户猜。
+- **任务跨模块、探索面广或适合多路并行加速** → 路由至 `../w9-swarm/SKILL.md`（弹窗选协同策略「自动/分治并行/同题赛马」与验收门禁「纯并行/交付门禁·搭配 `w9-multi-agent-review` 3–5 席全票盲审」，按复杂度主动调度不限个数子代理，契约先行、写隔离并发与主线程集成实测；模型红线遵循 `references/model-routing.md`）。
 - **需要高可信逐项门禁或长循环精细打磨** → 路由至 `../w9-multi-agent-review/SKILL.md`（弹窗定提交策略 → 原子单元改动 → 基线快照 → 按情况选派 3–5 个跨厂商独立模型中立盲审全票 `PASS`）。
-- **涉及前端加载抖动、CLS 或弱网体验治理** → 路由至 `../w9-optimize-loading/SKILL.md`（Slow 3G 禁缓存 + 移动 `390×844` / 桌面 `1440×900` + 修复前录屏 + 根因治理 + 同条件复测）。
+- **涉及前端加载抖动、CLS 或弱网体验治理** → 路由至 `../w9-optimize-loading/SKILL.md`（慢速连接禁缓存 + 移动/桌面宽度 + 加载与交互布局偏移排查及根因修复）。
 - **涉及重复工作托管、设计单职责自动化 Bot 或配置自动巡航 Routine** → 路由至 `../w9-autopilot/SKILL.md`（Goal vs. Process 访谈 → 隐性规则演练 → 反馈闭环 → 独立 Project 落盘与试跑 → 定时/Webhook 托管）。
-- **涉及 UI、图表或视觉交付** → 优先使用当前宿主内置浏览器渲染并**实际查看截图**后才算完成；严禁只看代码或编译通过即宣称视觉达标。
+- **涉及 UI、图表或视觉交付** → 产品界面、交互、文案、Demo 与 Onboarding 遵循 `../w9-product-craft/SKILL.md`；优先使用当前宿主内置浏览器渲染并**实际查看截图**后才算完成；严禁只看代码或编译通过即宣称视觉达标。
 - **涉及科研课题、文献调研、实验复现、论文写作或期刊返修** → 统一路由至唯一科研主干 `playbooks/paper-pipeline.md`（Stage 0–8 第一性原理闭环 + 返修回环，配套 4 份操作手册位于 `references/paper-pipeline/`；关键分歧经 3–5 席跨厂商投票定案，不内置换模授权），强制遵守 `principles/evidence-boundary.md` 与 `principles/clean-replay-reproducibility.md`，绝不将模拟/smoke 结果混同为真实实测，严禁捏造数字或文献。
 - **需要多模型子代理、盲审或方案投票** → 先读取 `references/model-routing.md` 与 `~/.agents/w9stack-models.yaml`（如存在）；**严禁任何子代理使用 `fable 5.2`（`claude-fable-5-2`）**。
 - **重复踩坑、会话复盘或沉淀新工作流** → 任务结束后通过 `../w9-evolve/SKILL.md` 从当前会话（或指定线程）多视角挖掘问题、产出分级改进建议，经用户拍板后固化进结构（脚本、现有组件、原则、剧本或技能），不靠重复口头叮嘱。
@@ -96,6 +96,7 @@ disable-model-invocation: true
 - **加载过程与 CLS 抖动治理** → [`playbooks/loading-cls-audit.md`](playbooks/loading-cls-audit.md)：慢网冷启动布局偏移、骨架屏、字体跳动与交互抖动排查（直接联动 `/w9-optimize-loading`）。
 - **UI / UX 视觉精修与盲评** → [`playbooks/ui-polish.md`](playbooks/ui-polish.md)：去模板化页面改版、响应式/平板适配、前后截图对比验收。
 - **单职责自动化 Bot 设计与托管** → [`playbooks/auto-bot-design.md`](playbooks/auto-bot-design.md)：把重复工作托管为独立单职责 Bot，打通目标流程对齐、隐性规则、反馈闭环与 T3 定时/Webhook 自动巡航（直接联动 `/w9-autopilot`）。
+- **软件测试循环** → [`playbooks/software-testing.md`](playbooks/software-testing.md)：软件测试专用菜单循环，每轮让用户从预设测试技能（`/w9-better-100x`、`/w9-state-breaker`、`/w9-rules-to-tests`、`/w9-find-10x`、`/w9-optimize-loading`、`/w9-rsync-simple`）中选一项执行，或选择结束。
 
 ### 科研计算与论文主线（唯一主干）
 - **科研全自动流水线（Stage 0–8 九阶段端到端闭环）** → [`playbooks/paper-pipeline.md`](playbooks/paper-pipeline.md)：按第一性原理贯穿「启动盘点 → 前沿侦察 → 假设立项 → 方案与协议 → 最小探针与 Kill-Test → 全量证据生产与复核 → 主张冻结与叙事蓝图 → 图表先行与成文 → 实渲染、模拟审稿与初稿封包」（含返修回环），配套 4 份按需操作手册位于 `references/paper-pipeline/`（[`automation-protocols.md`](references/paper-pipeline/automation-protocols.md)、[`stages-discovery-to-pilot.md`](references/paper-pipeline/stages-discovery-to-pilot.md)、[`stages-evidence-to-draft.md`](references/paper-pipeline/stages-evidence-to-draft.md)、[`domain-and-format-adapters.md`](references/paper-pipeline/domain-and-format-adapters.md)），兼容三大范式（A/B/C1–C3）与 LaTeX/DOCX/MD 全载体，自动推进并经 3–5 席跨厂商多子代理投票自主决策（子代理换模须遵循用户容错授权边界）。

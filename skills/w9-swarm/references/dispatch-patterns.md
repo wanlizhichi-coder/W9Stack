@@ -11,7 +11,7 @@
 | **广度只读扇出（Read-Only Fan-Out）** | 大仓库架构摸底、多目录日志排查、跨文件引用审计、多文献/多数据核查 | 全部只读零副作用（`isolation: "shared"`） | 单波次并发 N 个只读代理 → 主线程聚合定案 |
 | **契约切片并行写（Disjoint Slice Write）** | 独立模块开发、多页面/多脚本并发实现、互不重叠的测试补齐 | 每个代理严守互不相交的路径白名单（`shared`）或各自 `worktree` | Wave 1 冻结接口契约 → Wave 2 并发写切片 → 主线程集成实测 |
 | **多路工作树隔离攻坚（Worktree Parallel）** | 跨层大重构、并行构建/跑测、多候选方案实测竞赛（Race / Best-of） | 每个代理独立 `isolation: "worktree"` | Wave 1 各路独立实现并实测 → 主线程对比择优合并 |
-| **流水线接力（DAG Multi-Wave）** | 端到端复杂工程或科研计算任务（调研 → 设计 → 实现 → 交叉盲审） | 只读波次共享，写入波次白名单/worktree 隔离 | Wave 1 尽调 → Wave 2 实现 → Wave 3 独立验证与跨厂商审查 |
+| **流水线接力（DAG Multi-Wave）** | 端到端复杂工程或科研计算任务（调研 → 设计 → 实现 → 交叉盲审） | 只读波次共享，写入波次白名单/worktree 隔离 | Wave 1 尽调 → Wave 2 实现 → 主线程集成实测 →（交付门禁模式下）Wave Final 3–5 席跨厂商盲审 |
 
 ---
 
@@ -94,4 +94,5 @@
 | Wave 2 | W2-A API 契约与服务改造 | `gpt-6.2-astra` (high) | 路径白名单 | DONE | 更新服务层并通过单测（14/14） |
 | Wave 2 | W2-B 页面状态与单测补齐 | 替代模型结果：`claude-sonnet-5-5` (high)（原 `gemini-4-neon` 超时已 `task_cancel`） | 路径白名单 | DONE | 清理脏改动后接力修复竞态并新增回归测试（8/8） |
 | Wave 3 | 主线程集成与全量实测 | 主线程 | 主工作区 | DONE | 全量构建 + 端到端测试 + 截图验收通过 |
+| Wave Final（交付门禁） | 3–5 席跨厂商独立盲审 | `gpt-6.2-astra` / `gemini-4-neon` / `claude-opus-5-5` (high) | 只读共享 | PASS (3/3) | 净增量 diff 与全量实测复核全票 `PASS` |
 ```

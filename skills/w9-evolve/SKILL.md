@@ -77,7 +77,7 @@ disable-model-invocation: true
    - 先给定位与硬性前置条件，再给分阶段可执行动作与明确验收门禁；
    - 写明**反模式（严禁做什么）**与**边界例外**；
    - 引用其他技能或参考手册用相对路径指针，不整段复制粘贴造成双份漂移；
-   - 所有 Skill 强制保留 `disable-model-invocation: true`，`description` 为单行且 `≤ 160` 字符并与 `stack.json` 的 `summary` 完全一致；
+   - 默认 Skill 须保留 `disable-model-invocation: true`（仅当 `stack.json` 显式声明 `auto_invoke: true` 且同步脚本配额已同步更新时允许省略），`description` 为单行且 `≤ 160` 字符并与 `stack.json` 的 `summary` 完全一致；
    - 严禁在任何配置、示例或候选池中违反 `model-routing.md` 模型红线。
 3. **同步关联文档与本机策略清单**：
    - 同步更新 `skills/w9-mode/SKILL.md`（若需路由或索引）、`skills/w9-help/SKILL.md`（若是顶层入口变更）、`stack.json` 与根目录 `README.md`；

@@ -323,7 +323,14 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], dict[str, int
         errors.extend(fm_errors)
         if meta.get("name") != name:
             errors.append(f"skills/{name}/SKILL.md: frontmatter name={meta.get('name')!r} != {name!r}")
-        if meta.get("disable-model-invocation", "").lower() != "true":
+        is_auto = name in manifest_skills and manifest_skills[name].auto_invoke
+        dmi = meta.get("disable-model-invocation", "").lower()
+        if is_auto:
+            if dmi == "true":
+                errors.append(
+                    f"skills/{name}/SKILL.md: stack.json marks auto_invoke=true, so disable-model-invocation must not be true"
+                )
+        elif dmi != "true":
             errors.append(f"skills/{name}/SKILL.md: must set disable-model-invocation: true")
         desc = meta.get("description", "")
         if not desc:

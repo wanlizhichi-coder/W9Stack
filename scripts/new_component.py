@@ -56,11 +56,12 @@ def create_skill(args: argparse.Namespace) -> None:
         raise SystemExit(f"ERROR: {skill_md} already exists.")
 
     skill_dir.mkdir(parents=True, exist_ok=True)
+    auto_invoke = bool(getattr(args, "auto_invoke", False))
+    dmi_line = "" if auto_invoke else "disable-model-invocation: true\n"
     content = f"""---
 name: {args.name}
 description: {json.dumps(args.summary, ensure_ascii=False)}
-disable-model-invocation: true
----
+{dmi_line}---
 
 # {args.name}
 
@@ -83,14 +84,15 @@ disable-model-invocation: true
 - TODO: 补充运行态核验、对比证据与简洁交付格式。
 """
     skill_md.write_text(content, encoding="utf-8")
-    manifest["skills"].append(
-        {
-            "name": args.name,
-            "category": args.category,
-            "track": args.track,
-            "summary": args.summary,
-        }
-    )
+    skill_record: dict[str, object] = {
+        "name": args.name,
+        "category": args.category,
+        "track": args.track,
+        "summary": args.summary,
+    }
+    if auto_invoke:
+        skill_record["auto_invoke"] = True
+    manifest["skills"].append(skill_record)
     save_manifest(manifest)
     print(f"CREATED skill: {skill_md.relative_to(REPO_ROOT)}")
     print("NEXT: edit SKILL.md, update README.md/w9-mode if needed, then run: python3 scripts/validate.py")
@@ -186,6 +188,7 @@ def main() -> int:
     p_skill.add_argument("--summary", required=True, help=f"Single-line description (<={MAX_SKILL_DESCRIPTION_CHARS} chars)")
     p_skill.add_argument("--category", default="domain", choices=list(ALLOWED_SKILL_CATEGORIES))
     p_skill.add_argument("--track", default="cross", choices=list(ALLOWED_TRACKS))
+    p_skill.add_argument("--auto-invoke", action="store_true", help="Allow model auto-invocation (omit disable-model-invocation)")
     p_skill.set_defaults(func=create_skill)
 
     p_pb = sub.add_parser("playbook", help="Create a new playbook under w9-mode")

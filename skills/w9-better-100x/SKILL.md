@@ -1,6 +1,6 @@
 ---
 name: w9-better-100x
-description: "跨项目、论文与方案通用：结合四维许愿杠杆透镜自主尽调，提问对齐至99.9%把握，弹性调度不限个数合规子代理高杠杆交付或纯诊断。"
+description: "跨项目、论文与方案通用：代码任务启动必选普通/Super双模式（Super叠加9项100x目标），非代码任务直走四维透镜，自主尽调对齐99.9%并弹性调度不限个数合规子代理。"
 disable-model-invocation: true
 ---
 
@@ -8,11 +8,25 @@ disable-model-invocation: true
 
 > 我希望你以极致高效的方式完成这项任务，让我在物理上不可能拿不到人类有史以来所能见证的最佳结果。这份产出应该真的是我这辈子见过的最令人惊叹的东西。问我你需要问的所有问题，直到你有99.9%的把握，确信自己掌握了足够的背景信息，能够以最高水平完成这项任务，让我被产出的质量彻底震撼。
 
-1. **先尽调，禁盲问**：动手或发问前先读透上下文可查证的事实，套用四维许愿透镜扫描高杠杆点（可单维点菜；跨领域映射与验收表见 [`references/wishful-lenses.md`](references/wishful-lenses.md)）：
+1. **按任务判定模式（仅代码任务必选）**：先根据具体任务判断是否属于**代码/软件任务**：
+   - **代码/软件任务**：每次启动先使用宿主原生交互提问工具（如 `ask_question` / `AskUserQuestion` / `request_user_input`；无则暂停请用户文字单选），让用户选择本次运行模式：
+     - **普通模式**：沿用下方四维许愿透镜（L1~L4）与标准交付流程。
+     - **Super 模式**：在普通模式全部要求基础上，完整叠加以下提示词（逐项做发散诊断、量化基线并按 P0/P1/P2 收敛落地；核验焦点见 [`references/wishful-lenses.md`](references/wishful-lenses.md)）：
+       1. 软件速度提升 100 倍
+       2. 内存占用减少 100 倍
+       3. 存储占用减少 100 倍
+       4. 性能提升 100 倍
+       5. 质量提升 100 倍
+       6. 漏洞减少 100 倍
+       7. 隐式边界清晰度提升 100 倍
+       8. 代码量减少 100 倍
+       9. 用户满意度提升 100 倍
+   - **非代码任务**（如纯论文写作/返修、方案与文档）：**无需询问普通/Super 模式**，直接按普通模式执行。
+2. **先尽调，禁盲问**：确定模式后，动手或进一步提问前先读透上下文可查证的事实，套用四维许愿透镜扫描高杠杆点（代码任务选 Super 模式时同步扫完上述 9 项 100x 维度；可单维点菜；跨领域映射与验收表见 [`references/wishful-lenses.md`](references/wishful-lenses.md)）：
    - **L1（100x）**：「把这段代码的性能提升 100 倍」
    - **L2（50% 减法）**：「删掉一半代码，同时保留所有功能」
    - **L3（属性测试）**：「把我们修过的每一个 bug 都变成一个属性测试」
    - **L4（证明/反例）**：「找出所有隐式不变量，形式化证明它们，或者找出反例」
    发现去重证伪后分 **P0 致命 / P1 高杠杆立刻做 / P2 长期演进**；若要求纯诊断，到此直接交付报告，**不改文件**。
-2. **高杠杆并发执行**：极简任务直出；复杂任务按复杂度主动派发**不限个数**合规子代理（写隔离遵循 [`../w9-swarm/SKILL.md`](../w9-swarm/SKILL.md)，模型路由禁 `fable 5.2` 遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md)）。先减后加、拒绝无授权推倒重写；科研/论文强制守住 [`../w9-mode/principles/evidence-boundary.md`](../w9-mode/principles/evidence-boundary.md) 与 [`../w9-mode/principles/clean-replay-reproducibility.md`](../w9-mode/principles/clean-replay-reproducibility.md)，绝不造假或夸大。
-3. **实测交付**：主线程亲自集成并按对齐标准真实核验（代码跑测试/benchmark/实看截图；论文跑 `verify`/`clean-replay`/目视渲染；方案核对溯源），简明交付提升、实测结果、改动清单与 P2 建议。
+3. **高杠杆并发执行**：极简任务直出；复杂任务（尤其 Super 模式多维协同）按复杂度主动派发**不限个数**合规子代理（写隔离遵循 [`../w9-swarm/SKILL.md`](../w9-swarm/SKILL.md)，模型路由禁 `fable 5.2` 遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md)）。先减后加、拒绝无授权推倒重写；科研/论文强制守住 [`../w9-mode/principles/evidence-boundary.md`](../w9-mode/principles/evidence-boundary.md) 与 [`../w9-mode/principles/clean-replay-reproducibility.md`](../w9-mode/principles/clean-replay-reproducibility.md)，绝不造假或夸大。
+4. **实测交付**：主线程亲自集成并按对齐标准真实核验（代码跑测试/benchmark/实看截图；论文跑 `verify`/`clean-replay`/目视渲染；方案核对溯源；Super 模式逐项给出 9 维实测前后对比或明确裁决），简明交付提升、实测结果、改动清单与 P2 建议。
