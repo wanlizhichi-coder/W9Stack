@@ -193,6 +193,27 @@ class TestRepositoryInvariants(unittest.TestCase):
         self.assertIn("单线", frontmatter)
         self.assertIn("多线", frontmatter)
 
+    def test_auto_commit_always_triggers_auto_push_without_force(self) -> None:
+        """Ensure every auto-commit path automatically runs git push (without --force) and has no stale no-push rules."""
+        review_text = (REPO_ROOT / "skills" / "w9-multi-agent-review" / "SKILL.md").read_text(encoding="utf-8")
+        prompts_text = (REPO_ROOT / "skills" / "w9-multi-agent-review" / "references" / "prompts.md").read_text(encoding="utf-8")
+        mode_text = (REPO_ROOT / "skills" / "w9-mode" / "SKILL.md").read_text(encoding="utf-8")
+        swarm_text = (REPO_ROOT / "skills" / "w9-swarm" / "SKILL.md").read_text(encoding="utf-8")
+        evolve_text = (REPO_ROOT / "skills" / "w9-evolve" / "SKILL.md").read_text(encoding="utf-8")
+        help_text = (REPO_ROOT / "skills" / "w9-help" / "SKILL.md").read_text(encoding="utf-8")
+
+        self.assertIn("选项 A：自动提交合并并推送", review_text)
+        self.assertIn("自动执行 `git push`", review_text)
+        self.assertIn("严禁 `--force` 强推", review_text)
+        self.assertNotIn("默认不执行 `git push`", review_text)
+        self.assertNotIn("不自动 `git push`", review_text)
+
+        self.assertIn("已自动提交并推送", prompts_text)
+        self.assertIn("自动提交即自动推送", mode_text)
+        self.assertIn("同步自动 `git push`", swarm_text)
+        self.assertIn("同步自动 `git push`", evolve_text)
+        self.assertIn("自动提交合并并推送", help_text)
+
     def test_swarm_offers_pure_parallel_and_delivery_review_gate_modes(self) -> None:
         """Ensure w9-swarm lets the user choose collaboration strategy and delivery review gate."""
         text = (REPO_ROOT / "skills" / "w9-swarm" / "SKILL.md").read_text(encoding="utf-8")
@@ -270,6 +291,60 @@ class TestRepositoryInvariants(unittest.TestCase):
         self.assertIn("p-accept", adapters)
         self.assertIn("目标期刊同行对标与竞争力评估", adapters)
 
+    def test_paper_pipeline_method_code_pruning_and_pilot_triage_invariants(self) -> None:
+        """Ensure ScientistTwo-inspired upgrades keep SSOT, five-paradigm bounds, exposure locks, and defect-fix precedence."""
+        pp_dir = REPO_ROOT / "skills" / "w9-mode"
+        playbook = (pp_dir / "playbooks" / "paper-pipeline.md").read_text(encoding="utf-8")
+        auto = (pp_dir / "references" / "paper-pipeline" / "automation-protocols.md").read_text(encoding="utf-8")
+        s14 = (pp_dir / "references" / "paper-pipeline" / "stages-discovery-to-pilot.md").read_text(encoding="utf-8")
+        s58 = (pp_dir / "references" / "paper-pipeline" / "stages-evidence-to-draft.md").read_text(encoding="utf-8")
+        adapters = (pp_dir / "references" / "paper-pipeline" / "domain-and-format-adapters.md").read_text(encoding="utf-8")
+
+        # P1: Method <-> Execution consistency audit (no S6 drift; Stage 5 + Stage 7 E + Stage 8 + mismatch routing)
+        self.assertIn("方法/公式/操作化 ↔ Stage 5 冻结执行产物", playbook)
+        self.assertIn("方法↔实现前置一致性核验", s58)
+        self.assertIn("## E. 方法/公式/操作化 ↔ Stage 5 冻结执行产物一致性核验", s58)
+        self.assertIn("method_execution_mismatch_count", s58)
+        self.assertIn("不新增 S6", s58)
+        self.assertIn("严禁为对齐旧结果倒改正文", s58)
+        self.assertNotIn("scripts/verify_method_code.py", auto)
+
+        # P2: Dual-gate pruning & unconditional defect-fix supersession (Paradigm A scoped; no rollback of leak/bug fixes)
+        for phrase in [
+            "合格在位者定义",
+            "剪枝简化门",
+            "新增复杂度 / 方法迭代门",
+            "缺陷修复硬豁免",
+            "无论指标升降一律无条件取代并作废旧结果",
+        ]:
+            self.assertIn(phrase, s14)
+        self.assertIn("Stage 5 负向消融处置", s58)
+        self.assertIn("方法调整的覆盖/回滚判据与缺陷修复硬豁免", s58)
+        self.assertIn("严禁回滚", s58)
+
+        # P3: Stage 4 Good / Engineer / Bad triage with hard whitelist/blacklist and anti-nesting caps
+        self.assertIn("stage4_engineer_rounds", auto)
+        self.assertIn("current_protocol_vK: 0/2", auto)
+        self.assertIn("cumulative_charter_vJ: 0/3", auto)
+        self.assertIn("global_project_total: 0/4", auto)
+        for phrase in [
+            "探针三档分流（`Good / Engineer / Bad`）",
+            "硬白名单",
+            "硬黑名单",
+            "pilot_triage:",
+            "Stage 4 Engineer 工程修调留痕表",
+            "v<K>_r0/",
+        ]:
+            self.assertIn(phrase, s14)
+
+        # Five-paradigm boundary table in domain-and-format-adapters.md
+        for phrase in [
+            "方法执行一致性、双门取舍与 Stage 4 `Engineer` 修调的范式边界",
+            "仅继承缺陷修复豁免",
+            "不适用（`N/A`）",
+        ]:
+            self.assertIn(phrase, adapters)
+
     def test_auto_invoke_skill_contract_and_product_craft_verbatim(self) -> None:
         """Ensure auto_invoke skills are strictly validated and w9-product-craft preserves all 22 rules verbatim."""
         pc_text = (REPO_ROOT / "skills" / "w9-product-craft" / "SKILL.md").read_text(encoding="utf-8")
@@ -286,6 +361,7 @@ class TestRepositoryInvariants(unittest.TestCase):
             "允许高信息密度，但必须有清晰的视觉层级。",
             "复杂度留在底层，用户界面尽可能简单。",
             "动画从哪里进、从哪里出，都要有空间连续性。",
+            "动画必须可随时中断：中途再次操作时从当前态平滑响应，不跳变、不重播、不靠禁用或延时锁死输入。",
             "用户操作后必须立即获得反馈。",
             "二级功能按需展开，避免一次性全部展示。",
             "日常操作保持克制，关键时刻可以有仪式感。",
@@ -306,7 +382,12 @@ class TestRepositoryInvariants(unittest.TestCase):
         ui_pb = (REPO_ROOT / "skills" / "w9-mode" / "playbooks" / "software-uiux.md").read_text(encoding="utf-8")
         mode_skill = (REPO_ROOT / "skills" / "w9-mode" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("../../w9-product-craft/SKILL.md", ui_pb)
+        self.assertIn("预设 UI/UX 技能清单", ui_pb)
+        self.assertIn("../../w9-interrupt-ui/SKILL.md", ui_pb)
+        self.assertIn("../../w9-optimize-loading/SKILL.md", ui_pb)
+        self.assertIn("「结束」", ui_pb)
         self.assertIn("../w9-product-craft/SKILL.md", mode_skill)
+        self.assertIn("../w9-interrupt-ui/SKILL.md", mode_skill)
 
         with tempfile.TemporaryDirectory() as tmp:
             sb = clone_repo_to_sandbox(Path(tmp) / "repo")
@@ -329,6 +410,39 @@ class TestRepositoryInvariants(unittest.TestCase):
             )
             errors2, _ = validate.validate_repo(sb)
             self.assertTrue(any("w9-help/SKILL.md: must set disable-model-invocation: true" in e for e in errors2), errors2)
+
+    def test_autonomous_subagent_bounds_are_3_to_128(self) -> None:
+        """Ensure autonomous multi-agent counts use 3-128 bounds with no stale 3-5 seat or unlimited drift."""
+        targets = [
+            REPO_ROOT / "stack.json",
+            REPO_ROOT / "README.md",
+            REPO_ROOT / "skills" / "w9-swarm" / "SKILL.md",
+            REPO_ROOT / "skills" / "w9-swarm" / "references" / "dispatch-patterns.md",
+            REPO_ROOT / "skills" / "w9-multi-agent-review" / "SKILL.md",
+            REPO_ROOT / "skills" / "w9-multi-agent-review" / "references" / "prompts.md",
+            REPO_ROOT / "skills" / "w9-better-100x" / "SKILL.md",
+            REPO_ROOT / "skills" / "w9-evolve" / "SKILL.md",
+            REPO_ROOT / "skills" / "w9-evolve" / "references" / "session-audit.md",
+            REPO_ROOT / "skills" / "w9-setup" / "SKILL.md",
+            REPO_ROOT / "skills" / "w9-help" / "SKILL.md",
+            REPO_ROOT / "skills" / "w9-mode" / "SKILL.md",
+            REPO_ROOT / "skills" / "w9-mode" / "references" / "model-routing.md",
+            REPO_ROOT / "skills" / "w9-mode" / "references" / "external-skills-map.md",
+            REPO_ROOT / "skills" / "w9-mode" / "principles" / "wishful-leverage-lenses.md",
+            REPO_ROOT / "skills" / "w9-mode" / "playbooks" / "paper-pipeline.md",
+            REPO_ROOT / "skills" / "w9-mode" / "references" / "paper-pipeline" / "automation-protocols.md",
+            REPO_ROOT / "skills" / "w9-mode" / "references" / "paper-pipeline" / "stages-discovery-to-pilot.md",
+            REPO_ROOT / "skills" / "w9-mode" / "references" / "paper-pipeline" / "stages-evidence-to-draft.md",
+            REPO_ROOT / "skills" / "w9-mode" / "references" / "paper-pipeline" / "domain-and-format-adapters.md",
+        ]
+        stale_re = re.compile(r"3[–-]5\s*(?:席|个(?:独立|跨提供方|跨厂商|并行|轻量))|不限个数|无上限并发|不设上限|不设人数上限")
+        for path in targets:
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("128", text, f"{path.relative_to(REPO_ROOT)} missing 128 upper bound")
+            self.assertIsNone(
+                stale_re.search(text),
+                f"{path.relative_to(REPO_ROOT)} still contains stale subagent count phrase: {stale_re.findall(text)}",
+            )
 
     def test_tests_do_not_create_tempdir_in_repo_root(self) -> None:
         """Ensure test isolation: never allocate TemporaryDirectory directly inside REPO_ROOT."""

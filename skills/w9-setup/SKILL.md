@@ -34,12 +34,12 @@ disable-model-invocation: true
    - `balanced`：常规开发用中等推理档，仅核心盲审与难题升档；
    - `economy`：控制 token 消耗，更多角色走轻量模型或 `inherit-non-fable-5-2`。
 2. **确认角色映射表**（向用户展示预览表格后再确认是否微调）：
-   - `swarm_workers`：`/w9-swarm` 与 `/w9-better-100x` 按复杂度动态调度的不限个数并发子代理（按切片分级 `low`/`high`/`max`）；
+   - `swarm_workers`：`/w9-swarm` 与 `/w9-better-100x` 按复杂度自主调度的 3–128 个（至少 3 个、最多 128 个）并发子代理（按切片分级 `low`/`high`/`max`）；
    - `primary_coding`：常规功能开发、重构与脚本实现；
    - `hardest_tasks`：跨模块架构设计、棘手并发、科研方法学核查与根因攻坚；
    - `research_verify`：科研计算复现核对、统计/不等式验证与证据审计；
-   - `review_panel`：多子代理独立盲审 3–5 席位池（核心 3 席必覆盖 GPT / Gemini / Claude，按需配第 4–5 席互补型号）；
-   - `vote_panel`：互斥方案轻量模型投票 3–5 席位池（跨提供方、低延迟，优先奇数 3/5 席）；
+   - `review_panel`：多子代理独立盲审 3–128 席位池（至少 3 席、最多 128 席，自主判断；核心 3 席必覆盖 GPT / Gemini / Claude，按需扩展第 4–128 席互补型号或独立视角）；
+   - `vote_panel`：互斥方案轻量模型投票 3–128 席位池（至少 3 席、最多 128 席，自主判断；跨提供方、低延迟，优先奇数席）；
    - `fallback_order`：容错替代优先级（默认 `[gemini, claude, gpt]`，且不与其余席位重复）。
 
 > 校验要求：写入配置的所有模型 ID 必须是第 1 步探测确认可用的合规模型（排除 `fable 5.2`，或使用占位别名 `inherit-non-fable-5-2`）。

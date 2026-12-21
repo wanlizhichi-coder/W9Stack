@@ -33,19 +33,25 @@
       "name": "w9-better-100x",
       "category": "domain",
       "track": "cross",
-      "summary": "跨项目、论文与方案通用：代码任务启动必选普通/Super双模式（Super叠加9项100x目标），非代码任务直走四维透镜，自主尽调对齐99.9%并弹性调度不限个数合规子代理。"
+      "summary": "跨项目、论文与方案通用：代码任务启动必选普通/Super双模式（Super叠加9项100x目标），非代码任务直走四维透镜，自主尽调对齐99.9%并按复杂度自主调度3-128个合规子代理。"
     },
     {
       "name": "w9-multi-agent-review",
       "category": "domain",
       "track": "cross",
-      "summary": "启用通用多子代理会审迭代流程：启动弹窗选单线串行或多线（搭配 w9-swarm 并行切片）与提交策略；每轮按情况选派3-5个独立模型全票盲审，未指明停止条件时默认至少完成100项通过优化。"
+      "summary": "启用通用多子代理会审迭代流程：启动弹窗选单线串行或多线（搭配 w9-swarm 并行切片）与提交策略；每轮按情况自主选派3-128个独立模型全票盲审，未指明停止条件时默认至少完成100项通过优化。"
     },
     {
       "name": "w9-optimize-loading",
       "category": "domain",
       "track": "engineering",
       "summary": "在慢速连接和禁用缓存的移动与桌面端宽度下检查每个页面及主要交互流程的布局偏移，并修复根本原因。"
+    },
+    {
+      "name": "w9-interrupt-ui",
+      "category": "domain",
+      "track": "engineering",
+      "summary": "对界面动画与交互组件执行中途打断和快速连点排查，从根因修复跳变、重播、吞点击与退场阻塞问题。"
     },
     {
       "name": "w9-autopilot",
@@ -57,7 +63,7 @@
       "name": "w9-swarm",
       "category": "domain",
       "track": "cross",
-      "summary": "主线程按复杂度弹性调度不限个数子代理（禁 fable 5.2），启动弹窗选协同策略（自动/分治并行/同题赛马）与验收门禁（纯并行/交付门禁·搭配 w9-multi-agent-review），写隔离并发与主线程集成实测。"
+      "summary": "主线程按复杂度自主调度3-128个子代理（至少3个、最多128个，禁 fable 5.2），启动弹窗选协同策略（自动/分治并行/同题赛马）与验收门禁（纯并行/交付门禁·搭配 w9-multi-agent-review），写隔离并发与主线程集成实测。"
     },
     {
       "name": "w9-state-breaker",
@@ -96,7 +102,7 @@
       "slug": "software-uiux",
       "track": "engineering",
       "linked_skill": null,
-      "summary": "UI/UX 去模板化视觉精修、响应式零溢出与前后截图验收"
+      "summary": "UI/UX 精修循环入口：每轮让用户从预设清单（内置 5 步视觉精修、/w9-interrupt-ui、/w9-optimize-loading、oil-ui、/w9-multi-agent-review）任选其一执行，或选择结束"
     },
     {
       "slug": "paper-pipeline",

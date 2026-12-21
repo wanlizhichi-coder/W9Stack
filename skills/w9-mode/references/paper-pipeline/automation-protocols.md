@@ -22,16 +22,16 @@
 ├── 01_landscape_matrix.md             # Stage 1：前沿格局、SOTA 失效边界与结构性 Gap
 ├── refs.bib                           # Stage 1 生成并在 Stage 7 双审计锁定的真实文献库
 ├── 02_hypothesis_charter.md           # Stage 2：版本化选题立项书（主/备选假设与证伪记录）
-├── 03_method_and_protocol.md          # Stage 3：方法设计与冻结协议（含 Protocol Amendment Log）
-├── 04_pilot_killtest_report.md        # Stage 4：最小探针与 Kill-Test 裁决报告
-├── 05_raw_evidence_bundle.md          # Stage 5：全量证据索引、独立复核结果与 SHA-256 清单
+├── 03_method_and_protocol.md          # Stage 3：方法设计与冻结协议（含 Protocol Amendment Log 与模块取舍/回滚记录）
+├── 04_pilot_killtest_report.md        # Stage 4：最小探针与 Kill-Test 裁决报告（含 Engineer 留痕）
+├── 05_raw_evidence_bundle.md          # Stage 5：全量证据索引、独立复核结果、负向消融与 SHA-256 清单
 ├── 06_claim_evidence_ledger.md        # Stage 6：主张 ↔ 证据账本（支撑态 + 四类性质标签）
 ├── 06_paper_blueprint.md              # Stage 6：先证据后大纲、图表蓝图与全局符号/术语表
-├── 07_claim_citation_audit.md         # Stage 7：数字与引文零造假双审计报告
-├── 08_mock_review_and_qa.md           # Stage 8：四维体检、3–5 席模拟审稿与终版只读终检记录
+├── 07_claim_citation_audit.md         # Stage 7：数字、引文与方法执行一致性审计报告
+├── 08_mock_review_and_qa.md           # Stage 8：四维体检、3–128 席模拟审稿与终版只读终检记录
 ├── 08_first_draft.{pdf,docx,md}       # Stage 8：最终交付初稿（按目标载体生成，终检后零改动）
 ├── experiments/
-│   ├── pilot/                         # Stage 4 范式 A 探针/开发折产物（严禁混入正式主证据）
+│   ├── pilot/                         # Stage 4 范式 A 探针/开发折产物（按 v<K>_r0/r1/r2 只追加，严禁覆写前轮或混入主证据）
 │   └── full/                          # Stage 5 范式 A 全量证据（四类物理隔离）
 │       ├── measured/                  # 真实实测主产物
 │       ├── baseline_repro/            # 原始基线复现产物
@@ -154,7 +154,11 @@
 | `V-01` | `Stage 2` | 主课题择优 | `A: ..., B: ..., C: ...` | `3 / 3` | `A:2, B:1, C:0` | `-` | `A` | `none` | `<≤2句摘要>` |
 
 ## 6. Self-Healing, Replacement & Scientific Loop Counters
-- engineering_self_healing: `{ "<error_key>": 0 }`           # 单点上限 3
+- engineering_self_healing: `{ "<error_key>": 0 }`           # 单点上限 3（仅限工程/环境/编译报错未产出有效结果前，与 Stage 4 Engineer 互斥）
+- stage4_engineer_rounds:
+  - current_protocol_vK: 0/2                                 # 同 (charter_version, protocol_version) 上限 2
+  - cumulative_charter_vJ: 0/3                               # 同 charter_version 跨 S4->S3->S4 累计上限 3（回环不重置）
+  - global_project_total: 0/4                                # 全项目绝对上限 4（回环不重置）
 - authorized_slice_replacements: `{ "<slice_id>": 0 }`       # 仅授权容错时启用：执行/评审切片上限 2，投票席位上限 1
 - scientific_loop_edges:
   - `S2->S1`: 0/2
@@ -215,9 +219,9 @@
 | 仅更换非核心引文、增删引用位置或改写引用语境 | **Stage 7** 重核受影响引文 | Stage 7、8 | 若改变查新依据、科学主张或需补证据，按下列对应入口处理 |
 | Stage 1 文献矩阵或核心文献基线实质变更（影响查新格局、SOTA 基线或立项依据，如 `S2→S1` 回环或新增/替换核心对照文献） | **Stage 2**（重新查新评估立项书） | Stage 2、3、4、5、6、7、8 | 路径 2 补齐缺失文献基线时不倒跑 Stage 2 候选投票，仅核验既有 RQ/基线是否撞车或失效；**仅修正 `refs.bib` 中 DOI/卷期页码等纯引文元数据笔误而不影响查新、基线与立项依据的，不触发本行，走下方纯引文笔误 `7→8` 分流** |
 | 变更或新增核心假设 | **Stage 2**（版本化追加立项书，保留原假设与证伪记录） | Stage 3、**Stage 4（必重过）**、Stage 5、Stage 6、Stage 7、Stage 8 | 无论在哪一阶段触发，核心假设变动一律强制重过 Stage 4 |
-| 不动核心假设，但触及数据划分、样本口径、核心方法框架或 Stage 4 通过标准 | **Stage 3**（追加 `Protocol Amendment Log`） | **Stage 4（必重过）**、Stage 5、Stage 6、Stage 7、Stage 8 | 范式 A/C1/C2 复用已检视评估数据时须切入 `Exploratory` 轨；范式 B 沿用 `Deductive` 轨；范式 C3 沿用 `Interpretive` 轨 |
-| 不动核心假设且未触及划分/样本口径/核心方法/Stage 4 标准（如补充亚组、扩展编码维度或额外指标记录） | **Stage 3**（追加 `Protocol Amendment Log`） | Stage 5、Stage 6、Stage 7、Stage 8（Stage 4 保持有效） | **按范式定性**：仅范式 A/C1/C2 复用已检视评估数据时须显式标为 `Exploratory`；范式 B 沿用 `Deductive` 轨；范式 C3 基于既有质性材料的编码本扩展/补充编码沿用 `Interpretive` 轨（绝不误标为 `Exploratory`） |
-| 仅在 Stage 5 补跑或重跑全量证据（不动核心假设与冻结协议，如 Stage 6/8/返修触发的 `5→6→7→8`） | **Stage 5**（产出新证据并过 `verify`/`clean-replay`） | Stage 6、Stage 7、Stage 8 | 必须重新冻结 `06_claim_evidence_ledger.md`、同步更新受影响图表正文与双审计，并重过 Stage 8 |
+| 不动核心假设，但触及数据划分、样本口径、核心方法框架、Stage 4 通过标准，或发生模块回剪/新增贡献模块/审稿方法迭代/实现偏离冻结方法修复 | **Stage 3**（追加 `Protocol Amendment Log` 并升版 `vK→v(K+1)`） | **Stage 4（必重过）**、Stage 5、Stage 6、Stage 7（含方法执行一致性审计）、Stage 8 | 范式 A/C1/C2 复用已检视评估数据时须切入 `Exploratory` 轨（保留 `Confirmatory` 须此前未检视的独立新数据）；范式 B 沿用 `Deductive` 轨；范式 C3 沿用 `Interpretive` 轨；缺陷/泄漏修复无条件取代并作废旧结果；计入既有回环上限 |
+| 不动核心假设且未触及划分/样本口径/核心方法/Stage 4 标准（如补充亚组、扩展编码维度或额外指标记录） | **Stage 3**（追加 `Protocol Amendment Log`） | Stage 5、Stage 6、Stage 7（含方法执行一致性审计）、Stage 8（Stage 4 保持有效） | **按范式定性**：仅范式 A/C1/C2 复用已检视评估数据时须显式标为 `Exploratory`；范式 B 沿用 `Deductive` 轨；范式 C3 基于既有质性材料的编码本扩展/补充编码沿用 `Interpretive` 轨（绝不误标为 `Exploratory`） |
+| 仅在 Stage 5 补跑或重跑全量证据（不动核心假设与冻结协议，如 Stage 6/8/返修触发的 `5→6→7→8` 或修复实现 Bug 重跑） | **Stage 5**（产出新证据并过 `verify`/`clean-replay`） | Stage 6、Stage 7（含方法执行一致性审计）、Stage 8 | 必须重新冻结 `06_claim_evidence_ledger.md`、同步更新受影响图表正文与 `07_claim_citation_audit.md`（含 E 节），并重过 Stage 8；若触及已暴露数据重估按暴露锁更新资格 |
 | Stage 8 或返修中涉及主张收窄、局限降调、性质标签或符号变更 | **Stage 6**（更新账本与符号表） | Stage 7、Stage 8 | 必须走完 `6 → 7 → 8`（重跑双审计与独立盲审） |
 | Stage 8 或返修中仅涉及纯文本、图表版式、数字或引文笔误修正（不改变主张与证据口径） | **Stage 7**（更新正文/图表与双审计） | Stage 8 | 必须走完 `7 → 8` |
 | Stage 8 步骤 5 终检发现纯元数据泄漏或零内容变动版式微调 | **Stage 8 步骤 5**（清理后重编译/重渲染） | Stage 8 步骤 5 全套终检（重编译、目视、篇幅与零改动只读终检） | 若清理波及正文内容/数字/引文退 `7→8`；波及结论/证据口径退 `6→7→8` |
@@ -256,7 +260,7 @@
 
 ### 4.2 席位配置与投票前冻结静态排序键
 
-1. **跨提供方席位**：并行派发 **3–5 个跨提供方独立只读子代理**，必须覆盖 GPT / Gemini / Claude（遵循 [`../model-routing.md`](../model-routing.md)，禁 `fable 5.2`）；**优先奇数 3 席或 5 席**。常规分支使用轻量模型（`low` 档），高风险方向/方法/统计大决策使用高推理模型（`high` 档）。
+1. **跨提供方席位**：按分歧复杂度与风险自主并行派发 **3–128 个（至少 3 席、最多 128 席）跨提供方独立只读子代理**，必须覆盖 GPT / Gemini / Claude（遵循 [`../model-routing.md`](../model-routing.md)，禁 `fable 5.2`）；**优先奇数席**以减少平票。常规分支使用轻量模型（`low` 档），高风险方向/方法/统计大决策使用高推理模型（`high` 档）。
 2. **预冻结唯一静态排序键**：发起投票前，主线程必须按统一客观先验维度 **「可证伪性优先 → 可复现性优先 → 实现/方法低复杂度优先」** 为全部候选赋予唯一且不可更改的静态编号（`A < B < C < ...`），并在发题前先落盘写入 `PIPELINE_STATE.md` 与投票简报。
 
 ### 4.3 中立投票简报模板（发送给每个投票子代理）
@@ -305,7 +309,7 @@ RATIONALE: <不超过 3 句的客观理由>
      - **触发过 2 选 1 决选时**：决选落败者直接作为唯一备选课题；
      - **首轮直接决出主课题时（未进决选）**：剔除主课题后，对剩余全部合格候选按**首轮 `(有效得票数 DESC, 预冻结静态编号 ASC)`** 排序取第 1 名作为唯一备选课题（例如首轮 `A:3, B:1, C:1` → 主课题 `A`，剩余 `B(1), C(1)` 按编号 `B < C` 唯一确定备选 `B`）。
 
-**典型票型确定性示例**：
+**典型票型确定性示例（更大席位数 $N \le 128$ 同理适用）**：
 
 | 场景（有效票型） | $N_{\text{valid}}$ 与过半阈值 | 确定性执行动作 |
 | :--- | :--- | :--- |
@@ -341,7 +345,8 @@ RATIONALE: <不超过 3 句的客观理由>
 
 | 机制 | 预算上限 | 耗尽后的确定性动作 |
 | :--- | :--- | :--- |
-| 同类工程 / 环境 / 编译报错单点自愈 | **3 次 / 错误点** | 停止重复修补，输出根因堆栈与阻塞诊断并暂停上报 |
+| 同类工程 / 环境 / 编译报错单点自愈（未产出有效结果前） | **3 次 / 错误点** | 停止重复修补，输出根因堆栈与阻塞诊断并暂停上报（与 Stage 4 `Engineer` 互斥，禁双向挪用） |
+| Stage 4 `Engineer` 白名单有界工程修调（跑通且 Kill-Test 全过后） | **单协议 2 轮 / 同假设累计 3 轮 / 全局 4 轮** | 回环 `S4→S3→S4` 不重置累计与全局上限；耗尽仍未达标强制转 `Bad`，按 Stage 4 跨厂商投票走 `FAIL_BACKTRACK_S2/S3`（科学回环亦耗尽则按 §5.3 #5 熔断上报） |
 | 单条显式科学回环边（如 `S4→S3→S4`、`S5→S3→S5` 等） | **2 次 / 回环边** | 禁止第 3 次同类回环，落盘现状与反证后熔断上报 |
 | Stage 8 模拟审稿整改闭环 | **2 轮** | 若第 2 轮新席位盲审仍有未清零 Fatal/Major，标记阻塞上报，绝不强行封包 |
 | 单次多子代理投票的决选轮次 | **1 轮** | 决选仍平票则按预冻结编号升序终裁 |

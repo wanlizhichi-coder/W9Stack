@@ -1,6 +1,6 @@
 ---
 name: w9-better-100x
-description: "跨项目、论文与方案通用：代码任务启动必选普通/Super双模式（Super叠加9项100x目标），非代码任务直走四维透镜，自主尽调对齐99.9%并弹性调度不限个数合规子代理。"
+description: "跨项目、论文与方案通用：代码任务启动必选普通/Super双模式（Super叠加9项100x目标），非代码任务直走四维透镜，自主尽调对齐99.9%并按复杂度自主调度3-128个合规子代理。"
 disable-model-invocation: true
 ---
 
@@ -28,5 +28,5 @@ disable-model-invocation: true
    - **L3（属性测试）**：「把我们修过的每一个 bug 都变成一个属性测试」
    - **L4（证明/反例）**：「找出所有隐式不变量，形式化证明它们，或者找出反例」
    发现去重证伪后分 **P0 致命 / P1 高杠杆立刻做 / P2 长期演进**；若要求纯诊断，到此直接交付报告，**不改文件**。
-3. **高杠杆并发执行**：极简任务直出；复杂任务（尤其 Super 模式多维协同）按复杂度主动派发**不限个数**合规子代理（写隔离遵循 [`../w9-swarm/SKILL.md`](../w9-swarm/SKILL.md)，模型路由禁 `fable 5.2` 遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md)）。先减后加、拒绝无授权推倒重写；科研/论文强制守住 [`../w9-mode/principles/evidence-boundary.md`](../w9-mode/principles/evidence-boundary.md) 与 [`../w9-mode/principles/clean-replay-reproducibility.md`](../w9-mode/principles/clean-replay-reproducibility.md)，绝不造假或夸大。
+3. **高杠杆并发执行**：极简任务直出；复杂任务（尤其 Super 模式多维协同）按复杂度自主派发 **3–128 个（至少 3 个、最多 128 个）**合规子代理（写隔离遵循 [`../w9-swarm/SKILL.md`](../w9-swarm/SKILL.md)，模型路由禁 `fable 5.2` 遵循 [`../w9-mode/references/model-routing.md`](../w9-mode/references/model-routing.md)）。先减后加、拒绝无授权推倒重写；科研/论文强制守住 [`../w9-mode/principles/evidence-boundary.md`](../w9-mode/principles/evidence-boundary.md) 与 [`../w9-mode/principles/clean-replay-reproducibility.md`](../w9-mode/principles/clean-replay-reproducibility.md)，绝不造假或夸大。
 4. **实测交付**：主线程亲自集成并按对齐标准真实核验（代码跑测试/benchmark/实看截图；论文跑 `verify`/`clean-replay`/目视渲染；方案核对溯源；Super 模式逐项给出 9 维实测前后对比或明确裁决），简明交付提升、实测结果、改动清单与 P2 建议。
