@@ -363,6 +363,8 @@ class TestRepositoryInvariants(unittest.TestCase):
             "动画从哪里进、从哪里出，都要有空间连续性。",
             "动画必须可随时中断：中途再次操作时从当前态平滑响应，不跳变、不重播、不靠禁用或延时锁死输入。",
             "用户操作后必须立即获得反馈。",
+            "高把握低风险操作可先乐观反馈（Optimistic UI），失败时清晰回滚并保留用户输入。",
+            "顺应人的真实操作习惯留出宽容窗口（Coyote Time），可逆操作优先支持短时撤回而非事后阻断。",
             "二级功能按需展开，避免一次性全部展示。",
             "日常操作保持克制，关键时刻可以有仪式感。",
             "说人话，一句话只表达一个意思。",
@@ -378,6 +380,13 @@ class TestRepositoryInvariants(unittest.TestCase):
         ]
         for line in expected_lines:
             self.assertIn(line, pc_text)
+
+        prove_text = (REPO_ROOT / "skills" / "w9-mode" / "principles" / "prove-it-works.md").read_text(encoding="utf-8")
+        self.assertIn("Vacuously True", prove_text)
+
+        domain_text = (REPO_ROOT / "skills" / "w9-mode" / "principles" / "model-the-domain.md").read_text(encoding="utf-8")
+        for term in ["Liveness", "Deadlock Freedom", "Graceful Degradation", "Linearizability"]:
+            self.assertIn(term, domain_text)
 
         ui_pb = (REPO_ROOT / "skills" / "w9-mode" / "playbooks" / "software-uiux.md").read_text(encoding="utf-8")
         mode_skill = (REPO_ROOT / "skills" / "w9-mode" / "SKILL.md").read_text(encoding="utf-8")
