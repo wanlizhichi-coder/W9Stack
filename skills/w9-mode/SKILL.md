@@ -22,11 +22,12 @@ disable-model-invocation: true
 - **需要高可信逐项门禁或长循环精细打磨** → 路由至 `../w9-multi-agent-review/SKILL.md`（弹窗定提交策略 → 原子单元改动 → 基线快照 → 按情况自主选派 3–128 个跨厂商独立模型中立盲审全票 `PASS`）。
 - **涉及前端加载抖动、CLS 或弱网体验治理** → 路由至 `../w9-optimize-loading/SKILL.md`（慢速连接禁缓存 + 移动/桌面宽度 + 加载与交互布局偏移排查及根因修复）。
 - **涉及前端动画中途打断、快速连点跳变或吞点击治理** → 路由至 `../w9-interrupt-ui/SKILL.md`（中途打断/快速连点排查，从当前态平滑接续、即时切态与根因修复）。
+- **涉及跨端界面生硬跳转、共享元素连续过渡改造** → 路由至 `../w9-motion-continuity/SKILL.md`（先盘点输出 Top 10 清单确认后逐条实施，覆盖 Web/桌面/iOS/Android/鸿蒙/Flutter 官方 API、防重影时序与无障碍自检）。
 - **涉及重复工作托管、设计单职责自动化 Bot 或配置自动巡航 Routine** → 路由至 `../w9-autopilot/SKILL.md`（Goal vs. Process 访谈 → 隐性规则演练 → 反馈闭环 → 独立 Project 落盘与试跑 → 定时/Webhook 托管）。
 - **涉及 UI、图表或视觉交付** → 产品界面、交互、文案、Demo 与 Onboarding 遵循 `../w9-product-craft/SKILL.md`；优先使用当前宿主内置浏览器渲染并**实际查看截图**后才算完成；严禁只看代码或编译通过即宣称视觉达标。
 - **涉及科研课题、文献调研、实验复现、论文写作或期刊返修** → 统一路由至唯一科研主干 `playbooks/paper-pipeline.md`（Stage 0–8 第一性原理闭环 + 返修回环，配套 4 份操作手册位于 `references/paper-pipeline/`；关键分歧经 3–128 席跨厂商投票定案，不内置换模授权），强制遵守 `principles/evidence-boundary.md` 与 `principles/clean-replay-reproducibility.md`，绝不将模拟/smoke 结果混同为真实实测，严禁捏造数字或文献。
 - **需要多模型子代理、盲审或方案投票** → 先读取 `references/model-routing.md` 与 `~/.agents/w9stack-models.yaml`（如存在）；**严禁任何子代理使用 `fable 5.2`（`claude-fable-5-2`）**。
-- **重复踩坑、会话复盘或沉淀新工作流** → 任务结束后通过 `../w9-evolve/SKILL.md` 从当前会话（或指定线程）多视角挖掘问题、产出分级改进建议，经用户拍板后固化进结构（脚本、现有组件、原则、剧本或技能），不靠重复口头叮嘱。
+- **重复踩坑、会话复盘、执行提速或防线沉淀** → 面向当前项目与本机工具链的质量漏点与耗时/返工瓶颈，通过 `../w9-learn/SKILL.md` 按 L0→L4 五层防线漏斗与执行性能双主线审计、审批后以项目入库或本机零污染模式落盘实测；若提炼出跨项目通用方法论需反哺 `W9Stack` 源码本身，则转交 `../w9-evolve/SKILL.md`；若需全量盘点并盲法消融精简存量规则文档库，转交 `../w9-rules-to-tests/SKILL.md`。
 
 ---
 
@@ -90,10 +91,10 @@ disable-model-invocation: true
 按任务类型匹配下列 Playbook，打开对应的 `playbooks/<slug>.md` 并将其阶段转化为本次任务的执行清单（跳过某一步时明确注明原因）：
 
 ### 软件研发主线
-- **UI / UX 精修与专项循环** → [`playbooks/software-uiux.md`](playbooks/software-uiux.md)：UI/UX 专用菜单循环，每轮让用户从预设专项（内置 5 步视觉精修与截图验收、`/w9-interrupt-ui`、`/w9-optimize-loading`、`oil-ui`、`/w9-multi-agent-review`）中选一项执行，或选择结束。
+- **UI / UX 精修与专项循环** → [`playbooks/software-uiux.md`](playbooks/software-uiux.md)：UI/UX 专用菜单循环，每轮让用户从预设专项（内置 5 步视觉精修与截图验收、`/w9-interrupt-ui`、`/w9-motion-continuity`、`/w9-optimize-loading`、`/w9-multi-agent-review`、全套串联打磨）中选一项执行，或选择结束。
 - **软件测试循环** → [`playbooks/software-testing.md`](playbooks/software-testing.md)：软件测试专用菜单循环，每轮让用户从预设测试技能（`/w9-better-100x`、`/w9-state-breaker`、`/w9-rules-to-tests`、`/w9-find-10x`、`/w9-optimize-loading`、`/w9-rsync-simple`）中选一项执行，或选择结束。
 
 ### 科研计算与论文主线（唯一主干）
 - **科研全自动流水线（Stage 0–8 九阶段端到端闭环）** → [`playbooks/paper-pipeline.md`](playbooks/paper-pipeline.md)：按第一性原理贯穿「启动盘点 → 前沿侦察 → 假设立项 → 方案与协议 → 最小探针与 Kill-Test → 全量证据生产与复核 → 主张冻结与叙事蓝图 → 图表先行与成文 → 实渲染、模拟审稿与初稿封包」（含返修回环），配套 4 份按需操作手册位于 `references/paper-pipeline/`（[`automation-protocols.md`](references/paper-pipeline/automation-protocols.md)、[`stages-discovery-to-pilot.md`](references/paper-pipeline/stages-discovery-to-pilot.md)、[`stages-evidence-to-draft.md`](references/paper-pipeline/stages-evidence-to-draft.md)、[`domain-and-format-adapters.md`](references/paper-pipeline/domain-and-format-adapters.md)），兼容三大范式（A/B/C1–C3）与 LaTeX/DOCX/MD 全载体，自动推进并经 3–128 席跨厂商多子代理投票自主决策（子代理换模须遵循用户容错授权边界）。
 
-> 如任务需要借助本机共存的第三方或原版 `pstack` 叶子技能（如 `how`、`why`、`blast-radius`、`impeccable`、`oil-ui`、`scientific-visualization` 等），查阅 [`references/external-skills-map.md`](references/external-skills-map.md)。
+> 如任务需要借助本机共存的第三方或原版 `pstack` 叶子技能（如 `how`、`why`、`blast-radius`、`impeccable`、`scientific-visualization` 等），查阅 [`references/external-skills-map.md`](references/external-skills-map.md)。

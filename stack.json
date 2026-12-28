@@ -24,6 +24,12 @@
       "summary": "交互式配置 W9Stack 各角色模型池与推理预算，严格排除 fable 5.2，生成跨宿主通用的 ~/.agents/w9stack-models.yaml。"
     },
     {
+      "name": "w9-learn",
+      "category": "core",
+      "track": "cross",
+      "summary": "面向业务项目与本机环境（非 W9Stack 源码演进）的会话复盘、性能提速与五层防线沉淀引擎：沿 L0 代码→L1 静态 Lint→L2 回归测试→L3 Hook/包装器→L4 极简 Rule 与执行性能双主线审计，经人工审批按项目入库或本机零污染模式落盘实测。"
+    },
+    {
       "name": "w9-evolve",
       "category": "core",
       "track": "cross",
@@ -52,6 +58,12 @@
       "category": "domain",
       "track": "engineering",
       "summary": "对界面动画与交互组件执行中途打断和快速连点排查，从根因修复跳变、重播、吞点击与退场阻塞问题。"
+    },
+    {
+      "name": "w9-motion-continuity",
+      "category": "domain",
+      "track": "engineering",
+      "summary": "跨端界面连续过渡动画改造专项：扫描现有代码定位生硬跳转点并排序确认，逐条实现共享元素连续过渡、防重影时序、可中断与无障碍自检。"
     },
     {
       "name": "w9-autopilot",
@@ -102,7 +114,7 @@
       "slug": "software-uiux",
       "track": "engineering",
       "linked_skill": null,
-      "summary": "UI/UX 精修循环入口：每轮让用户从预设清单（内置 5 步视觉精修、/w9-interrupt-ui、/w9-optimize-loading、oil-ui、/w9-multi-agent-review）任选其一执行，或选择结束"
+      "summary": "UI/UX 精修循环入口：每轮让用户从预设清单（内置 5 步视觉精修、/w9-interrupt-ui、/w9-motion-continuity、/w9-optimize-loading、/w9-multi-agent-review、全套串联打磨）任选其一执行，或选择结束"
     },
     {
       "slug": "paper-pipeline",

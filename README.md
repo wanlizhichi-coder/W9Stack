@@ -10,7 +10,7 @@
 
 ```text
 L0  配置与适配层      w9-setup                → ~/.agents/w9stack-models.yaml（角色→模型池、预算、禁 fable 5.2）
-L1  总控与演进层      w9-mode / w9-help / w9-evolve
+L1  总控与演进层      w9-mode / w9-help / w9-learn / w9-evolve
 L2  场景剧本层        skills/w9-mode/playbooks/*.md + skills/w9-mode/references/paper-pipeline/（双主线剧本与科研细则手册）
 L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/*.md（按需加载）
 ```
@@ -21,16 +21,17 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 
 ## 内置组件清单
 
-### 1. 控制与演进技能（4 个）
+### 1. 控制与演进技能（5 个）
 
 | 命令 / Skill | 职责 |
 | :--- | :--- |
 | `/w9-mode` | W9Stack 总控模式：硬性门禁、原则按需触发、多模型编排、研发/科研 Playbook 路由 |
 | `/w9-help` | 导航与选型助手：按场景推荐 Playbook、Skill 或 Principle，不越权改动文件 |
 | `/w9-setup` | 交互式配置各角色模型与推理预算，写入跨宿主通用的 `~/.agents/w9stack-models.yaml` |
+| `/w9-learn` | 会话复盘、性能提速与五层防线沉淀引擎：面向业务项目与本机环境（非 W9Stack 源码演进），沿 L0→L4 硬防线漏斗与执行性能双主线多视角审计，经人工审批按项目入库或本机零污染模式落盘并正反实测 |
 | `/w9-evolve` | 自进化复盘与扩展引擎：从当前会话或历史线程多视角挖掘踩坑与纠偏，过滤产出分级改进建议，经用户拍板后落盘校验同步 |
 
-### 2. 领域自研技能（11 个，持续扩展）
+### 2. 领域自研技能（12 个，持续扩展）
 
 | 命令 / Skill | 定位 |
 | :--- | :--- |
@@ -39,6 +40,7 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 | `/w9-multi-agent-review` | 过程质量门禁：启动选单线串行或多线（联动 `/w9-swarm` 并行切片）+ 原子单元拆解 + 净增量基线快照 + 按情况自主选派 3–128 个跨厂商模型中立盲审（全票 `PASS`）+ 3–128 席轻量投票 |
 | `/w9-optimize-loading` | 慢速连接禁缓存下，在移动端与桌面端检查加载及交互布局偏移，并从根因修复（预留空间、设置尺寸、表格数字、等尺寸骨架） |
 | `/w9-interrupt-ui` | 对界面动画与交互组件执行中途打断与快速连点排查，从根因修复跳变、重播、吞点击与退场阻塞问题 |
+| `/w9-motion-continuity` | 跨端界面连续过渡动画改造专项：扫描定位生硬跳转点并排序确认，逐条实现共享元素连续过渡（Web/桌面/iOS/Android/鸿蒙/Flutter）、防重影时序、可中断与无障碍自检 |
 | `/w9-autopilot` | 自动化 Bot 设计师：访谈厘清 Goal vs. Process、隐性规则与反馈闭环，在 T3 Code 落盘独立单职责项目、脚本、试跑与定时/Webhook 自动巡航 |
 | `/w9-state-breaker` | 隐式状态机击穿闭环：找出应用中所有隐式状态机，构建并持续强化路径击穿检查器循环修 bug，在不破坏功能前提下同步提升 UX/DX/AX，每轮先同步 `main` 直至零问题 |
 | `/w9-rules-to-tests` | 用自动化检查替代可强制执行的指令，通过盲法消融评估精简智能体上下文 |
@@ -51,7 +53,7 @@ L3  原子能力与原则    skills/<domain-skill>/ + skills/w9-mode/principles/
 | 分类 | Playbook | 核心闭环 |
 | :--- | :--- | :--- |
 | **研发主线** | `software-testing` | 软件测试循环 → 每轮从预设技能（`/w9-better-100x`、`/w9-state-breaker`、`/w9-rules-to-tests`、`/w9-find-10x`、`/w9-optimize-loading`、`/w9-rsync-simple`）任选其一执行，或选择结束 |
-| **研发主线** | `software-uiux` | UI/UX 精修循环 → 每轮从预设专项（内置 5 步视觉精修、`/w9-interrupt-ui`、`/w9-optimize-loading`、`oil-ui`、`/w9-multi-agent-review`）任选其一执行，或选择结束 |
+| **研发主线** | `software-uiux` | UI/UX 精修循环 → 每轮从预设专项（内置 5 步视觉精修、`/w9-interrupt-ui`、`/w9-motion-continuity`、`/w9-optimize-loading`、`/w9-multi-agent-review`、全套串联打磨）任选其一执行，或选择结束 |
 | **科研主线（唯一）** | `paper-pipeline` | 科研全自动流水线（Stage 0–8 九阶段第一性原理闭环 + 返修回环）：启动盘点 → 前沿侦察 → 假设立项 → 协议冻结 → Kill-Test 探针 → 全量证据独立复核 → 主张账本与大纲 → 图表先行与成文 → 实渲染、3–128 席模拟审稿与零改动封包；配 4 份操作手册（[`skills/w9-mode/references/paper-pipeline/`](skills/w9-mode/references/paper-pipeline/)），兼容三大范式（A/B/C1–C3）与 LaTeX/DOCX/MD 全载体（子代理换模须用户显式授权） |
 
 ### 4. 核心原则库（`skills/w9-mode/principles/`，13 条）

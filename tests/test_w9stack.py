@@ -393,10 +393,22 @@ class TestRepositoryInvariants(unittest.TestCase):
         self.assertIn("../../w9-product-craft/SKILL.md", ui_pb)
         self.assertIn("预设 UI/UX 技能清单", ui_pb)
         self.assertIn("../../w9-interrupt-ui/SKILL.md", ui_pb)
+        self.assertIn("../../w9-motion-continuity/SKILL.md", ui_pb)
         self.assertIn("../../w9-optimize-loading/SKILL.md", ui_pb)
+        self.assertIn("全套串联打磨", ui_pb)
+        self.assertIn("极端数据压力态", ui_pb)
+        self.assertIn("sticky hover", ui_pb)
+        self.assertIn("安全区", ui_pb)
+        self.assertIn("Before / After / Why", ui_pb)
         self.assertIn("「结束」", ui_pb)
         self.assertIn("../w9-product-craft/SKILL.md", mode_skill)
         self.assertIn("../w9-interrupt-ui/SKILL.md", mode_skill)
+        self.assertIn("../w9-motion-continuity/SKILL.md", mode_skill)
+
+        mc_text = (REPO_ROOT / "skills" / "w9-motion-continuity" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("disable-model-invocation: true", mc_text.split("---", 2)[1])
+        for phrase in ["最多 10 条", "View Transitions API", "matchedGeometryEffect", "SharedTransitionLayout", "geometryTransition", "Reduce Motion"]:
+            self.assertIn(phrase, mc_text)
 
         with tempfile.TemporaryDirectory() as tmp:
             sb = clone_repo_to_sandbox(Path(tmp) / "repo")
@@ -420,6 +432,15 @@ class TestRepositoryInvariants(unittest.TestCase):
             errors2, _ = validate.validate_repo(sb)
             self.assertTrue(any("w9-help/SKILL.md: must set disable-model-invocation: true" in e for e in errors2), errors2)
 
+    def test_menu_loop_playbooks_annotate_completed_rounds(self) -> None:
+        """Ensure both per-round menu playbooks append parenthetical completed-round labels on finished options."""
+        for slug in ("software-testing", "software-uiux"):
+            pb_text = (REPO_ROOT / "skills" / "w9-mode" / "playbooks" / f"{slug}.md").read_text(encoding="utf-8")
+            self.assertIn("（第 N 轮已完成）", pb_text, f"{slug}.md missing completed-round annotation format")
+            self.assertIn("（第 1、3 轮已完成）", pb_text, f"{slug}.md missing multi-round merge format")
+            self.assertIn("在该选项末尾用括号标注完成轮次", pb_text, f"{slug}.md missing end-of-option rule")
+            self.assertIn("再次展示带已完成轮次标注的选项列表", pb_text, f"{slug}.md missing next-round redisplay rule")
+
     def test_autonomous_subagent_bounds_are_3_to_128(self) -> None:
         """Ensure autonomous multi-agent counts use 3-128 bounds with no stale 3-5 seat or unlimited drift."""
         targets = [
@@ -430,6 +451,8 @@ class TestRepositoryInvariants(unittest.TestCase):
             REPO_ROOT / "skills" / "w9-multi-agent-review" / "SKILL.md",
             REPO_ROOT / "skills" / "w9-multi-agent-review" / "references" / "prompts.md",
             REPO_ROOT / "skills" / "w9-better-100x" / "SKILL.md",
+            REPO_ROOT / "skills" / "w9-learn" / "SKILL.md",
+            REPO_ROOT / "skills" / "w9-learn" / "references" / "defense-and-perf-rubric.md",
             REPO_ROOT / "skills" / "w9-evolve" / "SKILL.md",
             REPO_ROOT / "skills" / "w9-evolve" / "references" / "session-audit.md",
             REPO_ROOT / "skills" / "w9-setup" / "SKILL.md",
@@ -451,6 +474,68 @@ class TestRepositoryInvariants(unittest.TestCase):
             self.assertIsNone(
                 stale_re.search(text),
                 f"{path.relative_to(REPO_ROOT)} still contains stale subagent count phrase: {stale_re.findall(text)}",
+            )
+
+    def test_w9_learn_design_and_boundary_invariants(self) -> None:
+        """Ensure w9-learn preserves structural invariants without coupling to brittle long Chinese sentences."""
+        skill_path = REPO_ROOT / "skills" / "w9-learn" / "SKILL.md"
+        rubric_path = REPO_ROOT / "skills" / "w9-learn" / "references" / "defense-and-perf-rubric.md"
+        self.assertTrue(skill_path.is_file(), "w9-learn/SKILL.md must exist")
+        self.assertTrue(rubric_path.is_file(), "w9-learn rubric file must exist")
+
+        skill_text = skill_path.read_text(encoding="utf-8")
+        rubric_text = rubric_path.read_text(encoding="utf-8")
+
+        # 1. Line budget & frontmatter contract
+        self.assertLessEqual(len(skill_text.splitlines()), 150, "w9-learn/SKILL.md must stay <= 150 lines")
+        meta, fm_errors = validate.parse_frontmatter(skill_path, REPO_ROOT)
+        self.assertEqual(fm_errors, [], fm_errors)
+        self.assertEqual(meta.get("name"), "w9-learn")
+        self.assertEqual(meta.get("disable-model-invocation", "").lower(), "true")
+
+        # 2. stack.json metadata & description == summary (<= 160 chars)
+        manifest, errs = manifest_schema.load_manifest_file(REPO_ROOT / "stack.json")
+        self.assertEqual(errs, [])
+        assert manifest is not None
+        learn_entries = [s for s in manifest.skills if s.name == "w9-learn"]
+        self.assertEqual(len(learn_entries), 1)
+        entry = learn_entries[0]
+        self.assertEqual(entry.category, "core")
+        self.assertFalse(entry.auto_invoke)
+        desc = meta.get("description", "")
+        self.assertEqual(desc, entry.summary, "w9-learn description must match stack.json summary verbatim")
+        self.assertLessEqual(len(desc), manifest_schema.MAX_SKILL_DESCRIPTION_CHARS)
+        self.assertNotIn("\n", desc)
+
+        # 3. Relative link integrity (rubric + adjacent skills + model routing)
+        self.assertIn("references/defense-and-perf-rubric.md", skill_text)
+        self.assertEqual(validate.check_markdown_links(skill_path, REPO_ROOT), [])
+        self.assertEqual(validate.check_markdown_links(rubric_path, REPO_ROOT), [])
+
+        # 4. Complete L0-L4 five-layer coverage
+        for layer in ("L0", "L1", "L2", "L3", "L4"):
+            self.assertRegex(skill_text, rf"\b{layer}\b", f"w9-learn/SKILL.md missing layer {layer}")
+            self.assertRegex(rubric_text, rf"\b{layer}\b", f"defense-and-perf-rubric.md missing layer {layer}")
+
+        # 5. Approval hard gate & L3 hook path resolution / reversibility
+        self.assertRegex(skill_text, r"批准|审批")
+        for combined_req in ("core.hooksPath", "git rev-parse --git-path hooks", "--no-verify"):
+            self.assertIn(combined_req, skill_text, f"w9-learn/SKILL.md missing hook safety requirement: {combined_req}")
+            self.assertIn(combined_req, rubric_text, f"defense-and-perf-rubric.md missing hook safety requirement: {combined_req}")
+
+        # 6. No transcript.jsonl reading instructions; use host thread API instead
+        self.assertNotIn("transcript.jsonl", skill_text, "w9-learn/SKILL.md must not instruct reading transcript.jsonl")
+        self.assertNotIn("transcript.jsonl", rubric_text, "defense-and-perf-rubric.md must not instruct reading transcript.jsonl")
+        self.assertIn("t3_thread_read", skill_text)
+        self.assertIn("t3_thread_list", skill_text)
+
+        # 7. No concrete user paths under skills/w9-learn/
+        hardcoded_user_path_re = re.compile(r"/Users/(?!<user>|<username>)[A-Za-z0-9._-]+")
+        for path in (skill_path, rubric_path):
+            text = path.read_text(encoding="utf-8")
+            self.assertIsNone(
+                hardcoded_user_path_re.search(text),
+                f"{path.relative_to(REPO_ROOT)} contains hardcoded user path: {hardcoded_user_path_re.findall(text)}",
             )
 
     def test_tests_do_not_create_tempdir_in_repo_root(self) -> None:

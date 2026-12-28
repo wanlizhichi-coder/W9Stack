@@ -13,6 +13,7 @@
 | `../w9-multi-agent-review/SKILL.md` | 原子单元改动 + 按情况自主选派 3–128 个跨厂商子代理中立盲审全票 `PASS` | 高可信迭代、多轮连续精细打磨、严格门禁 |
 | `../w9-optimize-loading/SKILL.md` | 慢速连接禁缓存下双端加载与交互布局偏移排查与根因修复 | 前端页面加载跳动、交互位移、表格数字与等尺寸骨架治理 |
 | `../w9-interrupt-ui/SKILL.md` | 界面动画与交互组件中途打断、快速连点排查及根因修复 | 弹窗/抽屉/菜单/Tab 动效中途跳变、重播、吞点击与退场阻塞治理 |
+| `../w9-motion-continuity/SKILL.md` | 跨端共享元素连续过渡动画改造专项（先扫描 Top 10 确认再逐条实施） | Web/桌面/iOS/Android/鸿蒙/Flutter 生硬切页、卡片展开、胶囊切换与列表重排改造 |
 | `../w9-autopilot/SKILL.md` | 访谈式单职责自动化 Bot 设计、试跑与定时/Webhook 托管 | 重复工作自动化、长期巡检、事件响应 Bot 落地与升级 |
 | `../w9-state-breaker/SKILL.md` | 隐式状态机路径击穿检查器、循环修 bug、强化检查器并同步提升 UX/DX/AX（每轮先同步 `main`） | 复杂有状态应用稳定性压测、隐式状态机穷举排查与零问题收敛 |
 | `../w9-rules-to-tests/SKILL.md` | 规则转测试与盲法消融评估 | 精简仓库中的指令、技能和文档 |
@@ -41,7 +42,6 @@
 | 场景 | 推荐共生技能 | 说明 |
 | :--- | :--- | :--- |
 | 产品界面设计、审计、动效与无障碍打磨 | `impeccable` | 适合 Web/产品 UI 系统级精修 |
-| 多设计方向同屏对比与截图迭代 | `oil-ui` | 适合探索视觉层级与去模板化改版 |
 | Playwright 自动化测试、截图与日志采集 | `webapp-testing` | 宿主内置浏览器不满足 CDP/弱网/录屏时首选 |
 | 系统架构与数据库 Schema 设计评审 | `architecture-designer` / `database-schema-designer` | 复杂后端建表与边界设计前辅助把关 |
 
